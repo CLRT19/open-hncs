@@ -252,7 +252,7 @@ footer nav { margin-bottom: 1rem; color: #fff; }
 @media (max-width: 45rem) {
   :root { --bar: 8.75rem; }
   .bar nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0; letter-spacing: 0.1em; }
-  .bar nav a:nth-child(3n + 2) { text-align: center; }
+  .bar nav a:nth-child(3n + 1) { text-align: left; }
   .bar nav a:nth-child(3n) { text-align: right; }
   .hero .photo { bottom: 12%; }
   .headline { padding: min(10rem, 24svh) 1.25rem 2rem; }

@@ -20,6 +20,8 @@ where the photographers offer the raw files.
 moment, in the picture style the photographer had chosen. *Landscape* and *Vivid* are stronger than Sony's standard colour, and
 *Neutral* is weaker, so part of the difference in those photos comes from the style.
 
+**Which version.** Six photos are developed with HNCS 1.6.0. The four by CLRT19 still show version 1.5.0, whose colours are nearly the same, with more noise.
+
 **What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else. [The website](https://clrt19.com/HNCS/)
 shows larger versions of the same photos.
 
