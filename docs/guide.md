@@ -5,6 +5,7 @@ From a Sony raw photo to Hasselblad colour. No experience needed. It takes about
 - [Before you start](#before-you-start)
 - [Lightroom and Photoshop](#lightroom-and-photoshop)
 - [Pixelmator Pro, Apple Photos, and other apps](#pixelmator-pro-apple-photos-and-other-apps)
+- [Let an AI agent do it](#let-an-ai-agent-do-it)
 - [Which look should I pick?](#which-look-should-i-pick)
 - [Getting a newer version](#getting-a-newer-version)
 - [If something goes wrong](#if-something-goes-wrong)
@@ -85,6 +86,27 @@ Add any of these to the end of the line:
 | `--look x1d` | the other look |
 | `--ev 0.5` | a brighter photo (`--ev -0.5` for darker) |
 | `-o ~/Desktop` | the results in another folder |
+
+## Let an AI agent do it
+
+Do you use Claude Code, Codex, Antigravity, or another agent that can run commands on your computer? Then you don't have to
+type any of the above. HNCS comes with a *skill*: a [short page of instructions](../skills/hncs/SKILL.md) that teaches the agent how to use it.
+
+1. Install the skill once. This needs [Node.js](https://nodejs.org), version 22 or newer. When it asks, choose the agents you use.
+
+   ```bash
+   npx skills add CLRT19/HNCS --global
+   ```
+
+2. Start a new conversation with your agent and ask in your own words:
+
+   > Give the raw photos in my Iceland folder Hasselblad colours, and put the JPEGs in a new folder.
+
+The agent may ask for permission to download HNCS the first time. Your raw files are never changed.
+
+**No Node.js?** Ask the agent itself: *"Install the skill from https://github.com/CLRT19/HNCS/tree/main/skills/hncs."*
+
+We tried it with Claude Code, Codex and Antigravity. The skill follows the open [Agent Skills](https://agentskills.io) format, so others that support it should work too.
 
 ## Which look should I pick?
 

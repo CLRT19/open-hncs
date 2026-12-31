@@ -121,6 +121,16 @@ uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs rende
 
 You get a 16-bit TIFF, with plenty of room for more editing. Leave out `--tiff` for a JPEG that is ready to share.
 
+### Or let your AI agent do it
+
+This repo is also a skill for Claude Code, Codex, Antigravity, and other agents. Add it once, with [Node.js](https://nodejs.org) installed:
+
+```bash
+npx skills add CLRT19/HNCS --global
+```
+
+Then just ask: *"Give the raw photos in my Iceland folder Hasselblad colours."* [More about agents](docs/guide.md#let-an-ai-agent-do-it)
+
 New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <br>
@@ -129,7 +139,7 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: this project 0.9, X1D II LUT 1.5, Portrait LUT 2.2, original HNCS repo 4.6">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: HNCS, this project, 0.9; X1D II LUT by Roger Wang 1.5; Portrait LUT by Roger Wang 2.2; original HNCS repo by songjiun10-collab 4.6">
 </picture>
 
 We rendered Hasselblad raw photos from 48 different shoots, and compared each one with Hasselblad's own version of it.

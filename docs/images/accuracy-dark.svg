@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 232" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Average colour difference from Hasselblad, lower is closer: This project 0.9, X1D II .cube LUT 1.5, Portrait .cube LUT 2.2, Original HNCS repo 4.6">
-<text x="0" y="18" font-size="15" fill="#9c9c9c">Average colour difference from Hasselblad’s own rendering. Shorter is closer.</text>
-<text x="0" y="65" font-size="17" font-weight="600" fill="#efefef">This project</text><path d="M210 48h100.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-100.8z" fill="#e76624"/><text x="326.8" y="66" font-size="17" font-weight="600" fill="#efefef">0.9</text>
-<text x="0" y="111" font-size="17" font-weight="400" fill="#efefef">X1D II .cube LUT</text><path d="M210 94h167.4a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-167.4z" fill="#4a4a4a"/><text x="393.4" y="112" font-size="17" font-weight="400" fill="#efefef">1.5</text>
-<text x="0" y="157" font-size="17" font-weight="400" fill="#efefef">Portrait .cube LUT</text><path d="M210 140h238.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-238.8z" fill="#4a4a4a"/><text x="464.8" y="158" font-size="17" font-weight="400" fill="#efefef">2.2</text>
-<text x="0" y="203" font-size="17" font-weight="400" fill="#efefef">Original HNCS repo</text><path d="M210 186h511.2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-511.2z" fill="#4a4a4a"/><text x="737.2" y="204" font-size="17" font-weight="400" fill="#efefef">4.6</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 264" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Average colour difference from Hasselblad, lower is closer: HNCS, this project, 0.9, X1D II LUT by Roger Wang 1.5, Portrait LUT by Roger Wang 2.2, Original HNCS repo by songjiun10-collab 4.6">
+<text y="18" font-size="15" fill="#9c9c9c">Average colour difference from Hasselblad’s own rendering. Shorter is closer.</text>
+<text y="58" font-size="17" font-weight="600" fill="#efefef">HNCS</text>
+<text y="76" font-size="13" fill="#9c9c9c">this project</text>
+<path d="M210 48h100.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-100.8z" fill="#e76624"/>
+<text x="326.8" y="66" font-size="17" font-weight="600" fill="#efefef">0.9</text>
+<text y="114" font-size="17" font-weight="400" fill="#efefef">X1D II LUT</text>
+<text y="132" font-size="13" fill="#9c9c9c">by Roger Wang</text>
+<path d="M210 104h167.4a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-167.4z" fill="#4a4a4a"/>
+<text x="393.4" y="122" font-size="17" font-weight="400" fill="#efefef">1.5</text>
+<text y="170" font-size="17" font-weight="400" fill="#efefef">Portrait LUT</text>
+<text y="188" font-size="13" fill="#9c9c9c">by Roger Wang</text>
+<path d="M210 160h238.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-238.8z" fill="#4a4a4a"/>
+<text x="464.8" y="178" font-size="17" font-weight="400" fill="#efefef">2.2</text>
+<text y="226" font-size="17" font-weight="400" fill="#efefef">Original HNCS repo</text>
+<text y="244" font-size="13" fill="#9c9c9c">by songjiun10-collab</text>
+<path d="M210 216h511.2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-511.2z" fill="#4a4a4a"/>
+<text x="737.2" y="234" font-size="17" font-weight="400" fill="#efefef">4.6</text>
 </svg>

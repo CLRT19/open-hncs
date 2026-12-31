@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 import torch
 
-from calibration import evaluate, fit, prepare
+from calibration import chart, evaluate, fit, prepare
 from hncs import LOOKS
 from hncs.color import apply_look
 
@@ -101,6 +101,11 @@ class ScoresTest(unittest.TestCase):
         expected = [[row["matched"] for row in rows if row["body"] == body] for body in {row["body"] for row in rows}]
         table = re.findall(r"^\|[^|]+\| (\d+) \| (\d+\.\d+) \|", text, re.M)
         self.assertEqual(sorted(table), sorted((str(len(values)), f"{np.mean(values):.2f}") for values in expected))
+
+    def test_chart_shows_the_recorded_scores(self):
+        for theme in chart.THEMES:
+            with open(os.path.join(chart.IMAGES, f"accuracy-{theme}.svg"), encoding="utf-8") as file:
+                self.assertEqual(file.read(), chart.draw(theme), "run python -m calibration.chart")
 
     def test_documentation_quotes_each_look(self):
         with open(evaluate.SCORES, encoding="utf-8") as file:
