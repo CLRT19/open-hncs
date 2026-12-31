@@ -149,21 +149,20 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad, on Hasselblad raw files. Photos that taught none of the projects: 21 photos from 7 shoots: HNCS, this project, 1.3; Lightroom profile, by ThomasHMD, for the X2D II, 1.5; Sony A7C II profile, by baoraven, from a phone, 1.7; HNCS without its colour table, only its tone curve, 1.6; Adobe Standard, Adobe’s plain profile, rendered by us, 1.5; No look at all, neutral colour, no contrast, 2.8. ThomasHMD’s own photos, most of which taught their profile: 111 photos from 11 shoots: HNCS, this project, 1.0; Lightroom profile, by ThomasHMD, for the X2D II, 0.8; Sony A7C II profile, by baoraven, from a phone, 1.0. Photos on which the original repo could be tested: 19 photos from 12 shoots, old and new cameras: HNCS, this project, 1.4; Original repo, by songjiun10-collab, where this project began, 4.7">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad, on Hasselblad raw files. By photographers none of the projects learned from: 21 photos from 7 shoots: HNCS, this project, 1.3; Lightroom profile, by ThomasHMD, for the X2D II, 1.5; Sony A7C II profile, by baoraven, from a phone, 1.7; Lightroom look, by fishvivfish, the version for daylight, 2.1; HNCS without its colour table, only its tone curve, 1.6; Adobe Standard, Adobe’s plain profile, rendered by us, 1.5; No look at all, neutral colour, no contrast, 2.8. Photos that ThomasHMD kept aside for testing: 42 photos from 13 shoots: HNCS, this project, 1.1; Lightroom profile, by ThomasHMD, for the X2D II, 1.0; Sony A7C II profile, by baoraven, from a phone, 1.3; Lightroom look, by fishvivfish, the version for daylight, 1.7. Photos on which the original repo could be tested: 19 photos from 12 shoots, old and new cameras: HNCS, this project, 1.4; Original repo, by songjiun10-collab, where this project began, 4.7">
 </picture>
 
-We developed 132 raw photos from today's Hasselblads with HNCS, and compared each one with the version Hasselblad made of it. On average, the difference is 1.1.
+We developed 63 raw photos from today's Hasselblads with HNCS, and compared each one with the version Hasselblad made of it. On average, the difference is 1.2.
 A difference of 1 is just visible when two plain colours sit side by side. The look was made without any of these photos.
-They come from 18 shoots. Photos of one shoot are much alike, so each shoot counts once.
+They come from 20 shoots. Photos of one shoot are much alike, so each shoot counts once.
 
+- **On photos by people nobody learned from, HNCS was the closest:** 1.3, against 1.5 for ThomasHMD, 1.7 for baoraven and 2.1 for fishvivfish.
+  It led for all five photographers, but five people are too few to be sure.
+- **On photos that ThomasHMD kept aside, their profile is closer:** 1.0 against 1.1. Other photos from the same shoots taught both, so we show them apart.
 - **It is far closer than the project it grew from:** 1.4 against 4.7, on the 12 shoots where both could be tested.
-- **On photos that taught nobody, HNCS was the closest:** 1.3, against 1.5 for ThomasHMD and 1.7 for baoraven. It led for all five photographers,
-  but five people are too few to be sure.
-- **On ThomasHMD's own photos, their profile is closer:** 0.8 against 1.0. It was made from most of them, so we show them apart.
-- **Most of it comes from the tone curve.** The colour table adds a little on average, and more on some photos than on others.
-- **These numbers are kind.** Exposure, white balance and lens shading were matched first, for every method alike. With only exposure matched, HNCS is at 2.1 and both others at 2.0.
-- **Hasselblad doesn't quite agree with itself.** On 33 of the photos, the JPEG from the camera and the one from Hasselblad's own software are 1.4 apart.
-  On the same photos, HNCS is 1.8 from that software.
+- **These numbers are kind.** Exposure, white balance and lens shading were matched first, for every method alike. With only exposure matched, HNCS is at 2.1.
+- **Hasselblad doesn't quite agree with itself.** On 8 of the photos, the JPEG from the camera and the one from Hasselblad's own software are 1.5 apart.
+  On the same photos, HNCS is 2.1 from that software.
 
 **What about a Sony?** Nobody has photographed the same scene with both cameras for us yet. We could only calculate that step, and it may cost
 as much again, or more. **[Do you own both? One photo would help more than anything else.](docs/contribute.md)** · [中文](docs/contribute-zh.md)
@@ -171,10 +170,11 @@ as much again, or more. **[Do you own both? One photo would help more than anyth
 **Where the others come from.** [ThomasHMD](https://github.com/ThomasHMD/hncs-lightroom-profile) makes a Lightroom profile for
 raw files from the Hasselblad X2D II. If you own that camera, try theirs first. [baoraven](https://github.com/baoraven/LUT_EXPLORE_A7C2) makes one for the
 Sony A7C II, with colours read from the software of a phone with Hasselblad colour. We could only test those colours on Hasselblad photos,
-which it was not made for. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs)
+which it was not made for. The same goes for [fishvivfish](https://github.com/fishvivfish/HNCS-Lightroom), who makes Lightroom looks for the
+Sony A7R V and A7C II, and one for daylight that fits every camera. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs)
 started the project this one grew from.
 
-[All results](docs/accuracy.md) &nbsp;·&nbsp; [The science behind it](docs/science.md)
+[All results](docs/accuracy.md) &nbsp;·&nbsp; [The science behind it](docs/science.md) &nbsp;·&nbsp; [How we made it](docs/how-we-made-it.md)
 
 <br>
 
@@ -197,6 +197,7 @@ started the project this one grew from.
   <a href="docs/how-it-works.md">How it works</a> &nbsp;·&nbsp;
   <a href="docs/accuracy.md">Accuracy</a> &nbsp;·&nbsp;
   <a href="docs/science.md">The science</a> &nbsp;·&nbsp;
+  <a href="docs/how-we-made-it.md">How we made it</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 

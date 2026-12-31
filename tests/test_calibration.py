@@ -257,7 +257,7 @@ class ResultsTest(unittest.TestCase):
 
     def rivals(self, shoots):
         """{name: scores per shoot} of everything HNCS is compared with, and who took each shoot."""
-        names = ("ThomasHMD", "baoraven", "Curve only", "Adobe Standard")
+        names = (*others.PROFILES, "Curve only", "Adobe Standard")
         return ({name: [self.details["shoots"][shoot][name]["score"]["matched"] for shoot in shoots] for name in ("HNCS", *names)},
                 [row["photographer"] for row in shoots.values()])
 
@@ -278,20 +278,22 @@ class ResultsTest(unittest.TestCase):
         scores, people = self.rivals(self.newer)
         for name in list(scores)[1:]:
             shoot, person = (count(scores["HNCS"], scores[name], people) for count in (evaluate.compare, evaluate.compare_people))
-            self.assert_quoted(self.accuracy, f"| {interval(shoot)} | {shoot['wins']} of 18 | {interval(person)} | {person['wins']} of 6 |")
+            self.assert_quoted(self.accuracy, f"| {interval(shoot)} | {shoot['wins']} of 20 | {interval(person)} | {person['wins']} of 6 |")
         self.assert_quoted(self.accuracy, f"| **{mean(self.others):.2f}** | {mean(self.others, kind='exposure'):.2f} | | |")
         scores, people = self.rivals(self.others)
         for name in list(scores)[1:]:
             result, row = evaluate.compare(scores["HNCS"], scores[name], people), self.details["x2d without Thomas Hammoudi"][name]["score"]
             self.assert_quoted(self.accuracy, f"| {row['matched']:.2f} | {row['exposure']:.2f} | {interval(result)} | {result['wins']} of 7 |")
             if name in others.PROFILES:
+                self.assertEqual(result["wins"], 7)
                 self.assertEqual(evaluate.compare_people(scores["HNCS"], scores[name], people)["chance"], 1 / 16)
         adaptive = self.where(lambda row: row["adaptive"])
         plain = np.mean([self.details["shoots"][shoot]["Adobe Standard"]["score"]["matched"] for shoot in adaptive])
         self.assert_quoted(self.accuracy, f"closer than HNCS: {plain:.2f} against {mean(adaptive):.2f}.",
                            f"HNCS is at {self.details['x2d']['HNCS']['matched']['mean']:.2f} instead of {mean(self.newer):.2f}.")
-        curve = [np.mean([self.details["shoots"][shoot]["Curve only"]["score"][kind] for shoot in self.hammoudi]) for kind in ("matched", "exposure")]
-        self.assert_quoted(self.accuracy, f"| HNCS without its colour table | {curve[0]:.2f} | {curve[1]:.2f} |")
+        for name, words in (("Curve only", "HNCS without its colour table"), ("Adobe Standard", "Adobe Standard, rendered by us")):
+            score = [np.mean([self.details["shoots"][shoot][name]["score"][kind] for shoot in self.hammoudi]) for kind in evaluate.KINDS]
+            self.assert_quoted(self.accuracy, f"| {words} | {score[0]:.2f} | {score[1]:.2f} |")
 
     def test_accuracy_page_quotes_the_colours(self):
         rows = {"grey": "Greys", "skin": "Skin, also sand and wood", "sky": "Blue sky", "foliage": "Leaves and grass",
@@ -320,7 +322,7 @@ class ResultsTest(unittest.TestCase):
         self.assertFalse(self.sony["light"]["identified"])
         patches = {row["name"]: row.get("Sony to Hasselblad's picture") for row in self.sony["patches"]}
         self.assertLess(max(patches[name] for name in ("light skin", "blue sky", "foliage")), 1.2)
-        self.assertEqual({name for name, value in patches.items() if value and value > 3}, {"purple", "cyan", "bluish green"})
+        self.assertEqual({name for name, value in patches.items() if value and value > 3}, {"purple"})
 
     def test_accuracy_page_quotes_the_photographers(self):
         self.assert_quoted(self.accuracy, f"| **{mean(self.hammoudi):.2f}** | {mean(self.hammoudi, kind='exposure'):.2f} |")
@@ -331,26 +333,26 @@ class ResultsTest(unittest.TestCase):
             scores = " | ".join(f"{mean(shoots, name):.2f}" for name in ("HNCS", *others.PROFILES))
             self.assert_quoted(self.accuracy, f"| {len(shoots)} | {sum(row['photos'] for row in shoots.values())} | {scores} |")
 
-    def test_accuracy_page_counts_the_photos_that_taught_a_rival(self):
-        theirs, fresh = (sum(row["photos"] for row in part.values()) for part in (self.hammoudi, self.others))
-        self.assert_quoted(self.accuracy, f"{theirs + fresh} photos by 6 photographers", f"{fresh} photos from seven shoots",
-                           f"The other {len(self.hammoudi)} shoots, {theirs} photos,", f"at least {128 - (170 - theirs)} of our {theirs}")
+    def test_accuracy_page_counts_the_photos(self):
+        aside, fresh = (sum(row["photos"] for row in part.values()) for part in (self.hammoudi, self.others))
+        self.assert_quoted(self.accuracy, f"{aside + fresh} photos by 6 photographers, from {len(self.newer)} shoots",
+                           f"{fresh} photos from seven shoots, by five photographers", f"The other {aside}, from {len(self.hammoudi)} shoots,",
+                           f"One person took {len(self.hammoudi)} of the {len(self.newer)} shoots")
 
-    def test_accuracy_page_says_who_is_level(self):
+    def test_accuracy_page_says_who_is_closer(self):
         for name in others.PROFILES:
-            *_, together = benchmark.comparison(self.newer, name, "matched")
-            self.assertLess(together["low"], 0)
-            self.assertGreater(together["high"], 0)
             *_, apart = benchmark.comparison(self.others, name, "matched")
-            self.assertGreater(apart["low"], 0)
             self.assertEqual(apart["wins"], len(self.others))
-            *_, stricter = benchmark.comparison(self.others, name, "exposure")
-            self.assertLess(stricter["low"], 0)
         closest = [min(("HNCS", *others.PROFILES), key=lambda name: row[name]["exposure"]) for row in self.others.values()]
         self.assertEqual(closest.count("HNCS"), 6)
-        self.assert_quoted(self.accuracy, "With only exposure matched, HNCS is the closest of the three on six of the seven")
+        self.assert_quoted(self.accuracy, "closest of the four projects on all seven shoots, and on six of the seven with only exposure matched")
         *_, own = benchmark.comparison(self.hammoudi, "ThomasHMD", "matched")
-        self.assertEqual((own["wins"], len(self.hammoudi)), (0, 11))
+        self.assertEqual((own["wins"], len(self.hammoudi)), (3, 13))
+        self.assert_quoted(self.accuracy, "closer here,** on 10 of the 13 shoots")
+        *_, together = benchmark.comparison(self.newer, "ThomasHMD", "matched")
+        self.assertLess(together["low"], 0)
+        self.assertGreater(together["high"], 0)
+        self.assert_quoted(self.accuracy, "we cannot tell HNCS and ThomasHMD's profile apart")
 
     def test_accuracy_page_quotes_the_rest(self):
         original = self.where(lambda row: "Original repo" in row)
@@ -363,8 +365,8 @@ class ResultsTest(unittest.TestCase):
             f"{photos} photos from {len(self.shoots)} shoots, by {people} photographers.",
             f"averages {mean(self.x1d):.2f} over {len(self.x1d)} shoots by three photographers. "
             f"baoraven's profile averages {mean(self.x1d, 'baoraven'):.2f} there, the tone curve alone "
-            f"{self.details['x1d']['Curve only']['score']['matched']:.2f}, and Adobe Standard "
-            f"{self.details['x1d']['Adobe Standard']['score']['matched']:.2f}.",
+            f"{self.details['x1d']['Curve only']['score']['matched']:.2f}, Adobe Standard "
+            f"{self.details['x1d']['Adobe Standard']['score']['matched']:.2f}, and fishvivfish's look {mean(self.x1d, 'fishvivfish'):.2f}.",
             f"| **HNCS, this project** | **{mean(original):.2f}** | {mean(newer):.2f} | {mean(older):.2f} | {mean(original, kind='exposure'):.2f} |",
             "| The original repo | " + " | ".join(f"{mean(part, 'Original repo'):.2f}" for part in (original, newer, older))
             + f" | {mean(original, 'Original repo', 'exposure'):.2f} |",
@@ -400,29 +402,27 @@ class ResultsTest(unittest.TestCase):
                            f"HNCS is {phocus['HNCS']['matched']:.1f} from that software.")
 
     def test_readme_quotes_the_result(self):
-        thomas, bao = others.PROFILES
         both = self.where(lambda row: "Original repo" in row)
-        self.assertEqual(f"{mean(self.newer, thomas, 'exposure'):.1f}", f"{mean(self.newer, bao, 'exposure'):.1f}")
         for person in {row["photographer"] for row in self.others.values()}:
             shoots = {shoot: row for shoot, row in self.others.items() if row["photographer"] == person}
             self.assertLess(mean(shoots), min(mean(shoots, name) for name in others.PROFILES))
         self.assertEqual(len({row["photographer"] for row in self.others.values()}), 5)
+        rivals = [f"{mean(self.others, name):.1f} for {name}" for name in others.PROFILES]
         self.assert_quoted(
             self.readme,
             f"We developed {sum(row['photos'] for row in self.newer.values())} raw photos",
             f"On average, the difference is {mean(self.newer):.1f}.", f"They come from {len(self.newer)} shoots.",
             f"{mean(both):.1f} against {mean(both, 'Original repo'):.1f}, on the {len(both)} shoots where both could be tested.",
-            f"HNCS was the closest:** {mean(self.others):.1f}, against {mean(self.others, thomas):.1f} for ThomasHMD "
-            f"and {mean(self.others, bao):.1f} for baoraven.",
-            f"their profile is closer:** {mean(self.hammoudi, thomas):.1f} against {mean(self.hammoudi):.1f}.",
-            f"HNCS is at {mean(self.newer, kind='exposure'):.1f} and both others at {mean(self.newer, thomas, 'exposure'):.1f}.",
+            f"HNCS was the closest:** {mean(self.others):.1f}, against {rivals[0]}, {rivals[1]} and {rivals[2]}.",
+            f"{mean(self.hammoudi, 'ThomasHMD'):.1f} against {mean(self.hammoudi):.1f}.",
+            f"With only exposure matched, HNCS is at {mean(self.newer, kind='exposure'):.1f}.",
             chart.describe())
 
     def test_website_quotes_the_result(self):
         page = " ".join(re.sub(r"<[^>]+>", "", read("docs", "index.html")).split())
-        self.assertEqual((len(self.newer), len({row["photographer"] for row in self.newer.values()})), (18, 6))
+        self.assertEqual((len(self.newer), len({row["photographer"] for row in self.newer.values()})), (20, 6))
         self.assert_quoted(page, f"measured on {sum(row['photos'] for row in self.newer.values())} Hasselblad raw photos.",
-                           "18 shoots by six photographers, and today’s look was made without them",
+                           "20 shoots by six photographers, and today’s look was made without them",
                            f"{mean(self.newer):.1f} with exposure, white balance and lens shading matched first",
                            f"{mean(self.newer, kind='exposure'):.1f} with only exposure matched")
 

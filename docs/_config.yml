@@ -21,6 +21,8 @@ defaults:
     values: { description: "How close HNCS gets to Hasselblad's own rendering, how that was measured, and what is still unknown." }
   - scope: { path: science.md }
     values: { description: "The science behind HNCS: sensors, colour tables, tone curves and statistics, and how to repeat every measurement." }
+  - scope: { path: how-we-made-it.md }
+    values: { description: "The story of HNCS: honest answers, a test that was too easy, noise in a sunrise, and what did not work." }
   - scope: { path: contribute.md }
     values: { description: "Own a Sony and a Hasselblad? One scene photographed with both is what this project needs most." }
   - scope: { path: contribute-zh.md }

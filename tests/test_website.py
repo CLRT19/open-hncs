@@ -8,7 +8,7 @@ from hncs.cli import _parser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-GUIDES = ("guide", "how-it-works", "accuracy", "science", "contribute", "contribute-zh", "photos")
+GUIDES = ("guide", "how-it-works", "accuracy", "science", "how-we-made-it", "contribute", "contribute-zh", "photos")
 
 
 def read(*path):
