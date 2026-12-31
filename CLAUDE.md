@@ -20,4 +20,5 @@ python -m calibration.evaluate
 - **Published numbers follow from `calibration/scores.json`.** Tests check this.
 - **Raise `__version__` with every change to `hncs/`.** `uvx` keeps serving the old copy until the number changes.
 - **Never commit** raw files, `.dcp` files, Adobe's data, other people's LUTs, or photos without permission from the photographer.
+- **Credit every photo** in `docs/photos.md`, and next to it in the README if it is not ours. Save it without metadata: raws hold the GPS location.
 - **Say what is unproven.** No test has compared the Sony and a Hasselblad on the same scene yet.

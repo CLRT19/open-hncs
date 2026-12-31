@@ -1,0 +1,33 @@
+import os
+import unittest
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMAGES = os.path.join(ROOT, "docs", "images")
+
+
+def read(*path):
+    with open(os.path.join(ROOT, *path), encoding="utf-8") as file:
+        return file.read()
+
+
+class PhotosTest(unittest.TestCase):
+    def setUp(self):
+        self.photos = [name for name in os.listdir(IMAGES) if name.endswith(".jpg")]
+
+    def test_every_photo_is_shown_and_credited(self):
+        for name in self.photos:
+            with self.subTest(name):
+                self.assertIn(f"docs/images/{name}", read("README.md"))
+                self.assertIn(f"(images/{name})", read("docs", "photos.md"))
+
+    def test_no_photo_reveals_where_it_was_taken(self):
+        for name in self.photos:
+            with self.subTest(name), Image.open(os.path.join(IMAGES, name)) as photo:
+                self.assertFalse(photo.getexif())
+                self.assertNotIn("xmp", photo.info)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -2,9 +2,15 @@
 
 <p align="center"><b>Hasselblad colour. From your Sony.</b></p>
 
+<p align="center">
+  <a href="#get-started">Get started</a> &nbsp;·&nbsp;
+  <a href="#gallery">Gallery</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Guide</a>
+</p>
+
 <br>
 
-<img src="docs/images/hero.jpg" alt="City skyline at golden hour, taken with a Sony A7R III and rendered with HNCS">
+<img src="docs/images/holly.jpg" alt="Holly branch with red berries in fresh snow, taken with a Sony A7R III and rendered with HNCS">
 
 <p align="center"><sub>Taken with a Sony A7R III. Rendered with HNCS. No editing.</sub></p>
 
@@ -20,15 +26,53 @@ This project recreates it for the Sony A7R III. You give it a raw photo. You get
 ## See the difference
 
 <p align="center">
-  <img src="docs/images/anemones-sony.jpg" width="49%" alt="White flowers, Sony colour: the grass is yellow-green">
-  <img src="docs/images/anemones-hncs.jpg" width="49%" alt="The same flowers, HNCS colour: clean greens and soft petals">
+  <img src="docs/images/chrysanthemum-sony.jpg" width="49%" alt="Yellow chrysanthemum, Sony colour: the inner petals turn orange">
+  <img src="docs/images/chrysanthemum-hncs.jpg" width="49%" alt="The same flower, HNCS colour: clean yellow all the way in">
 </p>
 <p align="center">
-  <img src="docs/images/magnolias-sony.jpg" width="49%" alt="Magnolias, Sony colour: a purple cast in the shadows">
-  <img src="docs/images/magnolias-hncs.jpg" width="49%" alt="The same magnolias, HNCS colour: neutral shadows">
+  <img src="docs/images/sunrise-sony.jpg" width="49%" alt="Crescent moon at sunrise, Sony colour: a heavy red-orange horizon">
+  <img src="docs/images/sunrise-hncs.jpg" width="49%" alt="The same sunrise, HNCS colour: a softer orange that fades gently into the sky">
 </p>
 
 <p align="center"><sub>Left: the Sony's own JPEG. Right: the same photo with HNCS.</sub></p>
+
+<br>
+
+## Gallery
+
+<img src="docs/images/mountain-lake.jpg" alt="Golden light on bare mountains above a still lake">
+
+<p align="center"><sub>Mountain lake, photo by <a href="https://discuss.pixls.us/t/had-to-share-this-because/46888">AdamFromCanada</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</sub></p>
+
+<p align="center">
+  <img src="docs/images/iguazu-falls.jpg" width="49%" alt="Wide waterfalls framed by green jungle">
+  <img src="docs/images/lake-district.jpg" width="49%" alt="Stone barn with a mossy roof, green hills and a lake behind it">
+</p>
+<p align="center"><sub>
+Left: Iguazú Falls, photo by <a href="https://discuss.pixls.us/t/playraw-cataratas-de-iguazu/39527">micharambou</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+Right: Lake District, photo by <a href="https://discuss.pixls.us/t/lakeland-landscape-in-dry-summer/60058">Pberg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+</sub></p>
+
+<p align="center">
+  <img src="docs/images/misty-mountains.jpg" width="49%" alt="Dark forested ridges in morning mist">
+  <img src="docs/images/irish-waterfall.jpg" width="49%" alt="Waterfall and rapids in a dark green forest">
+</p>
+<p align="center"><sub>
+Left: misty mountains, photo by <a href="https://discuss.pixls.us/t/good-damn-morning/63477">AdamFromCanada</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>
+Right: waterfall in Ireland, photo by <a href="https://discuss.pixls.us/t/waterfall-edit-on-a-cloudy-day/55822">FinDale</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+</sub></p>
+
+<p align="center">
+  <img src="docs/images/fern.jpg" width="49%" alt="Bright green fern growing out of dark rock">
+  <img src="docs/images/holly-snowfall.jpg" width="49%" alt="Holly leaves and red berries in falling snow">
+</p>
+<p align="center"><sub>
+Left: fern, photo by <a href="https://discuss.pixls.us/t/fern-focus-bracketed/57350">bestman8</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.<br>
+Right: holly in falling snow, photo by <a href="https://github.com/CLRT19">CLRT19</a>.
+</sub></p>
+
+Every photo here was developed with HNCS and cropped, nothing else. They come from six Sony cameras.
+HNCS works with most models, but only the A7R III has been tested closely. [Cameras and credits](docs/photos.md)
 
 <br>
 
@@ -102,6 +146,7 @@ This compares colour and contrast. Exposure, white balance and lens shading were
 </p>
 
 <p align="center"><sub>
-Built on ideas from <a href="https://github.com/songjiun10-collab/Hncs">songjiun10-collab/Hncs</a>, with sample photos shared by kmichels. <a href="LICENSE">MIT licence</a>.<br>
+Built on ideas from <a href="https://github.com/songjiun10-collab/Hncs">songjiun10-collab/Hncs</a>, with sample photos shared by kmichels. <a href="LICENSE">MIT licence</a> for the code.<br>
+The photos belong to <a href="docs/photos.md">their photographers</a>.<br>
 Not affiliated with Hasselblad, Sony or Adobe. Their names belong to them.
 </sub></p>
