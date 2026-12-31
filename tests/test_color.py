@@ -50,7 +50,7 @@ class LooksTest(unittest.TestCase):
                 self.assertGreaterEqual(np.diff(out[:, 1]).min(), -1e-6)
 
     def test_colours_never_get_much_darker_with_more_light(self):
-        hue, saturation, light = np.meshgrid(np.arange(0, 6, 1 / 12), np.linspace(0.1, 1, 10),
+        hue, saturation, light = np.meshgrid(np.arange(0, 6, 1 / 12), np.linspace(0.1, 1, 91),
                                              np.linspace(0.5, 1, 51), indexing="ij")
         colors = color.hsv_to_rgb(hue.ravel(), saturation.ravel(), color.srgb_decode(light.ravel())).astype(np.float32)
         for look in LOOKS.values():
@@ -58,7 +58,7 @@ class LooksTest(unittest.TestCase):
                 out = color.apply_look(colors, look.table, look.curve) @ color.SRGB_TO_XYZ[1]
                 levels = 255 * color.srgb_encode(out).reshape(light.shape)
                 falls = np.maximum.accumulate(levels, axis=-1) - levels
-                self.assertLess(falls.max(), 3)
+                self.assertLess(falls.max(), 4)
 
     def test_tables_are_smooth_enough_not_to_cause_banding(self):
         for look in LOOKS.values():

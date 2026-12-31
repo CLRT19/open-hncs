@@ -227,7 +227,8 @@ html:not(.js) .needs-js { display: none; }
 .guide li > * { margin-block: 0.75rem; }
 .guide blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--accent); color: #fff; }
 .guide img { display: block; max-width: 100%; height: auto; }
-.guide img[width="32%"] { display: inline-block; }
+.guide img[width="32%"], .guide img[width="49%"] { display: inline-block; }
+.guide p[align="center"] > img:only-child { margin: 0 auto; }
 .guide code, .guide kbd { padding: 0.1em 0.35em; background: #1c1c1c; font-size: 0.85em; overflow-wrap: anywhere; }
 .guide pre { padding: 0.85rem 1.25rem; border: 1px solid #555; line-height: 1.7; }
 .guide pre code { padding: 0; background: none; font-size: 0.875rem; white-space: pre-wrap; }

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 322" width="600" height="439" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Dots for the shoots in each test. In the first, 16 of 29 are by one photographer. Today, 7 are by people the look has never seen, and 13 more are scored separately.">
+<rect width="440" height="322" fill="#000"/>
+<text x="7" y="18" font-size="16" fill="#ffffff" text-anchor="start" font-weight="400">Our first test</text>
+<circle cx="16" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="45" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="74" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="103" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="132" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="161" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="190" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="219" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="248" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="277" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="306" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="335" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="364" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="393" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="422" cy="42" r="9" fill="#ff7a1a"/>
+<circle cx="16" cy="71" r="9" fill="#ff7a1a"/>
+<circle cx="45" cy="71" r="9" fill="#ffffff"/>
+<circle cx="74" cy="71" r="9" fill="#ffffff"/>
+<circle cx="103" cy="71" r="9" fill="#ffffff"/>
+<circle cx="132" cy="71" r="9" fill="#ffffff"/>
+<circle cx="161" cy="71" r="9" fill="#ffffff"/>
+<circle cx="190" cy="71" r="9" fill="#ffffff"/>
+<circle cx="219" cy="71" r="9" fill="#ffffff"/>
+<circle cx="248" cy="71" r="9" fill="#ffffff"/>
+<circle cx="277" cy="71" r="9" fill="#ffffff"/>
+<circle cx="306" cy="71" r="9" fill="#ffffff"/>
+<circle cx="335" cy="71" r="9" fill="#ffffff"/>
+<circle cx="364" cy="71" r="9" fill="#ffffff"/>
+<circle cx="393" cy="71" r="9" fill="#ffffff"/>
+<circle cx="14" cy="107" r="6" fill="#ff7a1a"/>
+<text x="28" y="112" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">16 shoots by one photographer</text>
+<circle cx="14" cy="133" r="6" fill="#ffffff"/>
+<text x="28" y="138" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">13 shoots by others</text>
+<text x="7" y="190" font-size="16" fill="#ffffff" text-anchor="start" font-weight="400">The test today</text>
+<circle cx="16" cy="214" r="9" fill="#ffffff"/>
+<circle cx="45" cy="214" r="9" fill="#ffffff"/>
+<circle cx="74" cy="214" r="9" fill="#ffffff"/>
+<circle cx="103" cy="214" r="9" fill="#ffffff"/>
+<circle cx="132" cy="214" r="9" fill="#ffffff"/>
+<circle cx="161" cy="214" r="9" fill="#ffffff"/>
+<circle cx="190" cy="214" r="9" fill="#ffffff"/>
+<circle cx="219" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="248" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="277" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="306" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="335" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="364" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="393" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="422" cy="214" r="9" fill="#4d4d4d"/>
+<circle cx="16" cy="243" r="9" fill="#4d4d4d"/>
+<circle cx="45" cy="243" r="9" fill="#4d4d4d"/>
+<circle cx="74" cy="243" r="9" fill="#4d4d4d"/>
+<circle cx="103" cy="243" r="9" fill="#4d4d4d"/>
+<circle cx="132" cy="243" r="9" fill="#4d4d4d"/>
+<circle cx="14" cy="279" r="6" fill="#ffffff"/>
+<text x="28" y="284" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">7 shoots by people the look has never seen</text>
+<circle cx="14" cy="305" r="6" fill="#4d4d4d"/>
+<text x="28" y="310" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">13 shoots that ThomasHMD set aside, scored separately</text>
+</svg>

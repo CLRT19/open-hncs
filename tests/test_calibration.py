@@ -15,7 +15,7 @@ from unittest import mock
 import numpy as np
 import torch
 
-from calibration import benchmark, chart, details, evaluate, figures, fit, others, prepare
+from calibration import benchmark, chart, details, evaluate, figures, fit, others, prepare, story
 from openhncs import LOOKS
 from openhncs.color import PROPHOTO_TO_SRGB, apply_hsv_table, apply_look, apply_tone_curve, hsv_to_rgb, srgb_decode, srgb_encode
 from openhncs.dcp import read_dcp, write_dcp
@@ -471,6 +471,10 @@ class ResultsTest(unittest.TestCase):
         for name in ("science-table", "science-curve"):
             saved, drawn = read("docs", "images", name + ".svg"), figures.FIGURES[name]()
             self.assertEqual(re.sub(number, "", saved), re.sub(number, "", drawn), "run python -m calibration.figures")
+
+    def test_the_story_shows_the_test_as_it_is(self):
+        for name in ("story-samples", "story-test"):  # the others need photos or the project's history
+            self.assertEqual(read("docs", "images", name + ".svg"), story.FIGURES[name](), "run python -m calibration.story")
             np.testing.assert_allclose(*(np.array(re.findall(number, svg), float) for svg in (saved, drawn)), atol=0.11)
 
     def test_chart_shows_the_recorded_scores(self):
