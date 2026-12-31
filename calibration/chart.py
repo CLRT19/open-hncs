@@ -9,15 +9,15 @@ import os
 FOLDER = os.path.dirname(__file__)
 IMAGES = os.path.join(FOLDER, "..", "docs", "images")
 OTHERS = {  # name in benchmark.json: (name in the chart, who made it)
-    "ThomasHMD": ("Lightroom profile", "ThomasHMD"),
-    "baoraven": ("Sony A7C II profile", "baoraven"),
+    "ThomasHMD": ("Lightroom profile", "ThomasHMD, made from some of these photos"),
+    "baoraven": ("Sony A7C II profile", "baoraven, from a phone"),
 }
 FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
 THEMES = {  # text, quiet text, our bar, the other bars
     "light": ("#191919", "#666666", "#f47230", "#c9c9c9"),
     "dark": ("#efefef", "#9c9c9c", "#e76624", "#4a4a4a"),
 }
-LEFT, SCALE, ROW, BAR = 210, 330, 56, 24
+LEFT, SCALE, ROW, BAR = 330, 260, 56, 24
 
 
 def rows():
@@ -36,7 +36,7 @@ def draw(theme):
     lines = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {40 + ROW * len(data)}" font-family="{FONT}" '
              f'role="img" aria-label="Average colour difference from Hasselblad, lower is closer: {label}">',
              f'<text y="18" font-size="15" fill="{quiet}">'
-             "Average colour difference from Hasselblad’s own rendering. Shorter is closer.</text>"]
+             "Average colour difference from Hasselblad’s own rendering, on test photos only. Shorter is closer.</text>"]
     for i, (name, maker, value) in enumerate(data):
         top, width = 48 + i * ROW, value * SCALE
         weight, fill = (600, accent) if i == 0 else (400, grey)

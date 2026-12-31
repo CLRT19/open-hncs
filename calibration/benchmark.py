@@ -13,7 +13,10 @@ Every number we publish comes from here. The rules, fixed before the first run:
 - Two projects are level if the interval of their difference contains zero.
 - The chart shows all test shoots from today's 100-megapixel cameras, whoever wins them.
 
-ThomasHMD made their profile from some of these photos. That can only help their score, so we leave it in.
+ThomasHMD made their profile from Thomas Hammoudi's photos, which are 11 of the 18 shoots in the chart. The chart
+keeps them and says so. Whether HNCS or ThomasHMD is closer is decided on the shoots without Hammoudi.
+Hammoudi's photos are compared with Phocus, all others with the picture the camera or Phocus stored in the raw. For 33
+of them there is also the camera's own JPEG. As a second opinion, every method is compared with that too.
 The original repo needs raw files and its code does not run from here. Its recorded scores, from an earlier version
 of this test, are in original_repo.json. They are compared only on shoots where both have the same photos.
 
@@ -40,7 +43,7 @@ FOLDER = os.path.dirname(__file__)
 RESULTS = os.path.join(FOLDER, "benchmark.json")
 ORIGINAL = os.path.join(FOLDER, "original_repo.json")
 METHODS = ("HNCS", *others.PROFILES, "Original repo")
-CAMERA = "camera JPEG"
+PHOCUS, CAMERA = "Phocus", "the camera's JPEG"
 
 
 def problems(scenes):
@@ -62,9 +65,8 @@ def problems(scenes):
         yield f"{name} is missing or should not be here"
 
 
-def score_all(scene):
+def score_methods(scene):
     """Every method on one photo."""
-    torch.set_num_threads(1)
     look = LOOKS[scene.look]
     table, curve = torch.tensor(look.table), torch.tensor(look.curve)
     results = {"HNCS": score(lambda prophoto: render(table, curve, prophoto), scene)}
@@ -72,9 +74,23 @@ def score_all(scene):
         prepared = others.prepare(name, scene)
         if prepared:
             results[name] = score(*prepared)
-    if scene.jpeg is not None:  # Hasselblad against Hasselblad: the camera's picture, compared with Phocus
-        results[CAMERA] = score(lambda jpeg: jpeg.clamp(0, 1), replace(scene, source=scene.jpeg))
     return results
+
+
+def score_all(scene):
+    """The scores of one photo, and if there are two Hasselblad renderings of it, those against each."""
+    torch.set_num_threads(1)
+    results = score_methods(scene)
+    if scene.jpeg is None:
+        return results, None
+    itself = score(lambda jpeg: jpeg.clamp(0, 1), replace(scene, source=scene.jpeg))
+    return results, {PHOCUS: {CAMERA: itself, **results}, CAMERA: score_methods(replace(scene, target=scene.jpeg))}
+
+
+def two_targets(both):
+    """Averages per photo, not per shoot: nearly all of these photos are from one series."""
+    return {"photos": len(both), **{f"compared with {target}": {
+        name: average([result[target][name] for result in both]) for name in both[0][target]} for target in both[0]}}
 
 
 def by_shoot(scenes, results):
@@ -89,7 +105,7 @@ def by_shoot(scenes, results):
         first, methods = photos[0]
         row = {"body": first.body, "photographer": first.photographer, "photos": len(photos),
                "adaptive": sum(scene.adaptive for scene, _ in photos)}
-        row.update({name: average([result[name] for _, result in photos]) for name in methods if name != CAMERA})
+        row.update({name: average([result[name] for _, result in photos]) for name in methods})
         if original.get(group, {}).get("photos") == len(photos):
             row["Original repo"] = {kind: original[group][kind] for kind in KINDS}
         table[group] = row
@@ -146,15 +162,14 @@ def main():
         raise SystemExit("\n".join(["The test would not be fair:", *found]))
     others.fetch()
     with ProcessPoolExecutor(WORKERS) as pool:
-        results = list(pool.map(score_all, scenes, chunksize=2))
+        results, both = zip(*pool.map(score_all, scenes, chunksize=2))
     shoots = by_shoot(scenes, results)
-    both = [result for result in results if CAMERA in result]
-    itself = {"photos": len(both), **{name: average([result[name] for result in both]) for name in (CAMERA, "HNCS")}}
+    itself = two_targets([row for row in both if row])
     with open(RESULTS, "w", encoding="utf-8") as file:
-        json.dump({"looks": fingerprint(), "shoots": shoots, "Hasselblad against itself": itself}, file, indent=1)
+        json.dump({"looks": fingerprint(), "shoots": shoots, "two Hasselblad renderings": itself}, file, indent=1)
         file.write("\n")
     report(shoots)
-    print("\nHasselblad against itself, compared with Phocus, average per photo:", itself)
+    print("\nPhotos with two Hasselblad renderings:", json.dumps(itself, indent=1))
 
 
 if __name__ == "__main__":
