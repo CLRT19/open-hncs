@@ -7,6 +7,12 @@ Put raws in data/x1d/, data/x2d/ (X2D II), data/x2d100c/ or data/cfv100c/. The t
 embedded in each raw, because that is what the camera or Phocus rendered. The JPEGs published next to the
 official samples are not used: 9 of 13 were made in Photoshop or Lightroom and show Adobe's
 colour instead.
+
+Thomas Hammoudi published measurements of 170 X2D II photos, raw against Phocus (CC BY 4.0). They need no raws.
+
+samples.csv says what each photo is for. "train" photos teach the look, "validation" photos help to choose
+between ideas, and "test" photos are only for the published comparison. No photographer is in both training and
+test. Never move a photo into or out of the test.
 """
 
 import argparse
@@ -18,6 +24,7 @@ import plistlib
 import re
 import struct
 import subprocess
+import urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import cv2
@@ -26,7 +33,7 @@ import rawpy
 from PIL import Image
 
 from hncs.camera import load_calibration
-from hncs.color import PROPHOTO_TO_XYZ, calibrate, srgb_decode
+from hncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, calibrate, srgb_decode
 from hncs.dcp import read_tags
 from hncs.raw import decode
 
@@ -40,6 +47,12 @@ BODIES = {
     "x2d100c": ("Hasselblad 100-20-Coated6", "x2d"),
     "cfv100c": ("Hasselblad 100-20-Coated6", "x2d"),
 }
+MEASURED = ("https://raw.githubusercontent.com/ThomasHMD/hncs-lightroom-profile/"
+            "f3e9f7fea33dd13d0e64c447198a63215a451465/data/")
+MEASURED_FILES, MEASURED_BLOCK = ("samples-pass1.npz", "samples-pass2.npz"), 16  # pixels per spot
+BRIGHTEST = srgb_decode(np.array(252 / 255))  # leave out what is blown out, in the picture or in the raw
+BRIGHTEST_RAW = 0.97
+WIDEST = 0.85  # skip the corners: vignetting differs
 LONG_SIDE, BLOCK = 1080, 6  # register at 1080 pixels, then average 6 x 6 blocks
 Image.MAX_IMAGE_PIXELS = None
 
@@ -114,21 +127,31 @@ def has_adaptive_tone(path):
     return bool(np.any(maker_note.get(_TONE_VALUES, 0)))
 
 
+def pair_name(row):
+    """The name under which one row of samples.csv is stored in data/pairs/."""
+    return f"{row['body']}-{'hammoudi-' if row['download'] == 'measured' else ''}{row['file'].split('.')[0]}"
+
+
 def find_raws():
-    """Every raw that shows an unedited Hasselblad rendering, as (path, body, scene name, group)."""
-    groups = {(row["body"], row["file"].lower()): row["group"] for row in samples()}
+    """Every raw in samples.csv that shows an unedited Hasselblad rendering, as (path, body, name)."""
+    known = {(row["body"], row["file"].lower()): row for row in samples()}
     raws = []
     for body in BODIES:
         for path in sorted(glob.glob(os.path.join(DATA, body, "*"))):
-            if not path.lower().endswith((".3fr", ".fff")) or phocus_edited(path):
+            if not path.lower().endswith((".3fr", ".fff")):
                 continue
-            file = os.path.basename(path)
-            key = (body, file.lower())
-            if key not in groups:
-                print(f"{path} is not in samples.csv, so it counts as a shoot of its own")
-            name = f"{body}-{file.split('.')[0]}"
-            raws.append((path, body, name, groups.get(key) or name))
+            row = known.get((body, os.path.basename(path).lower()))
+            if not row:
+                print(f"{path} is skipped. To use it, give it a row in samples.csv")
+            elif not phocus_edited(path):
+                raws.append((path, body, pair_name(row)))
     return raws
+
+
+def _save(name, usable, source, target, native, white_balance, radius, **about):
+    """Keep the usable spots of one photo."""
+    np.savez_compressed(os.path.join(PAIRS, name + ".npz"), x=source[usable], y=np.maximum(target[usable], 0),
+                        native=native[usable], edge=radius[usable] ** 2, white_balance=white_balance, **about)
 
 
 def _log_blur(x):
@@ -138,7 +161,7 @@ def _log_blur(x):
 
 def register(job):
     """Align the two images, then keep blocks that are flat, unclipped and away from the corners."""
-    path, body, name, group = job
+    path, body, name = job
     camera, look = BODIES[body]
     cv2.setNumThreads(1)
     with rawpy.imread(path) as raw:
@@ -166,7 +189,7 @@ def register(job):
                                       cv2.MOTION_HOMOGRAPHY, (3, 200, 1e-6), None, 5)
     lin = cv2.warpPerspective(lin, warp, size, flags=cv2.INTER_AREA | cv2.WARP_INVERSE_MAP,
                               borderValue=(-9, -9, -9))
-    bad = (lin.min(-1) < 0) | (lin.max(-1) >= srgb_decode(np.array(252 / 255))) | (native.max(-1) > 0.97)
+    bad = (lin.min(-1) < 0) | (lin.max(-1) >= BRIGHTEST) | (native.max(-1) > BRIGHTEST_RAW)
 
     h, w = size[1] // BLOCK, size[0] // BLOCK
 
@@ -175,12 +198,46 @@ def register(job):
     flat = blocks(np.log(lum + 1e-3)).std((1, 3))[..., 0] < 0.18  # skip edges: registration is not perfect
     yy, xx = np.mgrid[0:h, 0:w]
     radius = 2 * np.hypot((yy + 0.5) * BLOCK - size[1] / 2, (xx + 0.5) * BLOCK - size[0] / 2) / np.hypot(*size)
-    ok = ~blocks(bad)[..., 0].any((1, 3)) & flat & (radius < 0.85)  # skip corners: vignetting differs
-    np.savez_compressed(os.path.join(PAIRS, name + ".npz"), x=blocks(pp).mean((1, 3)),
-                        y=np.maximum(blocks(lin).mean((1, 3)), 0), ok=ok, body=body, look=look, group=group,
-                        native=blocks(native).mean((1, 3)), white_balance=wb,
-                        adaptive=has_adaptive_tone(path))
+    ok = ~blocks(bad)[..., 0].any((1, 3)) & flat & (radius < WIDEST)
+    _save(name, ok, blocks(pp).mean((1, 3)), blocks(lin).mean((1, 3)), blocks(native).mean((1, 3)), wb, radius,
+          adaptive=has_adaptive_tone(path))
     return f"{name:32s} aligned {corr:.3f}, {ok.mean():.0%} usable"
+
+
+def measured():
+    """Bring Thomas Hammoudi's measurements into the same form."""
+    folder = os.path.join(DATA, "measured")
+    os.makedirs(folder, exist_ok=True)
+    known = {row["file"]: row for row in samples() if row["download"] == "measured"}
+    camera, _ = BODIES["x2d"]
+    for file in MEASURED_FILES:
+        path = os.path.join(folder, file)
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(MEASURED + file, path)
+        with np.load(path) as data:
+            data = {key: data[key] for key in data.files}
+        for i, name in enumerate(map(str, data["noms"])):
+            if name not in known:
+                continue  # its author left it out as well: too few spots
+            here = data["image"] == i
+            native, wb = data["cam_rgb"][here], data["wb_as_shot"][i][:3].astype(float)
+            size = np.array([data["image_height"][i], data["image_width"][i]])
+            place = (np.stack([data["by"][here], data["bx"][here]], 1) + 0.5) * MEASURED_BLOCK - size / 2
+            radius = 2 * np.hypot(*place.T) / np.hypot(*size)
+
+            def usable(xyz):
+                rgb = xyz @ np.linalg.inv(SRGB_TO_XYZ).T
+                return rgb, (rgb.min(1) > -0.002) & (rgb.max(1) < BRIGHTEST)
+            target, ok = usable(data["phocus_xyz"][here])
+            ok &= (native.max(1) < BRIGHTEST_RAW) & (radius < WIDEST)
+            about = {}
+            if "jpeg_xyz" in data:  # only used to see how much Hasselblad differs from Hasselblad
+                jpeg, fine = usable(data["jpeg_xyz"][here])
+                ok &= fine
+                about["jpeg"] = np.maximum(jpeg[ok], 0)
+            _save(pair_name(known[name]), ok, calibrate(native, wb, load_calibration(camera)), target, native, wb, radius,
+                  adaptive=False, **about)
+    return f"{len(known)} photos measured by Thomas Hammoudi"
 
 
 def main():
@@ -191,6 +248,7 @@ def main():
     os.makedirs(PAIRS, exist_ok=True)
     for stale in glob.glob(os.path.join(PAIRS, "*.npz")):
         os.remove(stale)
+    print(measured())
     with ProcessPoolExecutor(6) as pool:
         for line in pool.map(register, find_raws()):
             print(line, flush=True)

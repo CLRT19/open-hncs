@@ -1,6 +1,8 @@
 """Step 2: fit one look per Hasselblad generation.
 
-    python -m calibration.fit    # rewrites hncs/looks.npz
+    python -m calibration.fit    # rewrites hncs/looks.npz and calibration/trained_on.json
+
+Only the training photos in samples.csv are used. The test photos are for calibration/benchmark.py alone.
 
 A look is a hue/saturation/value table plus a tone curve, exactly what a camera profile can
 hold. The table is a few global terms plus smooth local corrections. A penalty ties the two
@@ -11,7 +13,8 @@ offsets, and lens shading that Hasselblad corrects. Every scene gets its own "co
 absorb these. Without them they leak into the look and make it worse on new photos.
 """
 
-import glob
+import hashlib
+import json
 import os
 import zlib
 from dataclasses import dataclass
@@ -20,6 +23,7 @@ import numpy as np
 import torch
 
 import hncs
+from calibration import prepare
 from calibration.prepare import PAIRS
 from hncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ
 from hncs.look import LOOKS
@@ -31,6 +35,8 @@ SMOOTH_TABLE, SMALL_TABLE, SMALL_GLOBALS, SMOOTH_CURVE = 1.0, 0.1, 0.02, 0.05
 TIE_TABLES, TIE_CURVES = 1.0, 0.3
 PENALTY_SCALE, SMALL_CONDITIONS = 1 / 50, 0.02
 
+TRAINED_ON = os.path.join(os.path.dirname(__file__), "trained_on.json")
+FEWEST_SPOTS = 200  # a photo with fewer says little
 CONDITIONS = 5  # exposure, red, blue, shading, shading near the corners; all in stops
 
 _TO_SRGB = torch.tensor(PROPHOTO_TO_SRGB, dtype=torch.float32)
@@ -49,28 +55,36 @@ class Scene:
     edge: torch.Tensor  # squared distance from the centre: 0 in the middle, 1 in the corners
     native: np.ndarray = None  # the raw before calibration, for methods that bring their own
     white_balance: np.ndarray = None
+    jpeg: torch.Tensor = None  # the camera's own picture, where the target is from Phocus
+    photographer: str = ""
 
 
-def load_scenes(samples):
-    """Load up to `samples` spots per raw, picking rare colours more often than common ones."""
+def load_scenes(samples, split="train"):
+    """Load up to `samples` spots per photo, picking rare colours more often than common ones.
+
+    samples.csv alone decides which photos these are. Anything else in the folder is ignored."""
     scenes = []
-    for path in sorted(glob.glob(os.path.join(PAIRS, "*.npz"))):
-        name = os.path.basename(path)[:-4]
+    for row in prepare.samples():
+        name = prepare.pair_name(row)
+        path = os.path.join(PAIRS, name + ".npz")
+        if row["split"] != split or not os.path.exists(path):
+            continue
         with np.load(path) as pair:
-            usable = pair["ok"]
-            body, look, group = (str(pair[key]) for key in ("body", "look", "group"))
+            if len(pair["x"]) < FEWEST_SPOTS:
+                continue
             adaptive = bool(pair["adaptive"])
-            source, target = pair["x"][usable].astype(np.float32), pair["y"][usable].astype(np.float32)
-            native, white_balance = pair["native"][usable], pair["white_balance"]
-        half = np.array(usable.shape) / 2
-        edge = (((np.argwhere(usable) + 0.5 - half) ** 2).sum(1) / (half ** 2).sum()).astype(np.float32)
+            source, target, edge = (pair[key].astype(np.float32) for key in ("x", "y", "edge"))
+            native, white_balance = pair["native"], pair["white_balance"]
+            jpeg = torch.tensor(pair["jpeg"].astype(np.float32)) if "jpeg" in pair else None
         cells = np.round(lab(torch.tensor(target)).numpy() / [8, 6, 6]).astype(int)
         _, cell, count = np.unique(cells, axis=0, return_inverse=True, return_counts=True)
         weight = count[cell.ravel()] ** -0.5
         pick = np.random.default_rng(zlib.crc32(name.encode())).choice(
             len(source), min(samples, len(source)), replace=False, p=weight / weight.sum())
         parts = (torch.tensor(part[pick]) for part in (source, target, edge))
-        scenes.append(Scene(name, body, look, group, adaptive, *parts, native[pick], white_balance))
+        body = row["body"]
+        scenes.append(Scene(name, body, prepare.BODIES[body][1], row["group"] or name, adaptive, *parts, native[pick],
+                            white_balance, None if jpeg is None else jpeg[pick], row["source"]))
     return scenes
 
 
@@ -249,13 +263,22 @@ def fit(scenes, steps=160):
             for look, model in models.items()}
 
 
+def fingerprint():
+    """Identifies the looks that people download."""
+    parts = [np.asarray(part, np.float32).tobytes() for look in LOOKS.values() for part in (look.table, look.curve)]
+    return hashlib.sha256(b"".join(parts)).hexdigest()[:16]
+
+
 def main():
     scenes = [scene for scene in load_scenes(samples=2500) if not scene.adaptive]
     looks = fit(scenes, steps=350)
     path = os.path.join(os.path.dirname(hncs.__file__), "looks.npz")
     np.savez_compressed(path, **{f"{look}_{part}": value for look, parts in looks.items()
                                  for part, value in zip(("table", "curve"), parts)})
-    print(f"Fitted on {len(scenes)} raws from {len({scene.group for scene in scenes})} shoots: {path}")
+    with open(TRAINED_ON, "w", encoding="utf-8") as file:
+        json.dump({"looks": fingerprint(), "photos": [scene.name for scene in scenes]}, file, indent=1)
+        file.write("\n")
+    print(f"Fitted on {len(scenes)} photos from {len({scene.group for scene in scenes})} shoots: {path}")
 
 
 if __name__ == "__main__":

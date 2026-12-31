@@ -54,5 +54,5 @@ class Look:
 
 LOOKS = {look.key: look for look in (
     Look("x2d", "HNCS X2D II", exposure=0.55),
-    Look("x1d", "HNCS X1D", exposure=0.35),
+    Look("x1d", "HNCS X1D", exposure=0.40),
 )}

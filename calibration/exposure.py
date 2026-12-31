@@ -1,4 +1,4 @@
-"""Step 4: match brightness to the camera, using your own photos.
+"""Match brightness to the camera, using your own photos.
 
     python -m calibration.exposure "photos/*.ARW"
 
@@ -19,9 +19,11 @@ from concurrent.futures import ProcessPoolExecutor
 import cv2
 import numpy as np
 import rawpy
+import torch
+from colour.difference import delta_E_CIE2000
 from PIL import Image
 
-from calibration.evaluate import delta_e, to_lab
+from calibration.fit import lab
 from hncs.camera import PROFILE_FOLDERS, camera_name, load_calibration
 from hncs.color import apply_look, calibrate, srgb_decode, srgb_encode
 from hncs.dcp import read_dcp
@@ -30,6 +32,10 @@ from hncs.raw import decode
 
 STEPS = np.arange(-1.5, 2.6, 0.1)
 WIDTH = 180
+
+
+def _lab(linear_srgb):
+    return lab(torch.tensor(np.asarray(linear_srgb, np.float32))).numpy()
 
 
 def _camera_standard(camera):
@@ -62,7 +68,7 @@ def _matching_spots(path):
     usable = flat & (target.max(-1) < 0.97) & (native.max(-1) < 0.97)
     inside = np.zeros_like(usable)
     inside[size[1] // 6:-(size[1] // 6), WIDTH // 6:-(WIDTH // 6)] = True
-    return native[usable & inside], white_balance, to_lab(target[usable & inside])
+    return native[usable & inside], white_balance, _lab(target[usable & inside])
 
 
 def measure(path):
@@ -74,12 +80,12 @@ def measure(path):
     calibration = load_calibration(camera_name(path))
     standard = _camera_standard(calibration["UniqueCameraModel"])
     prophoto, look = calibrate(native, white_balance, standard), _profile_look(standard)
-    errors = [delta_e(apply_look(prophoto, *look, ev), target) for ev in STEPS]
+    errors = [delta_E_CIE2000(_lab(apply_look(prophoto, *look, ev)), target).mean() for ev in STEPS]
     row = [STEPS[np.argmin(errors)], min(errors)]
     prophoto = calibrate(native, white_balance, calibration)
     for look in LOOKS.values():
         table, curve = look.table, look.curve
-        gaps = [abs(np.median(to_lab(apply_look(prophoto, table, curve, ev))[:, 0] - target[:, 0])) for ev in STEPS]
+        gaps = [abs(np.median(_lab(apply_look(prophoto, table, curve, ev))[:, 0] - target[:, 0])) for ev in STEPS]
         row.append(STEPS[np.argmin(gaps)])
     return row
 

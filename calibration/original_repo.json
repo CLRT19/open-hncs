@@ -1,0 +1,65 @@
+{
+ "about": "apply_hncs() of songjiun10-collab/Hncs, version 513567c, run on the raw files of these test shoots on 30 December 2026. It got the same freedom to match exposure, white balance and lens shading. The spots were chosen by an earlier version of prepare.py. Shoots are left out if not every photo was scored.",
+ "shoots": {
+  "x1d-artist-2022-07-21": {
+   "photos": 1,
+   "matched": 3.0108,
+   "exposure": 3.5124
+  },
+  "x1d-artist-2022-07-22": {
+   "photos": 1,
+   "matched": 8.9165,
+   "exposure": 10.0859
+  },
+  "x1d-artist-2022-07-25": {
+   "photos": 1,
+   "matched": 4.8747,
+   "exposure": 5.155
+  },
+  "x1d-cooper-2020-08-18": {
+   "photos": 1,
+   "matched": 5.1051,
+   "exposure": 5.3934
+  },
+  "x1d-cooper-2020-08-21": {
+   "photos": 1,
+   "matched": 4.606,
+   "exposure": 5.124
+  },
+  "x1d-cooper-2020-08-23": {
+   "photos": 1,
+   "matched": 5.8968,
+   "exposure": 7.7017
+  },
+  "x2d-2025-09-01": {
+   "photos": 3,
+   "matched": 3.9649,
+   "exposure": 4.2844
+  },
+  "x2d-2025-09-02": {
+   "photos": 5,
+   "matched": 4.3561,
+   "exposure": 4.7702
+  },
+  "x2d-B0000044": {
+   "photos": 1,
+   "matched": 3.9657,
+   "exposure": 5.3904
+  },
+  "x2d100c-artist-2023-08-11": {
+   "photos": 1,
+   "matched": 6.6877,
+   "exposure": 7.1626
+  },
+  "x2d100c-milky-way": {
+   "photos": 2,
+   "matched": 0.6922,
+   "exposure": 0.8832
+  },
+  "x2d100c-sandoval-2026-09-27": {
+   "photos": 1,
+   "matched": 3.8462,
+   "exposure": 4.35
+  }
+ }
+}

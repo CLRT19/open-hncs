@@ -1,4 +1,4 @@
-"""Draw the README's accuracy chart from the recorded scores.
+"""Draw the README's accuracy chart from the results of the test.
 
     python -m calibration.chart    # rewrites docs/images/accuracy-light.svg and accuracy-dark.svg
 """
@@ -8,31 +8,24 @@ import os
 
 FOLDER = os.path.dirname(__file__)
 IMAGES = os.path.join(FOLDER, "..", "docs", "images")
-OTHERS = {  # name in baselines.json: (name in the chart, who made it)
+OTHERS = {  # name in benchmark.json: (name in the chart, who made it)
     "ThomasHMD": ("Lightroom profile", "ThomasHMD"),
     "baoraven": ("Sony A7C II profile", "baoraven"),
-    "Original repo": ("Original HNCS repo", "songjiun10-collab"),
 }
 FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
 THEMES = {  # text, quiet text, our bar, the other bars
     "light": ("#191919", "#666666", "#f47230", "#c9c9c9"),
     "dark": ("#efefef", "#9c9c9c", "#e76624", "#4a4a4a"),
 }
-LEFT, SCALE, ROW, BAR = 210, 112, 56, 24
+LEFT, SCALE, ROW, BAR = 210, 330, 56, 24
 
 
 def rows():
-    """[(name, maker, average difference)], ours first, for the X2D II look."""
-    def average(scores):
-        return sum(scores[shoot]["matched"] for shoot in shoots) / len(shoots)
-
-    with open(os.path.join(FOLDER, "scores.json"), encoding="utf-8") as file:
-        ours = json.load(file)["fixed tone"]
-    with open(os.path.join(FOLDER, "baselines.json"), encoding="utf-8") as file:
-        others = json.load(file)
-    shoots = [shoot for shoot, row in ours.items() if row["body"] != "x1d"]
-    return [("HNCS", "this project", average(ours)),
-            *((name, maker, average(others[key])) for key, (name, maker) in OTHERS.items())]
+    """[(name, maker, average difference)], ours first, on every test shoot from today's cameras."""
+    with open(os.path.join(FOLDER, "benchmark.json"), encoding="utf-8") as file:
+        shoots = [row for row in json.load(file)["shoots"].values() if row["body"] != "x1d"]
+    return [(name, maker, sum(row[key]["matched"] for row in shoots) / len(shoots))
+            for key, (name, maker) in {"HNCS": ("HNCS", "this project"), **OTHERS}.items()]
 
 
 def draw(theme):

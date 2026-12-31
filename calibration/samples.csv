@@ -1,285 +1,285 @@
-body,file,group,split,download,url,source
-x1d,x1d-II-sample-02.fff,,train,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-02.fff,Hasselblad
-x1d,x1d-II-sample-09.3FR,,train,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-09.3FR,Hasselblad
-x1d,B0000994.3FR,,train,manual,https://cdn.hasselblad.com/samples/B0000994.3FR,Hasselblad
-x1d,B0001395.3FR,,train,manual,https://cdn.hasselblad.com/samples/B0001395.3FR,Hasselblad
-x1d,x1d-xcd45-01.3FR,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-01.3FR,Hasselblad
-x1d,x1d-xcd45-03.3FR,x1d-2018-04-09,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-03.3FR,Hasselblad
-x1d,x1d-xcd45-04.3FR,x1d-2018-04-09,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-04.3FR,Hasselblad
-x1d,x1d-ii-xcd45p-01.fff,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-01.fff,Hasselblad
-x1d,x1d-ii-xcd45p-02.fff,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-02.fff,Hasselblad
-x1d,x1d-II-sample-01.fff,,train,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-01.fff,Hasselblad
-x1d,x1d-II-sample-06.3FR,,train,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-06.3FR,Hasselblad
-x1d,02709.fff,,train,manual,https://cdn.hasselblad.com/f/77891/x/f3c22318d0/02709.fff,Hasselblad
-x1d,00378.3FR,,train,manual,https://cdn.hasselblad.com/f/77891/x/d1ce5d1695/00378.3FR,Hasselblad
-x1d,XCD-120-01.fff,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-01.fff,Hasselblad
-x1d,XCD-120-02.fff,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-02.fff,Hasselblad
-x1d,XCD-120-03.fff,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-03.fff,Hasselblad
-x1d,XCD-120-04.fff,,train,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-04.fff,Hasselblad
-x1d,RawDB_X1DII_ISO100.3FR,,train,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X1D%20II%2050C/raw_modes/X1D%20II%2050C_ISO_100_Uncompressed.3FR,"RawDB, CC0"
-x1d,RawDB_X1D_ISO1600.3FR,,train,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X1D/raw_modes/Hasselblad%20X1D_ISO_1600_Uncompressed.3FR,"RawDB, CC0"
-x1d,Artist_X1D2.3FR,x1d-artist-2022-07-21,test,manual,https://drive.google.com/file/d/1NezMgJ3rIuO0TM6MWdGx6Mw3xo-qseos/view,Artist with Cameras (YouTube)
-x1d,Artist_X1D2b.3FR,x1d-artist-2022-07-22,test,manual,https://drive.google.com/file/d/10HnTwTyLk_2shNAW-LAqc0q87mm70Ln5/view,Artist with Cameras (YouTube)
-x1d,Artist_X1D2c.3FR,x1d-artist-2022-07-25,test,manual,https://drive.google.com/file/d/1V27F18veCrXbxwwx_ZVqpnR0EWLfnbkk/view,Artist with Cameras (YouTube)
-x1d,Cooper_danni_2321.fff,x1d-cooper-2020-08-21,test,manual,https://drive.google.com/file/d/1_LE8Kg0GhDxH-5bxuDuRtrctXT2PP9k5/view,Nigel Cooper (RedShark News)
-x1d,Cooper_danni_2344.fff,x1d-cooper-2020-08-21,test,manual,https://drive.google.com/file/d/1vIGCyj46ySrQ13MY5uXWJw3sFhfDH3x6/view,Nigel Cooper (RedShark News)
-x1d,Cooper_misc_2293.fff,x1d-cooper-2020-08-20,test,manual,https://drive.google.com/file/d/1nQmJ0ObxbAJmBH3d2Bjokc1tz84D2afJ/view,Nigel Cooper (RedShark News)
-x1d,Cooper_misc_2385.fff,x1d-cooper-2020-08-23,test,manual,https://drive.google.com/file/d/1sPBWFQqEO0n-U6beHtba0rTKdOmu1ig_/view,Nigel Cooper (RedShark News)
-x1d,Cooper_misc_2388.fff,x1d-cooper-2020-08-23,test,manual,https://drive.google.com/file/d/121YCEQcTKT5pyPeDbyODZqXr6Aw2Ue2U/view,Nigel Cooper (RedShark News)
-x1d,Cooper_zhaneta_2285.fff,x1d-cooper-2020-08-18,test,manual,https://drive.google.com/file/d/1k6NeOVT3Rs2XypjZ4BVt9AwEtm-TRkb1/view,Nigel Cooper (RedShark News)
-x1d,Fotopolis_B9410305.3FR,x1d-fotopolis-2017-01-11,test,direct,https://files.fotopolis.pl/download/B9410305.3FR,Fotopolis.pl
-x1d,Fotopolis_B9410331.3FR,x1d-fotopolis-2017-01-11,test,direct,https://files.fotopolis.pl/download/B9410331.3FR,Fotopolis.pl
-x1d,Fotopolis_B9410371.3FR,x1d-fotopolis-2017-01-11,test,direct,https://files.fotopolis.pl/download/B9410371.3FR,Fotopolis.pl
-x1d,Fotopolis_B9410403.3FR,x1d-fotopolis-2017-01-11,test,direct,https://files.fotopolis.pl/download/B9410403.3FR,Fotopolis.pl
-x2d,B_31325.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1BNbyF6qlJoJ6gW2FQPr3H_pV2gH9psTa/view,kmichels (GitHub)
-x2d,B_31326.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1mwhxOjLrlYYpIxsMyZOeRQnWY7xnjv_f/view,kmichels (GitHub)
-x2d,B_31327.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1c3X0yJFTjSmeMXvy09Wk1bxw8gCFkXVG/view,kmichels (GitHub)
-x2d,B_31328.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1G-YTPXarAIXFOvbl_AOpQDLen3T8QH00/view,kmichels (GitHub)
-x2d,B_31329.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1XZF3FEiRNBAaRWoLDIluMng7UeGZFWCD/view,kmichels (GitHub)
-x2d,B_31330.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1hgg5QH8IEaQ9uG2M_p5hgLkUbL6szH3Q/view,kmichels (GitHub)
-x2d,B_31331.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1C0QbaMGmsYeoJgdNdyravvSDDo4JV1r_/view,kmichels (GitHub)
-x2d,B_31332.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1uFHk72Kh1ezyx6xurPl9HbCEj5IYBtnZ/view,kmichels (GitHub)
-x2d,B_31333.3FR,x2d-chart,train,manual,https://drive.google.com/file/d/1v-pKlaIm2PSgrLr03D7ySPGyf63h2ImY/view,kmichels (GitHub)
-x2d,B0000044.3FR,,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000125.3FR,x2d-2025-09-01,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000203.3FR,x2d-2025-09-01,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000204.3FR,x2d-2025-09-01,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B00002333FR1756808191.3FR,x2d-2025-09-02,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000239.3FR,x2d-2025-09-02,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000241.3FR,x2d-2025-09-02,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000246.3FR,x2d-2025-09-02,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0000251.3FR,x2d-2025-09-02,test,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
-x2d,B0005227.3FR,,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0005493.3FR,x2d-2025-08-17,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0005534.3FR,x2d-2025-08-17,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0005784.3FR,x2d-2025-08-17,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0005922.3FR,x2d-sunset-portrait,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0006106.3FR,x2d-sunset-portrait,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0006131.3FR,x2d-sunset-portrait,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d,B0006219.3FR,x2d-sunset-portrait,train,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
-x2d100c,B0000039.3FR,x2d100c-studio-b,train,manual,https://drive.google.com/file/d/1RaVMMhZZ_2xAHC5Q3o0e-Acgx6KJhf-U/view,The Photo Gear (YouTube)
-x2d100c,B0000097.3FR,x2d100c-studio-b,train,manual,https://drive.google.com/file/d/1LzQ7VOx18Fgokcn8KSjr35PqbwdIHXBS/view,The Photo Gear (YouTube)
-x2d100c,B0000173.3FR,x2d100c-studio-b,train,manual,https://drive.google.com/file/d/1s8iXoa1SQy-STxTJwnl7OpaSIWTE0UFi/view,The Photo Gear (YouTube)
-x2d100c,B0008241.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1hc52_EJ-A5nshRdPCUXrHv4OIOCvuw2R/view,The Photo Gear (YouTube)
-x2d100c,B0008249.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1MV-I7ZB4isiDp06mXnhJXaVuhklRwhlx/view,The Photo Gear (YouTube)
-x2d100c,B0008254.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1bFB07HINjYem9cLLv8FNj2VhDZbscES2/view,The Photo Gear (YouTube)
-x2d100c,B0008268.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1h8rPdCwMgwn9FeEqXnfjAV7CAwoDV4X7/view,The Photo Gear (YouTube)
-x2d100c,B0008270.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1eXOlg8NAkW9UAsBsFGb4fGIOGgH_fVo5/view,The Photo Gear (YouTube)
-x2d100c,B0008273.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/19uk72u2QuoQN7QwXFGxWYx9O0SjG_Ipw/view,The Photo Gear (YouTube)
-x2d100c,B0008275.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1j7GTHftsG2L8y9u_1n_Olkm6tK64gA26/view,The Photo Gear (YouTube)
-x2d100c,B0008287.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1iWuiei-LQey6K-eYCCNxE8d96hwUYSvq/view,The Photo Gear (YouTube)
-x2d100c,B0008477.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1k5Wwh1pUuJG9R25TcBI0f5qbNgM1pxno/view,The Photo Gear (YouTube)
-x2d100c,B0008491.3FR,x2d100c-studio-a,train,manual,https://drive.google.com/file/d/1JVa0j86wSqBFNOzgK0rLKFj0-B0ytAad/view,The Photo Gear (YouTube)
-x2d100c,RawDB_X2D100C_ISO64.3FR,x2d100c-backyard,train,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X2D%20100C/raw_modes/X2D%20100C_ISO_64.3FR,"RawDB, CC0"
-x2d100c,RawDB_X2D100C_phocus.fff,x2d100c-backyard,train,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X2D%20100C/raw_modes/X2D_100C_16bit_4x3_phocus.fff,"RawDB, CC0"
-x2d100c,Koso_B0000705.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1Wpphpc5mGyGYuTTXdBHkQyV2utegTz2R/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000707.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1mzzLz2C9jYp41Ka0wvU5DiKxmz-7z4qt/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000717.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1qqerQyxmCOZfT1htvUnTCLGckCt58BpT/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000720.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1Cos0MJJABvdscfoM62LT4m89UopyXxFZ/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000728.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1XZorLN-b67wsuwIr_bl9FirWbb5_opC4/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000730.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1pSU1f6ArUORSMIH6V9x-odQfYTF4s8eR/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000731.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1Y55iuCl8_KUhcr_rLvjSnwk9M7ejLjnk/view,Daria Koso (YouTube)
-x2d100c,Koso_B0000740.3FR,x2d100c-koso-2023-03-31,test,manual,https://drive.google.com/file/d/1NcWR4KQREnL7txVSTHuiqLR9SHsz_AVI/view,Daria Koso (YouTube)
-x2d100c,Sandoval_LUIS-2.3FR,x2d100c-sandoval-2026-09-27,test,manual,https://drive.google.com/file/d/1vHC6dJrcDG_WiInNuk7ZsHa6Ft9Jwo-F/view,Luis de Sandoval (Threads)
-x2d100c,MilkyWay_B0001721.3FR,x2d100c-milky-way,test,manual,https://discuss.pixls.us/uploads/short-url/oB3sxKCeW6PLnK9CbsnBQmWtZL9.zip,"psalm19pix (discuss.pixls.us), CC0"
-x2d100c,MilkyWay_B0001736.3FR,x2d100c-milky-way,test,manual,https://discuss.pixls.us/uploads/short-url/6wQARPQ2HHCVfv3sztY2McYWtRR.zip,"psalm19pix (discuss.pixls.us), CC0"
-x2d100c,Artist_X2D.3FR,x2d100c-artist-2023-08-11,test,manual,https://drive.google.com/file/d/1Hs_sj-3xvSJdDXVq9jQ9gWnX0Ek5qtoq/view,Artist with Cameras (YouTube)
-cfv100c,B0000232.3FR,cfv100c-2025-02-09,train,direct,https://files.fm/down.php?i=qyhrxyewkk,Zavadskis (YouTube)
-cfv100c,B0000718.3FR,cfv100c-2025-02-16,test,direct,https://files.fm/down.php?i=c4dpffua8c,Zavadskis (YouTube)
-cfv100c,B0000739.3FR,cfv100c-2025-02-16,test,direct,https://files.fm/down.php?i=kdcgag7djd,Zavadskis (YouTube)
-cfv100c,B0000861.3FR,cfv100c-2025-02-16,test,direct,https://files.fm/down.php?i=uzqtz866bg,Zavadskis (YouTube)
-cfv100c,B0001026.3FR,cfv100c-2025-02-19,train,direct,https://files.fm/down.php?i=7mmvgw8ubb,Zavadskis (YouTube)
-cfv100c,B0001038.3FR,cfv100c-2025-02-19,train,direct,https://files.fm/down.php?i=6awsywyczc,Zavadskis (YouTube)
-cfv100c,B0001051.3FR,cfv100c-2025-03-03,test,direct,https://files.fm/down.php?i=3q7ex5kb9t,Zavadskis (YouTube)
-cfv100c,B0001111.3FR,cfv100c-2025-03-04,train,direct,https://files.fm/down.php?i=8zmf8nhg27,Zavadskis (YouTube)
-cfv100c,B0001530.3FR,cfv100c-2025-03-14,test,direct,https://files.fm/down.php?i=4hkhkhzfpv,Zavadskis (YouTube)
-cfv100c,B0001547.3FR,cfv100c-2025-03-14,test,direct,https://files.fm/down.php?i=cdgwun2run,Zavadskis (YouTube)
-cfv100c,B0001610.3FR,cfv100c-2025-03-17,train,direct,https://files.fm/down.php?i=4m44mw8eun,Zavadskis (YouTube)
-cfv100c,B0002032.3FR,cfv100c-2025-04-13,test,direct,https://files.fm/down.php?i=98z3qmdc2s,Zavadskis (YouTube)
-cfv100c,B0002033.3FR,cfv100c-2025-04-14,train,direct,https://files.fm/down.php?i=pxkaws26qk,Zavadskis (YouTube)
-cfv100c,B0002158.3FR,cfv100c-2025-04-19,test,direct,https://files.fm/down.php?i=dt2cxneys7,Zavadskis (YouTube)
-cfv100c,B0002918.3FR,cfv100c-2025-06-14,train,direct,https://files.fm/down.php?i=hmuunrr3k6,Zavadskis (YouTube)
-cfv100c,B0002929.3FR,cfv100c-2025-06-14,train,direct,https://files.fm/down.php?i=hmmtkcdsnv,Zavadskis (YouTube)
-cfv100c,B0002978.3FR,cfv100c-2025-06-14,train,direct,https://files.fm/down.php?i=w32gp64fv9,Zavadskis (YouTube)
-cfv100c,B0003109.3FR,cfv100c-2025-06-14,train,direct,https://files.fm/down.php?i=j8kdztewsr,Zavadskis (YouTube)
-cfv100c,B0003167.3FR,cfv100c-2025-06-14,train,direct,https://files.fm/down.php?i=jz2hj294mh,Zavadskis (YouTube)
-cfv100c,B0003205.3FR,cfv100c-2025-06-17,test,direct,https://files.fm/down.php?i=j387xr76hf,Zavadskis (YouTube)
-cfv100c,B0003212.3FR,cfv100c-2025-06-17,test,direct,https://files.fm/down.php?i=vr5y5w9svv,Zavadskis (YouTube)
-cfv100c,B0003673.3FR,cfv100c-2025-06-19,train,direct,https://files.fm/down.php?i=7a9krkbpvw,Zavadskis (YouTube)
-cfv100c,B0003834.3FR,cfv100c-2025-06-19,train,direct,https://files.fm/down.php?i=3uyg7cun3c,Zavadskis (YouTube)
-cfv100c,B0003881.3FR,cfv100c-2025-06-23,test,direct,https://files.fm/down.php?i=5brnyqvwbx,Zavadskis (YouTube)
-cfv100c,B0005464.3FR,cfv100c-2025-07-06,train,direct,https://files.fm/down.php?i=44f7a3nayj,Zavadskis (YouTube)
-cfv100c,B0005501.3FR,cfv100c-2025-07-06,train,direct,https://files.fm/down.php?i=y79gqjhasc,Zavadskis (YouTube)
-cfv100c,B0005569.3FR,cfv100c-2025-07-12,test,direct,https://files.fm/down.php?i=a5tt2q2kvc,Zavadskis (YouTube)
-cfv100c,B0006033.3FR,cfv100c-2025-07-12,test,direct,https://files.fm/down.php?i=jdjrvuvdvm,Zavadskis (YouTube)
-cfv100c,B0006065.3FR,cfv100c-2025-07-12,test,direct,https://files.fm/down.php?i=jedvp572ar,Zavadskis (YouTube)
-x2d,B0000003,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000006,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000010,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000014,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000019,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000023,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000026,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000030,x2d-hammoudi-01,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000063,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000086,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000107,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000120,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000137,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000146,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000155,x2d-hammoudi-02,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000253,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000256,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000261,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000263,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000269,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000272,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000278,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000283,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000285,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000286,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000289,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000291,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000295,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000297,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000299,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000324,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000328,x2d-hammoudi-03,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000355,x2d-hammoudi-04,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000377,x2d-hammoudi-04,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000390,x2d-hammoudi-04,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000394,x2d-hammoudi-04,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000404,x2d-hammoudi-04,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000440,x2d-hammoudi-05,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000506,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000510,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000513,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000517,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000518,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000520,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000521,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000523,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000526,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000529,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000531,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000534,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000538,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000539,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000544,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000546,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000563,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000566,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000575,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000576,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000583,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000584,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000585,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000586,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000587,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000588,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000589,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000590,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000591,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000592,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000593,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000594,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000595,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000596,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000597,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000601,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000604,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000605,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000606,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000607,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000608,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000609,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000611,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000612,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000613,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000614,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000615,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000616,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000617,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000618,x2d-hammoudi-06,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000709,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000710,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000711,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000713,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000715,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000719,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000721,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000726,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000728,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000731,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000733,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000738,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000740,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000744,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000746,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000747,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000751,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000753,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000754,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000758,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000760,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000765,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000766,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000767,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000768,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000769,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000773,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000782,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000783,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000788,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000791,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000799,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000804,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000825,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000831,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000838,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000859,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000882,x2d-hammoudi-07,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000954,x2d-hammoudi-08,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0000981,x2d-hammoudi-09,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001008,x2d-hammoudi-10,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001051,x2d-hammoudi-11,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001054,x2d-hammoudi-11,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001083,x2d-hammoudi-12,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001093,x2d-hammoudi-12,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001139,x2d-hammoudi-13,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001147,x2d-hammoudi-13,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001170,x2d-hammoudi-13,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001206,x2d-hammoudi-14,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001218,x2d-hammoudi-14,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001220,x2d-hammoudi-14,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001244,x2d-hammoudi-14,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001297,x2d-hammoudi-15,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001359,x2d-hammoudi-16,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001423,x2d-hammoudi-17,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001680,x2d-hammoudi-18,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0001940,x2d-hammoudi-19,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002092,x2d-hammoudi-20,test,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002294,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002295,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002298,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002300,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002304,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002328,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002345,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002348,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002352,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002355,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002359,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002379,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002383,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002387,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002391,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002393,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002395,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002396,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002399,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002402,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002404,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002406,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002408,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
-x2d,B0002409,x2d-hammoudi-21,train,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+body,file,group,split,note,download,url,source
+x1d,x1d-II-sample-02.fff,,train,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-02.fff,Hasselblad
+x1d,x1d-II-sample-09.3FR,,train,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-09.3FR,Hasselblad
+x1d,B0000994.3FR,,train,,manual,https://cdn.hasselblad.com/samples/B0000994.3FR,Hasselblad
+x1d,B0001395.3FR,,train,,manual,https://cdn.hasselblad.com/samples/B0001395.3FR,Hasselblad
+x1d,x1d-xcd45-01.3FR,,train,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-01.3FR,Hasselblad
+x1d,x1d-xcd45-03.3FR,x1d-2018-04-09,train,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-03.3FR,Hasselblad
+x1d,x1d-xcd45-04.3FR,x1d-2018-04-09,train,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-04.3FR,Hasselblad
+x1d,x1d-ii-xcd45p-01.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-01.fff,Hasselblad
+x1d,x1d-ii-xcd45p-02.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-02.fff,Hasselblad
+x1d,x1d-II-sample-01.fff,,train,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-01.fff,Hasselblad
+x1d,x1d-II-sample-06.3FR,,train,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-06.3FR,Hasselblad
+x1d,02709.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/f/77891/x/f3c22318d0/02709.fff,Hasselblad
+x1d,00378.3FR,,train,,manual,https://cdn.hasselblad.com/f/77891/x/d1ce5d1695/00378.3FR,Hasselblad
+x1d,XCD-120-01.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-01.fff,Hasselblad
+x1d,XCD-120-02.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-02.fff,Hasselblad
+x1d,XCD-120-03.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-03.fff,Hasselblad
+x1d,XCD-120-04.fff,,train,edited in Phocus,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-04.fff,Hasselblad
+x1d,RawDB_X1DII_ISO100.3FR,,train,,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X1D%20II%2050C/raw_modes/X1D%20II%2050C_ISO_100_Uncompressed.3FR,"RawDB, CC0"
+x1d,RawDB_X1D_ISO1600.3FR,,train,,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X1D/raw_modes/Hasselblad%20X1D_ISO_1600_Uncompressed.3FR,"RawDB, CC0"
+x1d,Artist_X1D2.3FR,x1d-artist-2022-07-21,test,,manual,https://drive.google.com/file/d/1NezMgJ3rIuO0TM6MWdGx6Mw3xo-qseos/view,Artist with Cameras (YouTube)
+x1d,Artist_X1D2b.3FR,x1d-artist-2022-07-22,test,,manual,https://drive.google.com/file/d/10HnTwTyLk_2shNAW-LAqc0q87mm70Ln5/view,Artist with Cameras (YouTube)
+x1d,Artist_X1D2c.3FR,x1d-artist-2022-07-25,test,,manual,https://drive.google.com/file/d/1V27F18veCrXbxwwx_ZVqpnR0EWLfnbkk/view,Artist with Cameras (YouTube)
+x1d,Cooper_danni_2321.fff,x1d-cooper-2020-08-21,test,edited in Phocus,manual,https://drive.google.com/file/d/1_LE8Kg0GhDxH-5bxuDuRtrctXT2PP9k5/view,Nigel Cooper (RedShark News)
+x1d,Cooper_danni_2344.fff,x1d-cooper-2020-08-21,test,,manual,https://drive.google.com/file/d/1vIGCyj46ySrQ13MY5uXWJw3sFhfDH3x6/view,Nigel Cooper (RedShark News)
+x1d,Cooper_misc_2293.fff,x1d-cooper-2020-08-20,test,edited in Phocus,manual,https://drive.google.com/file/d/1nQmJ0ObxbAJmBH3d2Bjokc1tz84D2afJ/view,Nigel Cooper (RedShark News)
+x1d,Cooper_misc_2385.fff,x1d-cooper-2020-08-23,test,edited in Phocus,manual,https://drive.google.com/file/d/1sPBWFQqEO0n-U6beHtba0rTKdOmu1ig_/view,Nigel Cooper (RedShark News)
+x1d,Cooper_misc_2388.fff,x1d-cooper-2020-08-23,test,,manual,https://drive.google.com/file/d/121YCEQcTKT5pyPeDbyODZqXr6Aw2Ue2U/view,Nigel Cooper (RedShark News)
+x1d,Cooper_zhaneta_2285.fff,x1d-cooper-2020-08-18,test,,manual,https://drive.google.com/file/d/1k6NeOVT3Rs2XypjZ4BVt9AwEtm-TRkb1/view,Nigel Cooper (RedShark News)
+x1d,Fotopolis_B9410305.3FR,x1d-fotopolis-2017-01-11,test,,direct,https://files.fotopolis.pl/download/B9410305.3FR,Fotopolis.pl
+x1d,Fotopolis_B9410331.3FR,x1d-fotopolis-2017-01-11,test,,direct,https://files.fotopolis.pl/download/B9410331.3FR,Fotopolis.pl
+x1d,Fotopolis_B9410371.3FR,x1d-fotopolis-2017-01-11,test,,direct,https://files.fotopolis.pl/download/B9410371.3FR,Fotopolis.pl
+x1d,Fotopolis_B9410403.3FR,x1d-fotopolis-2017-01-11,test,,direct,https://files.fotopolis.pl/download/B9410403.3FR,Fotopolis.pl
+x2d,B_31325.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1BNbyF6qlJoJ6gW2FQPr3H_pV2gH9psTa/view,kmichels (GitHub)
+x2d,B_31326.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1mwhxOjLrlYYpIxsMyZOeRQnWY7xnjv_f/view,kmichels (GitHub)
+x2d,B_31327.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1c3X0yJFTjSmeMXvy09Wk1bxw8gCFkXVG/view,kmichels (GitHub)
+x2d,B_31328.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1G-YTPXarAIXFOvbl_AOpQDLen3T8QH00/view,kmichels (GitHub)
+x2d,B_31329.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1XZF3FEiRNBAaRWoLDIluMng7UeGZFWCD/view,kmichels (GitHub)
+x2d,B_31330.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1hgg5QH8IEaQ9uG2M_p5hgLkUbL6szH3Q/view,kmichels (GitHub)
+x2d,B_31331.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1C0QbaMGmsYeoJgdNdyravvSDDo4JV1r_/view,kmichels (GitHub)
+x2d,B_31332.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1uFHk72Kh1ezyx6xurPl9HbCEj5IYBtnZ/view,kmichels (GitHub)
+x2d,B_31333.3FR,x2d-chart,train,,manual,https://drive.google.com/file/d/1v-pKlaIm2PSgrLr03D7ySPGyf63h2ImY/view,kmichels (GitHub)
+x2d,B0000044.3FR,,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000125.3FR,x2d-2025-09-01,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000203.3FR,x2d-2025-09-01,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000204.3FR,x2d-2025-09-01,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B00002333FR1756808191.3FR,x2d-2025-09-02,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000239.3FR,x2d-2025-09-02,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000241.3FR,x2d-2025-09-02,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000246.3FR,x2d-2025-09-02,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0000251.3FR,x2d-2025-09-02,test,,manual,https://drive.google.com/drive/folders/1awM7WtBBk00m0uJoR7VvwNyWRzZmgh3T,songjiun10-collab (GitHub)
+x2d,B0005227.3FR,,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0005493.3FR,x2d-2025-08-17,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0005534.3FR,x2d-2025-08-17,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0005784.3FR,x2d-2025-08-17,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0005922.3FR,x2d-sunset-portrait,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0006106.3FR,x2d-sunset-portrait,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0006131.3FR,x2d-sunset-portrait,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d,B0006219.3FR,x2d-sunset-portrait,train,,manual,https://drive.google.com/file/d/1Kle09lY1bCt-3H2qPqVsT691-vx_YyTp/view,Tony & Chelsea Northrup (YouTube)
+x2d100c,B0000039.3FR,x2d100c-studio-b,train,,manual,https://drive.google.com/file/d/1RaVMMhZZ_2xAHC5Q3o0e-Acgx6KJhf-U/view,The Photo Gear (YouTube)
+x2d100c,B0000097.3FR,x2d100c-studio-b,train,,manual,https://drive.google.com/file/d/1LzQ7VOx18Fgokcn8KSjr35PqbwdIHXBS/view,The Photo Gear (YouTube)
+x2d100c,B0000173.3FR,x2d100c-studio-b,train,,manual,https://drive.google.com/file/d/1s8iXoa1SQy-STxTJwnl7OpaSIWTE0UFi/view,The Photo Gear (YouTube)
+x2d100c,B0008241.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1hc52_EJ-A5nshRdPCUXrHv4OIOCvuw2R/view,The Photo Gear (YouTube)
+x2d100c,B0008249.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1MV-I7ZB4isiDp06mXnhJXaVuhklRwhlx/view,The Photo Gear (YouTube)
+x2d100c,B0008254.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1bFB07HINjYem9cLLv8FNj2VhDZbscES2/view,The Photo Gear (YouTube)
+x2d100c,B0008268.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1h8rPdCwMgwn9FeEqXnfjAV7CAwoDV4X7/view,The Photo Gear (YouTube)
+x2d100c,B0008270.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1eXOlg8NAkW9UAsBsFGb4fGIOGgH_fVo5/view,The Photo Gear (YouTube)
+x2d100c,B0008273.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/19uk72u2QuoQN7QwXFGxWYx9O0SjG_Ipw/view,The Photo Gear (YouTube)
+x2d100c,B0008275.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1j7GTHftsG2L8y9u_1n_Olkm6tK64gA26/view,The Photo Gear (YouTube)
+x2d100c,B0008287.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1iWuiei-LQey6K-eYCCNxE8d96hwUYSvq/view,The Photo Gear (YouTube)
+x2d100c,B0008477.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1k5Wwh1pUuJG9R25TcBI0f5qbNgM1pxno/view,The Photo Gear (YouTube)
+x2d100c,B0008491.3FR,x2d100c-studio-a,train,,manual,https://drive.google.com/file/d/1JVa0j86wSqBFNOzgK0rLKFj0-B0ytAad/view,The Photo Gear (YouTube)
+x2d100c,RawDB_X2D100C_ISO64.3FR,x2d100c-backyard,train,,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X2D%20100C/raw_modes/X2D%20100C_ISO_64.3FR,"RawDB, CC0"
+x2d100c,RawDB_X2D100C_phocus.fff,x2d100c-backyard,train,,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X2D%20100C/raw_modes/X2D_100C_16bit_4x3_phocus.fff,"RawDB, CC0"
+x2d100c,Koso_B0000705.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1Wpphpc5mGyGYuTTXdBHkQyV2utegTz2R/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000707.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1mzzLz2C9jYp41Ka0wvU5DiKxmz-7z4qt/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000717.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1qqerQyxmCOZfT1htvUnTCLGckCt58BpT/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000720.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1Cos0MJJABvdscfoM62LT4m89UopyXxFZ/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000728.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1XZorLN-b67wsuwIr_bl9FirWbb5_opC4/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000730.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1pSU1f6ArUORSMIH6V9x-odQfYTF4s8eR/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000731.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1Y55iuCl8_KUhcr_rLvjSnwk9M7ejLjnk/view,Daria Koso (YouTube)
+x2d100c,Koso_B0000740.3FR,x2d100c-koso-2023-03-31,test,,manual,https://drive.google.com/file/d/1NcWR4KQREnL7txVSTHuiqLR9SHsz_AVI/view,Daria Koso (YouTube)
+x2d100c,Sandoval_LUIS-2.3FR,x2d100c-sandoval-2026-09-27,test,,manual,https://drive.google.com/file/d/1vHC6dJrcDG_WiInNuk7ZsHa6Ft9Jwo-F/view,Luis de Sandoval (Threads)
+x2d100c,MilkyWay_B0001721.3FR,x2d100c-milky-way,test,,manual,https://discuss.pixls.us/uploads/short-url/oB3sxKCeW6PLnK9CbsnBQmWtZL9.zip,"psalm19pix (discuss.pixls.us), CC0"
+x2d100c,MilkyWay_B0001736.3FR,x2d100c-milky-way,test,,manual,https://discuss.pixls.us/uploads/short-url/6wQARPQ2HHCVfv3sztY2McYWtRR.zip,"psalm19pix (discuss.pixls.us), CC0"
+x2d100c,Artist_X2D.3FR,x2d100c-artist-2023-08-11,test,,manual,https://drive.google.com/file/d/1Hs_sj-3xvSJdDXVq9jQ9gWnX0Ek5qtoq/view,Artist with Cameras (YouTube)
+cfv100c,B0000232.3FR,cfv100c-2025-02-09,train,,direct,https://files.fm/down.php?i=qyhrxyewkk,Zavadskis (YouTube)
+cfv100c,B0000718.3FR,cfv100c-2025-02-16,train,,direct,https://files.fm/down.php?i=c4dpffua8c,Zavadskis (YouTube)
+cfv100c,B0000739.3FR,cfv100c-2025-02-16,train,,direct,https://files.fm/down.php?i=kdcgag7djd,Zavadskis (YouTube)
+cfv100c,B0000861.3FR,cfv100c-2025-02-16,train,,direct,https://files.fm/down.php?i=uzqtz866bg,Zavadskis (YouTube)
+cfv100c,B0001026.3FR,cfv100c-2025-02-19,train,,direct,https://files.fm/down.php?i=7mmvgw8ubb,Zavadskis (YouTube)
+cfv100c,B0001038.3FR,cfv100c-2025-02-19,train,,direct,https://files.fm/down.php?i=6awsywyczc,Zavadskis (YouTube)
+cfv100c,B0001051.3FR,cfv100c-2025-03-03,train,,direct,https://files.fm/down.php?i=3q7ex5kb9t,Zavadskis (YouTube)
+cfv100c,B0001111.3FR,cfv100c-2025-03-04,train,,direct,https://files.fm/down.php?i=8zmf8nhg27,Zavadskis (YouTube)
+cfv100c,B0001530.3FR,cfv100c-2025-03-14,train,,direct,https://files.fm/down.php?i=4hkhkhzfpv,Zavadskis (YouTube)
+cfv100c,B0001547.3FR,cfv100c-2025-03-14,train,,direct,https://files.fm/down.php?i=cdgwun2run,Zavadskis (YouTube)
+cfv100c,B0001610.3FR,cfv100c-2025-03-17,train,,direct,https://files.fm/down.php?i=4m44mw8eun,Zavadskis (YouTube)
+cfv100c,B0002032.3FR,cfv100c-2025-04-13,train,,direct,https://files.fm/down.php?i=98z3qmdc2s,Zavadskis (YouTube)
+cfv100c,B0002033.3FR,cfv100c-2025-04-14,train,,direct,https://files.fm/down.php?i=pxkaws26qk,Zavadskis (YouTube)
+cfv100c,B0002158.3FR,cfv100c-2025-04-19,train,,direct,https://files.fm/down.php?i=dt2cxneys7,Zavadskis (YouTube)
+cfv100c,B0002918.3FR,cfv100c-2025-06-14,train,,direct,https://files.fm/down.php?i=hmuunrr3k6,Zavadskis (YouTube)
+cfv100c,B0002929.3FR,cfv100c-2025-06-14,train,,direct,https://files.fm/down.php?i=hmmtkcdsnv,Zavadskis (YouTube)
+cfv100c,B0002978.3FR,cfv100c-2025-06-14,train,,direct,https://files.fm/down.php?i=w32gp64fv9,Zavadskis (YouTube)
+cfv100c,B0003109.3FR,cfv100c-2025-06-14,train,,direct,https://files.fm/down.php?i=j8kdztewsr,Zavadskis (YouTube)
+cfv100c,B0003167.3FR,cfv100c-2025-06-14,train,,direct,https://files.fm/down.php?i=jz2hj294mh,Zavadskis (YouTube)
+cfv100c,B0003205.3FR,cfv100c-2025-06-17,train,,direct,https://files.fm/down.php?i=j387xr76hf,Zavadskis (YouTube)
+cfv100c,B0003212.3FR,cfv100c-2025-06-17,train,,direct,https://files.fm/down.php?i=vr5y5w9svv,Zavadskis (YouTube)
+cfv100c,B0003673.3FR,cfv100c-2025-06-19,train,,direct,https://files.fm/down.php?i=7a9krkbpvw,Zavadskis (YouTube)
+cfv100c,B0003834.3FR,cfv100c-2025-06-19,train,,direct,https://files.fm/down.php?i=3uyg7cun3c,Zavadskis (YouTube)
+cfv100c,B0003881.3FR,cfv100c-2025-06-23,train,,direct,https://files.fm/down.php?i=5brnyqvwbx,Zavadskis (YouTube)
+cfv100c,B0005464.3FR,cfv100c-2025-07-06,train,,direct,https://files.fm/down.php?i=44f7a3nayj,Zavadskis (YouTube)
+cfv100c,B0005501.3FR,cfv100c-2025-07-06,train,,direct,https://files.fm/down.php?i=y79gqjhasc,Zavadskis (YouTube)
+cfv100c,B0005569.3FR,cfv100c-2025-07-12,train,,direct,https://files.fm/down.php?i=a5tt2q2kvc,Zavadskis (YouTube)
+cfv100c,B0006033.3FR,cfv100c-2025-07-12,train,,direct,https://files.fm/down.php?i=jdjrvuvdvm,Zavadskis (YouTube)
+cfv100c,B0006065.3FR,cfv100c-2025-07-12,train,,direct,https://files.fm/down.php?i=jedvp572ar,Zavadskis (YouTube)
+x2d,B0000003,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000006,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000010,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000014,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000019,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000023,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000026,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000030,x2d-hammoudi-01,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000063,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000086,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000107,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000120,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000137,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000146,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000155,x2d-hammoudi-02,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000253,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000256,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000261,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000263,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000269,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000272,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000278,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000283,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000285,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000286,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000289,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000291,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000295,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000297,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000299,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000324,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000328,x2d-hammoudi-03,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000355,x2d-hammoudi-04,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000377,x2d-hammoudi-04,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000390,x2d-hammoudi-04,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000394,x2d-hammoudi-04,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000404,x2d-hammoudi-04,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000440,x2d-hammoudi-05,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000506,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000510,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000513,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000517,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000518,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000520,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000521,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000523,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000526,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000529,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000531,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000534,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000538,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000539,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000544,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000546,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000563,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000566,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000575,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000576,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000583,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000584,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000585,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000586,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000587,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000588,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000589,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000590,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000591,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000592,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000593,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000594,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000595,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000596,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000597,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000601,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000604,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000605,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000606,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000607,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000608,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000609,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000611,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000612,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000613,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000614,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000615,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000616,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000617,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000618,x2d-hammoudi-06,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000709,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000710,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000711,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000713,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000715,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000719,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000721,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000726,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000728,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000731,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000733,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000738,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000740,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000744,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000746,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000747,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000751,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000753,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000754,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000758,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000760,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000765,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000766,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000767,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000768,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000769,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000773,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000782,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000783,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000788,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000791,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000799,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000804,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000825,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000831,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000838,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000859,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000882,x2d-hammoudi-07,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000954,x2d-hammoudi-08,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0000981,x2d-hammoudi-09,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001008,x2d-hammoudi-10,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001051,x2d-hammoudi-11,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001054,x2d-hammoudi-11,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001083,x2d-hammoudi-12,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001093,x2d-hammoudi-12,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001139,x2d-hammoudi-13,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001147,x2d-hammoudi-13,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001170,x2d-hammoudi-13,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001206,x2d-hammoudi-14,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001218,x2d-hammoudi-14,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001220,x2d-hammoudi-14,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001244,x2d-hammoudi-14,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001297,x2d-hammoudi-15,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001359,x2d-hammoudi-16,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001423,x2d-hammoudi-17,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001680,x2d-hammoudi-18,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0001940,x2d-hammoudi-19,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002092,x2d-hammoudi-20,test,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002294,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002295,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002298,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002300,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002304,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002328,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002345,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002348,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002352,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002355,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002359,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002379,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002383,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002387,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002391,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002393,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002395,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002396,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002399,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002402,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002404,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002406,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002408,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"
+x2d,B0002409,x2d-hammoudi-21,validation,,measured,https://github.com/ThomasHMD/hncs-lightroom-profile/tree/f3e9f7fea33dd13d0e64c447198a63215a451465/data,"Thomas Hammoudi (GitHub), CC BY 4.0"

@@ -9,17 +9,19 @@ One goal: given a raw photo from a Sony A7R III, produce the image a Hasselblad 
 ```bash
 pip install -e ".[calibration]"
 python -m unittest discover -s tests -t .
-python -m calibration.evaluate
+python -m calibration.evaluate     # try an idea: scores on training and validation photos
+python -m calibration.benchmark    # publish a result: scores on the test photos
 ```
 
 ## Rules
 
-- **Measure before changing colour.** A new look must score better on held-out scenes, compared per scene with `calibration.evaluate.compare`.
+- **Measure before changing colour.** A new look must score better in `calibration.evaluate`, compared per shoot with `compare()`.
+- **The test is only for publishing.** `calibration/samples.csv` marks every photo as train, validation or test. Never fit, tune or choose with a test photo, and never move a photo into or out of the test. Every published score comes from the test, and from exactly the look that people download.
 - **Train only on unedited Hasselblad renderings.** Published JPEGs are often Adobe's colour. See `docs/accuracy.md`.
-- **One shoot is one test.** Raws of one photographer's day share a `group` in `calibration/samples.csv` and are held out together.
+- **One shoot is one test.** Raws of one photographer's day share a `group` in `calibration/samples.csv` and stay in one part.
 - **Follow the DNG standard.** `hncs/color.py` must render like Adobe does, or the profile and the command line drift apart.
 - **Published numbers follow from the `.json` files in `calibration/`.** Tests check this.
-- **Never fit on `second_test`.** It is our only test on photos that no choice was based on.
+- **Never fit on Thomas Hammoudi's photos.** They are for validation and test only, so the test has a photographer the look never learned from.
 - **Say where a competitor comes from:** author, link, version, licence. Score it only on cameras it is made for, and say so when it wins.
 - **Raise `__version__` with every change to `hncs/`.** `uvx` keeps serving the old copy until the number changes.
 - **Never commit** raw files, `.dcp` files, Adobe's data, other people's LUTs, or photos without permission from the photographer.

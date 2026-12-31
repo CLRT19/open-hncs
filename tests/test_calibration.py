@@ -1,3 +1,6 @@
+import contextlib
+import importlib
+import io
 import json
 import os
 import plistlib
@@ -9,7 +12,7 @@ from unittest import mock
 import numpy as np
 import torch
 
-from calibration import chart, evaluate, fit, others, prepare, second_test
+from calibration import benchmark, chart, evaluate, fit, others, prepare
 from hncs import LOOKS
 from hncs.color import apply_look
 from hncs.dcp import read_dcp, write_dcp
@@ -26,6 +29,13 @@ def phocus_file(points=(), **sliders):
     file.write(b"raw data" + plistlib.dumps({"CurrentIx": 1, "ImageSettings": [older, current]}) + b"raw data")
     file.flush()
     return file
+
+
+class CommandsTest(unittest.TestCase):
+    def test_every_documented_command_starts(self):
+        for name in set(re.findall(r"python -m calibration\.(\w+)", read("docs", "accuracy.md") + read("CLAUDE.md"))):
+            with self.subTest(name):
+                self.assertTrue(callable(importlib.import_module(f"calibration.{name}").main))
 
 
 class PrepareTest(unittest.TestCase):
@@ -46,7 +56,22 @@ class PrepareTest(unittest.TestCase):
             for i, name in enumerate(names):
                 with open(os.path.join(folder, "x2d", name if i else name.lower()), "wb") as file:
                     file.write(b"raw data")
-            self.assertEqual([group for *_, group in prepare.find_raws()], ["x2d-2025-09-01"] * len(names))
+                with open(os.path.join(folder, "x2d", "copy " + name), "wb") as file:
+                    file.write(b"not in samples.csv")
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                found = [name for *_, name in prepare.find_raws()]
+        groups = {prepare.pair_name(row): row["group"] for row in prepare.samples()}
+        self.assertEqual([groups[name] for name in found], ["x2d-2025-09-01"] * len(names))
+        self.assertEqual(output.getvalue().count("is skipped"), len(names))
+
+    def test_the_test_photos_come_from_other_photographers(self):
+        parts = {"train": set(), "validation": set(), "test": set()}
+        shoots = {}
+        for row in prepare.samples():
+            parts[row["split"]].add(row["source"])
+            shoots.setdefault(row["group"] or prepare.pair_name(row), set()).add(row["split"])
+        self.assertFalse(parts["train"] & (parts["validation"] | parts["test"]))
+        self.assertEqual([shoot for shoot, found in shoots.items() if len(found) > 1], [])
 
 
 class FitTest(unittest.TestCase):
@@ -84,15 +109,70 @@ class OthersTest(unittest.TestCase):
                 np.testing.assert_allclose(fit.encode(found), fit.encode(expected), atol=6e-3)
 
 
-class HeldOutTest(unittest.TestCase):
-    def test_a_shoot_is_never_scored_with_a_look_that_saw_it(self):
+class SplitTest(unittest.TestCase):
+    def test_only_training_photos_teach_a_look(self):
+        """And a training shoot is scored with a look that never saw it."""
         empty = torch.zeros(1, 3), torch.zeros(1, 3), torch.zeros(1)
-        scenes = [fit.Scene(f"{group}{i}", "x2d", "x2d", group, adaptive, *empty)
-                  for group in "abc" for i, adaptive in enumerate((False, True))]
-        with (mock.patch.object(evaluate, "_scenes", scenes), mock.patch.object(evaluate, "score", return_value=dict.fromkeys(evaluate.KINDS, 0)),
-              mock.patch.object(evaluate, "fit", return_value={"x2d": (np.zeros(1), np.zeros(1))}) as fitted):
-            evaluate.score_held_out(("b", False))
-        self.assertEqual({scene.group for scene in fitted.call_args.args[0]}, {"a", "c"})
+        scenes = [(split, fit.Scene(group, "x2d", "x2d", group, False, *empty))
+                  for split, group in (("train", "a"), ("train", "b"), ("train", "c"), ("validation", "d"))]
+        for shoot, teachers in (("b", ["a", "c"]), ("d", ["a", "b", "c"])):
+            with (self.subTest(shoot), mock.patch.object(evaluate, "_scenes", scenes),
+                  mock.patch.object(evaluate, "score", return_value=dict.fromkeys(evaluate.KINDS, 0)),
+                  mock.patch.object(evaluate, "fit", return_value={"x2d": (np.zeros(1), np.zeros(1))}) as fitted):
+                evaluate.score_held_out(shoot)
+                self.assertEqual([scene.group for scene in fitted.call_args.args[0]], teachers)
+
+    def test_photos_are_loaded_from_one_part_only(self):
+        """Neither photos of another part nor stray copies get in."""
+        spots = np.random.default_rng(5).random((300, 3))
+        rows = [{"body": "x2d", "file": split + ".3FR", "group": "", "split": split, "download": "", "source": split}
+                for split in ("train", "validation", "test")]
+        with (tempfile.TemporaryDirectory() as folder, mock.patch.object(fit, "PAIRS", folder),
+              mock.patch.object(prepare, "samples", return_value=rows)):
+            for name in ("x2d-train", "x2d-train 2", "x2d-validation", "x2d-test", "x2d-unknown"):
+                np.savez(os.path.join(folder, name + ".npz"), x=spots, y=spots, native=spots, edge=spots[:, 0],
+                         white_balance=np.ones(3), adaptive=False)
+            self.assertEqual([scene.name for scene in fit.load_scenes(100)], ["x2d-train"])
+            self.assertEqual([scene.name for scene in fit.load_scenes(100, "test")], ["x2d-test"])
+
+    def test_the_look_on_offer_learned_from_training_photos_only(self):
+        trained = json.loads(read("calibration", "trained_on.json"))
+        self.assertEqual(trained["looks"], fit.fingerprint(), "run python -m calibration.fit")
+        rows = {prepare.pair_name(row): row for row in prepare.samples()}
+        self.assertEqual({rows[name]["split"] for name in trained["photos"]}, {"train"})
+
+    def test_the_benchmark_refuses_an_unfair_test(self):
+        empty = torch.zeros(1, 3), torch.zeros(1, 3), torch.zeros(1)
+        rows = {prepare.pair_name(row): row for row in prepare.samples()}
+        fair = [fit.Scene(name, row["body"], "x2d", row["group"], False, *empty, photographer=row["source"])
+                for name, row in rows.items() if row["split"] == "test" and not row["note"]]
+        self.assertEqual(list(benchmark.problems(fair)), [])
+        self.assertIn("is missing", " ".join(benchmark.problems(fair[1:])))
+        teacher = next(fit.Scene(name, row["body"], "x2d", row["group"], False, *empty, photographer=row["source"])
+                       for name, row in rows.items() if row["split"] == "train")
+        self.assertIn("learned from the photographer", " ".join(benchmark.problems([*fair, teacher])))
+        with mock.patch.object(benchmark, "fingerprint", return_value="another look"):
+            self.assertIn("does not describe", " ".join(benchmark.problems(fair)))
+
+
+class StatisticsTest(unittest.TestCase):
+    def test_many_shoots_by_one_person_do_not_count_as_many_opinions(self):
+        difference = np.tile([0.1, 0.3, 0.5], 4)
+        ours = np.zeros(12)
+        alone = evaluate.compare(ours, difference, np.arange(12))
+        together = evaluate.compare(ours, difference, np.tile([0, 1, 2], 4))
+        self.assertAlmostEqual(alone["difference"], together["difference"])
+        self.assertGreater(together["high"] - together["low"], 2 * (alone["high"] - alone["low"]))
+        self.assertEqual(evaluate.margin([1, 2], ["one", "one"]), float("inf"))
+
+    def test_with_one_shoot_each_it_is_the_usual_interval(self):
+        values = [1.0, 2.0, 4.0, 5.0]
+        usual = 3.182446 * np.std(values, ddof=1) / 2
+        self.assertAlmostEqual(evaluate.margin(values, range(4)), usual, places=4)
+
+    def test_comparison_can_be_inconclusive(self):
+        result = evaluate.compare([1, 2, 3, 4], [2, 1, 4, 3], range(4))
+        self.assertTrue(result["low"] <= 0 <= result["high"])
 
 
 def read(*path):
@@ -177,11 +257,6 @@ class ScoresTest(unittest.TestCase):
         x1d, x2d = ([row for row in rows if (row["body"] == "x1d") == old] for old in (True, False))
         self.assertIn(f"{fresh['raws']} more raw files from {len(rows)} new shoots", self.accuracy)
         self.assertIn(f"It scored {mean(rows):.2f}: the X2D II look {mean(x2d):.2f} and the X1D look {mean(x1d):.2f}.", self.accuracy)
-
-    def test_comparison_can_be_inconclusive(self):
-        result = evaluate.compare([1, 2, 3, 4], [2, 1, 4, 3])
-        self.assertTrue(result["low"] <= 0 <= result["high"])
-
 
 if __name__ == "__main__":
     unittest.main()
