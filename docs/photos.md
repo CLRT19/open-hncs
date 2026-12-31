@@ -22,5 +22,5 @@ moment, in the picture style the photographer had chosen. *Landscape* and *Vivid
 
 **What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else.
 
-**Using them.** The MIT licence covers the code, not the photos. Our versions of the CC BY-SA photos are shared under that same
+**Using them.** The MIT licence covers the code and the looks, not the photos. Our versions of the CC BY-SA photos are shared under that same
 licence: you may use them if you credit the photographer and keep the licence.

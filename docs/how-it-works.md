@@ -18,13 +18,17 @@ the same neutral colour space. HNCS reads it from your computer. None of it is i
 What remains is taste: how deep a blue sky gets, how skin glows, how highlights fade to white. This
 is what people mean by Hasselblad colour, and it is what this project measures.
 
-A Hasselblad raw file also contains a small preview, rendered by Hasselblad. So each file holds both
+A Hasselblad raw file also contains a preview, rendered by Hasselblad. So each file holds both
 the question (what the sensor saw) and the answer (what Hasselblad made of it). Comparing the two,
 over many photos, reveals the look. It is stored in two parts:
 
 - **A colour table.** For 24 hues, 7 levels of saturation and 7 levels of brightness, it says how far
   to shift the hue, and how much to change saturation and brightness.
 - **A tone curve.** It sets contrast. It is applied in a way that never shifts the hue.
+
+What does it do to colours? Less than you might think. **HNCS X2D II** makes leaves and grass a little calmer and less yellow, and leans blue skies
+slightly towards cyan. Lemons, skin and most other colours stay almost where they are. **HNCS X1D** makes most colours richer, by about a twentieth to a seventh,
+and yellow the most. The rest of the character comes from the tone curve.
 
 Lightroom's profile format holds exactly these two parts, so nothing has to be left out. HNCS applies them the way
 Adobe's published standard describes.

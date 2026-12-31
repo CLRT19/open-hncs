@@ -10,7 +10,7 @@ One goal: given a raw photo from a Sony A7R III, produce the image a Hasselblad 
 pip install -e ".[calibration]"
 python -m unittest discover -s tests -t .
 python -m calibration.evaluate     # try an idea: scores on training and validation photos
-python -m calibration.benchmark    # publish a result: scores on the test photos
+python -m calibration.benchmark    # publish a new look: scores on the test photos, once
 ```
 
 ## Rules
@@ -22,7 +22,7 @@ python -m calibration.benchmark    # publish a result: scores on the test photos
 - **Follow the DNG standard.** `hncs/color.py` must render like Adobe does, or the profile and the command line drift apart.
 - **Published numbers follow from the `.json` files in `calibration/`.** Tests check this.
 - **Never fit on Thomas Hammoudi's photos.** They are for validation and test only, so the test has a photographer the look never learned from.
-- **Say where a competitor comes from:** author, link, version, licence. Score it only on cameras it is made for, and say so when it wins.
+- **Say where a competitor comes from:** author, link, version, licence. If it is made for another camera, score only its colours and say so. Say so when it wins, too.
 - **Raise `__version__` with every change to `hncs/`.** `uvx` keeps serving the old copy until the number changes.
 - **Never commit** raw files, `.dcp` files, Adobe's data, other people's LUTs, or photos without permission from the photographer.
 - **Credit every photo** in `docs/photos.md`, and next to it in the README if it is not ours. Save it without metadata: raws hold the GPS location.

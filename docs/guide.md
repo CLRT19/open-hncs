@@ -30,7 +30,7 @@ If you have Lightroom or Photoshop, you already have it. If not, install the fre
 
 3. Close the Terminal window and open a new one.
 
-On Windows, follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). HNCS has only been tested on a Mac so far.
+On Windows, open the PowerShell app and follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). HNCS has only been tested on a Mac so far.
 
 ## Lightroom and Photoshop
 
@@ -59,6 +59,12 @@ camera's name. Sony calls the A7R III `ILCE-7RM3`.
 
 ```
 ~/Library/Application Support/Adobe/CameraRaw/CameraProfiles
+```
+
+On Windows, paste this one into the address bar of the window instead:
+
+```
+%APPDATA%\Adobe\CameraRaw\CameraProfiles
 ```
 
 Then open a raw photo, open the profile list at the top of the **Edit** panel, and pick **HNCS X2D II**.
@@ -146,6 +152,6 @@ first, or allow Lightroom under **System Settings > Privacy & Security > Files a
 **The installation fails on an older Mac with an Intel processor.** Add `--python 3.13` right after `uvx`.
 
 **I have a different camera.** HNCS works out which camera took your photo, and most cameras that Adobe supports will
-run. Only the Sony A7R III has been tested closely.
+run. That includes the A7C II, A7 IV, A7R V, A7CR and a6700. Only the Sony A7R III has been tested closely.
 
 Still stuck? [Open an issue](https://github.com/CLRT19/HNCS/issues) and paste what Terminal said.

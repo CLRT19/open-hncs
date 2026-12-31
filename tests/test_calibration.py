@@ -180,83 +180,123 @@ def read(*path):
         return file.read()
 
 
-def mean(rows, kind="matched"):
-    return np.mean([row[kind] for row in rows])
+def mean(shoots, method="HNCS", kind="matched"):
+    return np.mean([row[method][kind] for row in shoots.values() if method in row])
 
 
-class ScoresTest(unittest.TestCase):
-    """Every number we publish must follow from the recorded scores."""
+class ResultsTest(unittest.TestCase):
+    """Every number we publish must follow from the recorded result of the test."""
 
     def setUp(self):
-        recorded = json.loads(read("calibration", "scores.json"))
-        self.scores, self.adaptive = recorded["fixed tone"], recorded["adaptive tone"]
-        self.others = json.loads(read("calibration", "baselines.json"))
-        self.x1d = [row for row in self.scores.values() if row["body"] == "x1d"]
-        self.newer = {shoot: row for shoot, row in self.scores.items() if row["body"] != "x1d"}
+        self.recorded = json.loads(read("calibration", "benchmark.json"))
+        self.shoots = self.recorded["shoots"]
+        self.newer = self.where(lambda row: row["body"] != "x1d")
+        self.hammoudi = self.where(lambda row: "Hammoudi" in row["photographer"])
+        self.others = {shoot: row for shoot, row in self.newer.items() if shoot not in self.hammoudi}
+        self.x1d = self.where(lambda row: row["body"] == "x1d")
         self.accuracy, self.readme = (" ".join(read(*path).split()) for path in (("docs", "accuracy.md"), ("README.md",)))
 
-    def test_closer_than_every_alternative(self):
-        for name, scores in self.others.items():
-            self.assertLessEqual(self.newer.keys(), scores.keys())
-            for kind in evaluate.KINDS:
-                with self.subTest(name, kind=kind):
-                    pairs = [(self.scores[shoot][kind], row[kind]) for shoot, row in scores.items()]
-                    self.assertGreater(evaluate.compare(*zip(*pairs))["low"], 0)
+    def where(self, condition):
+        return {shoot: row for shoot, row in self.shoots.items() if condition(row)}
 
-    def test_documentation_quotes_the_comparison(self):
-        ours = [self.newer[shoot] for shoot in self.newer]
-        self.assertIn(f"| **{mean(ours):.2f}** | {mean(ours, 'exposure'):.2f} | | |", self.accuracy)
-        for name, scores in self.others.items():
-            theirs = [scores[shoot] for shoot in self.newer]
-            result = evaluate.compare([row["matched"] for row in ours], [row["matched"] for row in theirs])
-            self.assertIn(f"| {mean(theirs):.2f} | {mean(theirs, 'exposure'):.2f} | {result['difference']:.2f} "
-                          f"({result['low']:.2f} to {result['high']:.2f}) | {result['wins']} of {len(ours)} |", self.accuracy)
-        x2d_ii = [shoot for shoot, row in self.newer.items() if row["body"] == "x2d"]
-        self.assertIn(f"it averages {mean([self.others['ThomasHMD'][shoot] for shoot in x2d_ii]):.2f}, "
-                      f"and HNCS {mean([self.newer[shoot] for shoot in x2d_ii]):.2f}.", self.accuracy)
+    def assert_quoted(self, page, *quotes):
+        for quote in quotes:
+            with self.subTest(quote):
+                self.assertTrue(quote in page, "not on the page")
 
-    def test_documentation_quotes_each_look_and_camera(self):
-        self.assertIn(f"The X2D II look averages {mean(self.newer.values()):.2f} over {len(self.newer)} shoots. "
-                      f"The X1D look averages {mean(self.x1d):.2f} over {len(self.x1d)} shoots.** "
-                      f"Over all {len(self.scores)} shoots that is {mean(self.scores.values()):.2f}.", self.accuracy)
-        for body in {row["body"] for row in self.scores.values()}:
-            rows = [row for row in self.scores.values() if row["body"] == body]
-            self.assertIn(f"| {len(rows)} | {mean(rows):.2f} | ±", self.accuracy)
-        self.assertIn(f"the average difference is {mean(self.adaptive.values()):.2f}.", self.accuracy)
+    def test_the_look_on_offer_is_the_one_that_was_tested(self):
+        self.assertEqual(self.recorded["looks"], fit.fingerprint(), "run python -m calibration.benchmark --again")
 
-    def test_readme_quotes_the_recorded_scores(self):
-        x2d_ii = [row for row in self.newer.values() if row["body"] == "x2d"]
-        best = min(mean([scores[shoot] for shoot in self.newer], "exposure") for scores in self.others.values())
-        for quote in (f"from {len(self.scores)} different Hasselblad shoots",
-                      f"on the {len(self.newer)} shoots with today's 100-megapixel Hasselblads",
-                      f"**HNCS X1D** is at {mean(self.x1d):.1f}, on {len(self.x1d)} shoots",
-                      f"The X2D II camera itself is at {mean(x2d_ii):.1f}",
-                      f"there the difference is {mean(self.adaptive.values()):.1f}.",
-                      f"HNCS is at {mean(self.newer.values(), 'exposure'):.1f} and the next best at {best:.1f}."):
-            self.assertIn(quote, self.readme)
+    def test_every_test_photo_was_scored(self):
+        expected = {}
+        for row in prepare.samples():
+            if row["split"] == "test" and not row["note"]:
+                shoot = row["group"] or prepare.pair_name(row)
+                expected[shoot] = expected.get(shoot, 0) + 1
+        self.assertEqual({shoot: row["photos"] for shoot, row in self.shoots.items()}, expected)
 
-    def test_documentation_quotes_the_second_test(self):
-        with open(second_test.RESULTS, encoding="utf-8") as file:
-            rows = json.load(file).values()
-        both = [row for row in rows if "camera JPEG" in row]
-        ours, jpeg = ([row[method] for row in both] for method in ("HNCS", "camera JPEG"))
-        for quote in (f"| {len(rows)} | {mean([row['HNCS'] for row in rows]):.2f} |",
-                      f"| {len(both)} | {mean(ours):.2f} |", f"| {len(both)} | {mean(jpeg):.2f} |",
-                      f"is at {mean(jpeg, 'exposure'):.2f} on these {len(both)} photos and HNCS at {mean(ours, 'exposure'):.2f}."):
-            self.assertIn(quote, self.accuracy)
-        self.assertIn(f"are {mean(jpeg):.1f} apart. On the same photos, HNCS is {mean(ours):.1f} from Phocus.", self.readme)
+    def test_accuracy_page_quotes_the_comparison(self):
+        for shoots in (self.newer, self.others):
+            self.assert_quoted(self.accuracy, f"| **{mean(shoots):.2f}** | {mean(shoots, kind='exposure'):.2f} | | |")
+            for name in others.PROFILES:
+                _, theirs, result = benchmark.comparison(shoots, name, "matched")
+                gap = f"{result['difference']:.2f} ({result['low']:.2f} to {result['high']:.2f})".replace("-", "\N{MINUS SIGN}")
+                self.assert_quoted(self.accuracy, f"| {theirs:.2f} | {mean(shoots, name, 'exposure'):.2f} | {gap} "
+                                                  f"| {result['wins']} of {len(shoots)} |")
+        self.assert_quoted(self.accuracy, *(f"| {mean(self.hammoudi, name):.2f} | {mean(self.hammoudi, name, 'exposure'):.2f} |"
+                                            for name in others.PROFILES))
+        for person in {row["photographer"] for row in self.newer.values()}:
+            shoots = {shoot: row for shoot, row in self.newer.items() if row["photographer"] == person}
+            scores = " | ".join(f"{mean(shoots, name):.2f}" for name in ("HNCS", *others.PROFILES))
+            self.assert_quoted(self.accuracy, f"| {len(shoots)} | {sum(row['photos'] for row in shoots.values())} | {scores} |")
+
+    def test_accuracy_page_says_who_is_level(self):
+        for name in others.PROFILES:
+            *_, together = benchmark.comparison(self.newer, name, "matched")
+            self.assertLess(together["low"], 0)
+            self.assertGreater(together["high"], 0)
+            *_, apart = benchmark.comparison(self.others, name, "matched")
+            self.assertGreater(apart["low"], 0)
+            self.assertEqual(apart["wins"], len(self.others))
+
+    def test_accuracy_page_quotes_the_rest(self):
+        original = self.where(lambda row: "Original repo" in row)
+        newer, older = ({shoot: row for shoot, row in original.items() if (row["body"] == "x1d") == old} for old in (False, True))
+        adaptive = self.where(lambda row: row["adaptive"])
+        photos = sum(row["photos"] for row in self.shoots.values())
+        people = len({row["photographer"] for row in self.shoots.values()})
+        self.assert_quoted(
+            self.accuracy,
+            f"{photos} photos from {len(self.shoots)} shoots, by {people} photographers.",
+            f"| Test | {photos} | {len(self.shoots)} | {people} |",
+            f"averages {mean(self.x1d):.2f} over {len(self.x1d)} shoots by three photographers. "
+            f"baoraven's profile averages {mean(self.x1d, 'baoraven'):.2f}",
+            f"it averages {mean(newer, 'Original repo'):.2f}, and HNCS {mean(newer):.2f}.",
+            f"it averages {mean(older, 'Original repo'):.2f}, and HNCS {mean(older):.2f}. HNCS is closer on all {len(original)}.",
+            f"the average difference is {mean(adaptive):.2f}.")
+        self.assertTrue(all(row["Original repo"]["matched"] > row["HNCS"]["matched"] for row in original.values()))
+
+    def test_accuracy_page_quotes_how_the_photos_were_divided(self):
+        trained = json.loads(read("calibration", "trained_on.json"))["photos"]
+        rows = {prepare.pair_name(row): row for row in prepare.samples()}
+        validation = [row for row in rows.values() if row["split"] == "validation"]
+        for name, part in (("Training", [rows[photo] for photo in trained]), ("Validation", validation)):
+            shoots = {row["group"] or prepare.pair_name(row) for row in part}
+            self.assert_quoted(self.accuracy, f"| {name} | {len(part)} | {len(shoots)} | {len({row['source'] for row in part})} |")
+
+    def test_pages_quote_hasselblad_against_itself(self):
+        both = self.recorded["two Hasselblad renderings"]
+        phocus, camera = both["compared with Phocus"], both["compared with the camera's JPEG"]
+        self.assert_quoted(self.accuracy, f"| The camera's JPEG | {phocus[benchmark.CAMERA]['matched']:.2f} | |",
+                           *(f"| {phocus[name]['matched']:.2f} | {camera[name]['matched']:.2f} |" for name in camera),
+                           f"is {phocus[benchmark.CAMERA]['exposure']:.2f} from Phocus and HNCS {phocus['HNCS']['exposure']:.2f}.")
+        self.assert_quoted(self.readme, f"On {both['photos']} of the photos, the JPEG",
+                           f"are {phocus[benchmark.CAMERA]['matched']:.1f} apart. On the same photos, "
+                           f"HNCS is {phocus['HNCS']['matched']:.1f} from Phocus.")
+
+    def test_readme_quotes_the_result(self):
+        thomas, bao = others.PROFILES
+        self.assertEqual(f"{mean(self.hammoudi):.1f}", f"{mean(self.hammoudi, bao):.1f}")
+        self.assertEqual(f"{mean(self.newer, thomas, 'exposure'):.1f}", f"{mean(self.newer, bao, 'exposure'):.1f}")
+        self.assertEqual((len(self.others), len(self.hammoudi)), (7, 11))
+        self.assert_quoted(
+            self.readme,
+            f"We developed {sum(row['photos'] for row in self.shoots.values())} Hasselblad photos",
+            f"on all {len(self.newer)} test shoots with today's 100-megapixel Hasselblads",
+            f"{mean(self.others):.1f} on average, against {mean(self.others, thomas):.1f} for ThomasHMD "
+            f"and {mean(self.others, bao):.1f} for baoraven.",
+            f"{mean(self.hammoudi, thomas):.1f}, against {mean(self.hammoudi):.1f} for both HNCS and baoraven.",
+            f"**HNCS X1D** is at {mean(self.x1d):.1f}, on {len(self.x1d)} shoots",
+            f"there the difference is {mean(self.where(lambda row: row['adaptive'])):.1f}.",
+            f"HNCS is at {mean(self.newer, kind='exposure'):.1f} and both others at {mean(self.newer, thomas, 'exposure'):.1f}.",
+            "; ".join(f"{name}, {maker}, {value:.1f}" if i == 0 else f"{name} by {maker}, {value:.1f}"
+                      for i, (name, maker, value) in enumerate(chart.rows())))
 
     def test_chart_shows_the_recorded_scores(self):
         for theme in chart.THEMES:
             with open(os.path.join(chart.IMAGES, f"accuracy-{theme}.svg"), encoding="utf-8") as file:
                 self.assertEqual(file.read(), chart.draw(theme), "run python -m calibration.chart")
 
-    def test_documentation_quotes_the_fresh_test(self):
-        fresh = json.loads(read("calibration", "fresh_test.json"))
-        rows = fresh["HNCS"].values()
-        x1d, x2d = ([row for row in rows if (row["body"] == "x1d") == old] for old in (True, False))
-        self.assertIn(f"{fresh['raws']} more raw files from {len(rows)} new shoots", self.accuracy)
-        self.assertIn(f"It scored {mean(rows):.2f}: the X2D II look {mean(x2d):.2f} and the X1D look {mean(x1d):.2f}.", self.accuracy)
 
 if __name__ == "__main__":
     unittest.main()

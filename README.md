@@ -19,7 +19,9 @@
 People love Hasselblad cameras for their colour: it looks right the moment you open the photo.
 Hasselblad calls this the *Hasselblad Natural Colour Solution*, or HNCS.
 
-This independent project, not made by Hasselblad, recreates it for the Sony A7R III.
+This independent project, not made by Hasselblad, recreates it for Sony cameras. We measured it from real Hasselblad raw files,
+which also hold Hasselblad's own finished version of each photo. So far, only the Sony A7R III has been tested closely.
+
 You give it a raw photo. You get Hasselblad colour.
 
 <br>
@@ -32,20 +34,26 @@ Left: the camera's own JPEG. Right: the same photo with HNCS.
   <img src="docs/images/chrysanthemum-sony.jpg" width="49%" alt="Yellow chrysanthemum, Sony colour: the inner petals turn orange">
   <img src="docs/images/chrysanthemum-hncs.jpg" width="49%" alt="The same flower, HNCS colour: clean yellow all the way in">
 </p>
+<p align="center"><sub>The inner petals stay yellow. The camera turns them orange.</sub></p>
+
 <p align="center">
   <img src="docs/images/sunrise-sony.jpg" width="49%" alt="Crescent moon at sunrise, Sony colour: a heavy red-orange horizon">
   <img src="docs/images/sunrise-hncs.jpg" width="49%" alt="The same sunrise, HNCS colour: a softer orange that fades gently into the sky">
 </p>
+<p align="center"><sub>A softer orange that fades gently into the sky.</sub></p>
+
 <p align="center">
   <img src="docs/images/holly-sony.jpg" width="49%" alt="Holly berries in snow, Sony colour: yellow-green leaves">
   <img src="docs/images/holly-hncs.jpg" width="49%" alt="The same holly, HNCS colour: calmer green leaves and deeper red berries">
 </p>
+<p align="center"><sub>Calmer green leaves and deeper red berries.</sub></p>
 
 <br>
 
 ## Gallery
 
-More photos, shown the same way: camera on the left, HNCS on the right.
+More photos, shown the same way: camera on the left, HNCS on the right. Four were taken in a stronger or weaker Sony style than
+Standard, so part of their difference comes from that.
 
 <p align="center">
   <img src="docs/images/mountain-lake-sony.jpg" width="49%" alt="Golden light on bare mountains above a still lake, as the camera made it">
@@ -96,7 +104,7 @@ HNCS works with most models, but only the A7R III has been tested closely. [Came
 
 ## Get started
 
-You need a Mac or a Windows PC, and a raw photo from your camera, a file ending in `.ARW`. Install these two free tools first:
+You need a Mac or a Windows PC (tested on Macs only so far), and a raw photo from your camera, a file ending in `.ARW`. Install these two free tools first:
 [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs this project, and the
 [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html), unless you already have Lightroom or Photoshop.
 
@@ -140,26 +148,33 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: HNCS, this project, 0.7; Lightroom profile by ThomasHMD 0.9; Sony A7C II profile by baoraven 1.3; original HNCS repo by songjiun10-collab 4.5">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: HNCS, this project, 1.1; Lightroom profile by ThomasHMD, made from some of these photos, 1.1; Sony A7C II profile by baoraven, from a phone, 1.3">
 </picture>
 
-We rendered raw photos from 45 different Hasselblad shoots, and compared each one with Hasselblad's own version of it.
-Every shoot was one the look had never seen. A difference of 1 is just visible when two plain colours sit side by side.
+We developed 142 Hasselblad photos with HNCS and compared each one with Hasselblad's own version of it. They are by eight photographers,
+and HNCS has never learned from any of them. A difference of 1 is just visible when two plain colours sit side by side.
 These are averages, so some colours differ more.
 
-The chart shows **HNCS X2D II** on the 27 shoots with today's 100-megapixel Hasselblads. **HNCS X1D** is at 1.3, on 18 shoots with the older X1D.
-The X2D II camera itself is at 1.5, from only four shoots. It often picks a separate tone curve for a single photo. No fixed look can
-follow that, and there the difference is 2.4.
+The chart shows **HNCS X2D II** on all 18 test shoots with today's 100-megapixel Hasselblads. On average, the three are level. A closer look:
+
+- **On the seven shoots that none of the three projects learned from, HNCS is the closest every time:** 1.3 on average, against 1.5 for ThomasHMD
+  and 1.7 for baoraven.
+- **On the eleven others, ThomasHMD is the closest:** 0.8, against 1.0 for both HNCS and baoraven. These are ThomasHMD's own photos,
+  and their profile was made from many of them.
+
+**HNCS X1D** is at 1.4, on 7 shoots with the older X1D. The X2D II often picks a separate tone curve for a single photo. No fixed look can
+follow that, and there the difference is 2.3.
 
 This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
-With only exposure matched, HNCS is at 1.7 and the next best at 2.0.
+With only exposure matched, HNCS is at 2.1 and both others at 2.0.
 
-**Does Hasselblad agree with itself?** Not perfectly. On 33 other photos, the JPEG from the camera and the one from Hasselblad's own
-software, Phocus, are 1.4 apart. On the same photos, HNCS is 1.7 from Phocus.
+**Does Hasselblad agree with itself?** Not perfectly. On 33 of the photos, the JPEG from the camera and the one from Hasselblad's own
+software, Phocus, are 1.4 apart. On the same photos, HNCS is 1.8 from Phocus.
 
 **Where the others come from.** [ThomasHMD](https://github.com/ThomasHMD/hncs-lightroom-profile) makes a Lightroom profile for
-Hasselblad's own raw files. On the X2D II it is as close as ours. [baoraven](https://github.com/baoraven/LUT_EXPLORE_A7C2) makes one for the
-Sony A7C II. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs) started the project this one grew from.
+raw files from the Hasselblad X2D II. If you own that camera, try theirs first. [baoraven](https://github.com/baoraven/LUT_EXPLORE_A7C2) makes one for the
+Sony A7C II, with colours read from the software of a phone with Hasselblad colour. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs)
+started the project this one grew from.
 
 [See how it was measured](docs/accuracy.md)
 
@@ -172,7 +187,9 @@ Sony A7C II. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs) star
 - **The profiles are new.** In Lightroom they [match our own renderer](docs/accuracy.md#does-lightroom-show-the-same-colours), except in
   very bright skies, on the two photos tested so far. Nobody has tried Lightroom Classic or Photoshop yet. If something looks off, [tell us](https://github.com/CLRT19/HNCS/issues).
 - **It changes colour and contrast.** Your lens and sensor stay what they are.
-- **Please don't share the profile files.** They include Adobe's calibration of your camera.
+- **Raw photos only.** HNCS works when you develop a photo, so the camera's screen, its JPEGs and its videos keep Sony's colour.
+- **There is no portrait in the gallery yet.** Try one of your own before you rely on it for skin.
+- **Please don't share the profile files.** They include Adobe's calibration of your camera. That is also why there is no ready-made download.
 
 <br>
 
@@ -185,7 +202,7 @@ Sony A7C II. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs) star
 </p>
 
 <p align="center"><sub>
-Built on ideas from <a href="https://github.com/songjiun10-collab/Hncs">songjiun10-collab/Hncs</a>, with sample photos shared by kmichels. <a href="LICENSE">MIT licence</a> for the code.<br>
+Built on ideas from <a href="https://github.com/songjiun10-collab/Hncs">songjiun10-collab/Hncs</a>, with sample photos shared by kmichels. <a href="LICENSE">MIT licence</a> for the code and the looks.<br>
 The photos belong to <a href="docs/photos.md">their photographers</a>.<br>
 Not affiliated with Hasselblad, Sony or Adobe. Their names belong to them.
 </sub></p>
