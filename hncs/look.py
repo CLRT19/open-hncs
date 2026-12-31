@@ -22,7 +22,7 @@ class Look:
 
     @property
     def table(self):
-        """[36 hues, 16 saturations, 16 values] -> (hue shift in degrees, saturation scale, value scale)"""
+        """[72 hues, 16 saturations, 16 values] -> (hue shift in degrees, saturation scale, value scale)"""
         return self._load("table")
 
     @property
@@ -53,6 +53,6 @@ class Look:
 
 
 LOOKS = {look.key: look for look in (
-    Look("x2d", "HNCS X2D II", exposure=0.55),
-    Look("x1d", "HNCS X1D", exposure=0.35),
+    Look("x2d", "HNCS X2D II", exposure=0.47),
+    Look("x1d", "HNCS X1D", exposure=0.30),
 )}

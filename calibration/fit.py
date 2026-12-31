@@ -8,7 +8,7 @@ While it is fitted, a look works like Hasselblad's own steps might: a hue/satura
 curve on red, green and blue apart, in a colour space that is fitted too. The table is a few global terms plus
 smooth local corrections. A penalty ties the two generations together, so each leans on the other where it has
 little data. In the end, bake() turns all of it into one finer table plus the curve, which a camera profile can hold.
-Baking costs nothing: on photographers the look never saw, both score the same.
+Baking costs nothing on average: on photographers the look never saw, both score the same.
 
 Every photographer counts the same, however many photos they took. Otherwise the look becomes one person's.
 
@@ -34,7 +34,7 @@ from hncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ, hsv_to_rgb, rgb_to_hsv, sr
 from hncs.look import LOOKS
 
 HUES, SATURATIONS, VALUES, CURVE_STEPS = 24, 7, 7, 28
-BAKED = 36, 16, 16  # the table that people download
+BAKED = 72, 16, 16  # the table that people download
 
 # Penalty strengths, chosen on held-out scenes.
 SMOOTH_TABLE, SMALL_TABLE, SMALL_GLOBALS, SMOOTH_CURVE = 1.0, 0.1, 0.02, 0.05
@@ -238,6 +238,19 @@ def _tie(a, b):
             + TIE_MIXES * mixes)
 
 
+def _fit_screen(rgb):
+    """Make linear sRGB paler where it is too bright for a screen.
+
+    If the brightest channel is only cut off, a blue lamp gets darker when its light gets stronger.
+    Dark colours like blue need this most. Bright ones like yellow would jump to white."""
+    rgb = np.maximum(rgb, 0)
+    brightness = (rgb @ SRGB_TO_XYZ[1])[:, None]
+    most = rgb.max(1, keepdims=True)
+    fits = np.where(most > 1, np.clip((1 - brightness) / np.maximum(most - brightness, 1e-9), 0, 1), 1)
+    paler = (1 - fits) * np.clip(1 - brightness, 0, 1)
+    return brightness + (rgb - brightness) * (1 - paler)
+
+
 def bake(model):
     """One table and curve that do what the model does, ready for hncs.color.apply_look().
 
@@ -252,7 +265,7 @@ def bake(model):
     colors = hsv_to_rgb(hue, saturation, srgb_decode(value))
     with torch.no_grad():
         wanted = model(torch.tensor(colors, dtype=torch.float32)).numpy().astype(np.float64)
-    wanted = np.clip(wanted @ np.linalg.inv(PROPHOTO_TO_SRGB).T, 0, 1)
+    wanted = np.clip(_fit_screen(wanted) @ np.linalg.inv(PROPHOTO_TO_SRGB).T, 0, 1)
 
     high, low = wanted.max(1, keepdims=True), wanted.min(1, keepdims=True)
     position = (wanted - low) / np.maximum(high - low, 1e-9)

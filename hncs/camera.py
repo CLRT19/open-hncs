@@ -65,9 +65,21 @@ def _key(name):
     return tuple(words[1:] if words[:1] == words[1:2] else words)
 
 
+# Hasselblads write the name of the camera into a raw file, but Adobe calls them by their sensor and filter.
+_SENSORS = {_key(camera): _key(sensor) for camera, sensor in (
+    ("Hasselblad X1D", "Hasselblad X1D-50"),
+    ("Hasselblad X1D-50c", "Hasselblad X1D-50"),
+    ("Hasselblad X1D II 50C", "Hasselblad X1D-50"),
+    ("Hasselblad X1DM2-50c", "Hasselblad X1D-50"),
+    ("Hasselblad X2D 100C", "Hasselblad 100-20-Coated6"),
+    ("Hasselblad CFV 100C/907X", "Hasselblad 100-20-Coated6"),
+    ("Hasselblad X2D II 100C", "Hasselblad 100-22-Coated6"),
+)}
+
+
 def load_calibration(camera, folders=None):
     """Load Adobe's profile for a camera name such as "Sony ILCE-7RM3"."""
-    wanted = _key(camera)
+    wanted = _SENSORS.get(_key(camera), _key(camera))
     installed = False
     for folder in folders or PROFILE_FOLDERS:
         folder = os.path.join(folder, "Adobe Standard")

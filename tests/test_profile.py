@@ -74,6 +74,12 @@ class CameraTest(FolderTest):
             name = camera.camera_name(self.raw_file(make, model))
             self.assertEqual(camera.load_calibration(name, [self.folder])["UniqueCameraModel"], expected)
 
+    def test_finds_the_calibration_for_a_hasselblad(self):
+        """Adobe calls it by its sensor. Some raw files repeat the maker's name."""
+        fakes.install(self.folder, "Hasselblad 100-22-Coated6")
+        for name in ("Hasselblad X2D II 100C", "Hasselblad Hasselblad X2D II 100C"):
+            self.assertEqual(camera.load_calibration(name, [self.folder])["UniqueCameraModel"], "Hasselblad 100-22-Coated6")
+
     def test_errors_say_what_to_do(self):
         with self.assertRaisesRegex(camera.HNCSError, "DNG Converter"):
             camera.load_calibration(fakes.CAMERA, [self.folder])

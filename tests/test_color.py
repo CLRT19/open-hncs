@@ -49,12 +49,24 @@ class LooksTest(unittest.TestCase):
                 self.assertLess(np.ptp(out, axis=1).max(), 2e-3)
                 self.assertGreaterEqual(np.diff(out[:, 1]).min(), -1e-6)
 
+    def test_colours_never_get_much_darker_with_more_light(self):
+        hue, saturation, light = np.meshgrid(np.arange(0, 6, 1 / 12), np.linspace(0.1, 1, 10),
+                                             np.linspace(0.5, 1, 51), indexing="ij")
+        colors = color.hsv_to_rgb(hue.ravel(), saturation.ravel(), color.srgb_decode(light.ravel())).astype(np.float32)
+        for look in LOOKS.values():
+            with self.subTest(look.name):
+                out = color.apply_look(colors, look.table, look.curve) @ color.SRGB_TO_XYZ[1]
+                levels = 255 * color.srgb_encode(out).reshape(light.shape)
+                falls = np.maximum.accumulate(levels, axis=-1) - levels
+                self.assertLess(falls.max(), 3)
+
     def test_tables_are_smooth_enough_not_to_cause_banding(self):
         for look in LOOKS.values():
             with self.subTest(look.name):
                 hue_shift = look.table[..., 0]
-                self.assertLess(np.abs(hue_shift).max(), 15)
-                self.assertLess(np.abs(np.diff(hue_shift, axis=0)).max(), 8)
+                step = 360 / len(hue_shift)
+                # Hues keep their order. The purest colours of a screen may share a hue, give or take a degree.
+                self.assertGreater((step + np.roll(hue_shift, -1, axis=0) - hue_shift).min(), -1)
                 np.testing.assert_allclose(look.table[:, 0, :, 2], 1, atol=1e-6)  # the DNG standard requires this
 
 

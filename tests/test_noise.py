@@ -49,10 +49,72 @@ class NoiseTest(unittest.TestCase):
                 clean = reduce_noise(photo, WHITE_BALANCE)
                 np.testing.assert_allclose(clean[rows, columns].mean(0), photo[rows, columns].mean(0), rtol=0.1)
 
-    def test_leaves_no_seams_between_the_strips(self):
+    def test_leaves_no_seams_between_tiles_on_an_odd_sized_photo(self):
+        photo = np.tile(self.noisy, (2, 2, 1))[:481, :503]
         with mock.patch.object(noise, "_ROWS", 1000):
-            whole = reduce_noise(self.noisy, WHITE_BALANCE)
-        np.testing.assert_allclose(reduce_noise(self.noisy, WHITE_BALANCE), whole, rtol=1e-3)
+            whole = reduce_noise(photo, WHITE_BALANCE)
+        with mock.patch.object(noise, "_ROWS", 237):
+            tiled = reduce_noise(photo, WHITE_BALANCE)
+        np.testing.assert_allclose(tiled, whole, atol=1e-7, rtol=0)
+
+    def test_leaves_low_iso_grain_and_fine_detail_alone(self):
+        photo = self.flat.copy()
+        photo[:, 101:103] *= 0.4
+        rng = np.random.default_rng(2)
+        photo += 0.003 * np.sqrt(photo) * rng.standard_normal(photo.shape)
+        np.testing.assert_array_equal(reduce_noise(photo, WHITE_BALANCE), photo)
+
+    def test_keeps_the_contrast_of_fine_stripes(self):
+        position = np.arange(256)
+        for name, along in (("straight", position[None]), ("diagonal", position[None] + position[:, None])):
+            with self.subTest(name):
+                stripes = np.broadcast_to(0.20 + 0.04 * np.cos(2 * np.pi * along / 8), (256, 256))
+                photo = np.repeat(stripes[..., None], 3, axis=2).astype(np.float32)
+                clean = reduce_noise(photo, np.ones(3))
+                self.assertGreater(clean[32:-32, 32:-32].std(), 0.95 * photo[32:-32, 32:-32].std())
+
+    def test_paints_no_colored_line_next_to_an_edge(self):
+        photo = np.full((768, 512, 3), 0.01, np.float32)
+        photo[:, 256:] = 0.36, 0.24, 0.12
+        photo += 0.05 * np.sqrt(photo) * np.random.default_rng(4).standard_normal(photo.shape)
+        clean = reduce_noise(np.maximum(photo, 0).astype(np.float32), np.ones(3))
+        red_against_blue = (clean[..., 0] - clean[..., 2]).mean(0)
+        self.assertLess(np.abs(red_against_blue[200:237]).max(), 0.001)
+
+    def test_works_with_any_white_balance(self):
+        """Blown-out areas must not hide the noise next to them, whichever channel has the smallest gain."""
+        white_balance = np.array([0.5, 1.0, 1.5])
+        photo = self.noisy.copy()
+        photo[:160] = white_balance.min() / white_balance
+        clean = reduce_noise(photo, white_balance)[192:]
+        self.assertLess(clean.std((0, 1)).max(), 0.6 * photo[192:].std((0, 1)).max())
+
+    def test_preserves_the_linear_average_even_in_deep_shadows(self):
+        rng = np.random.default_rng(3)
+        for light in (0.001, 0.008, 0.04):
+            with self.subTest(light=light):
+                signal = light * np.array([0.42, 1.0, 0.78], np.float32)
+                grain = rng.standard_normal(self.flat.shape, dtype=np.float32)
+                photo = np.maximum(signal + grain * np.sqrt(0.002 * signal + 0.000004), 0)
+                clean = reduce_noise(photo, WHITE_BALANCE)
+                self.assertLess(clean.std((0, 1)).max(), photo.std((0, 1)).max() * 0.6)
+                np.testing.assert_allclose(clean.mean((0, 1), dtype=float),
+                                           photo.mean((0, 1), dtype=float), rtol=0.005)
+
+    def test_black_next_to_a_bright_edge_stays_black(self):
+        photo = self.noisy.copy()
+        photo[:, 128:] = 0
+        clean = reduce_noise(photo, WHITE_BALANCE)
+        self.assertTrue(np.isfinite(clean).all())
+        self.assertGreaterEqual(clean.min(), 0)
+        self.assertLess(clean[:, 136:].max(), 0.0001)
+
+    def test_repeatable_and_does_not_modify_the_input(self):
+        photo = self.noisy.copy()
+        result = reduce_noise(photo, WHITE_BALANCE)
+        np.testing.assert_array_equal(photo, self.noisy)
+        with mock.patch.object(noise, "_THREADS", 1):
+            np.testing.assert_array_equal(reduce_noise(photo, WHITE_BALANCE), result)
 
     def test_still_works_when_much_of_the_photo_is_blown_out(self):
         self.noisy[:128] = 1 / WHITE_BALANCE
