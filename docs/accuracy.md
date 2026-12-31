@@ -116,7 +116,7 @@ gets only about 0.1 closer. So a single look cannot do much better on average.
 
 ## How the photos were divided
 
-| | Photos | Shoots | Photographers | Used for |
+| | Photos | Shoots | Sources | Used for |
 |---|---|---|---|---|
 | Training | 67 | 34 | 6 | measuring the look |
 | Validation | 59 | 10 | 1 | checking an idea before it is used |
@@ -186,11 +186,16 @@ raw files as well, give each one a row in that list. Then:
 ```bash
 git clone https://github.com/CLRT19/HNCS && cd HNCS
 
-uv run --extra calibration python -m calibration.prepare --fetch    # download the rest, and pair raws with renderings
-uv run --extra calibration python -m calibration.fit                # measure the looks again
-uv run --extra calibration python -m calibration.evaluate           # try an idea: scores on training and validation photos
-uv run --extra calibration python -m calibration.benchmark --again  # the test: the scores on this page
-uv run --extra calibration python -m calibration.exposure "*.ARW"   # match brightness to your own photos
+# Download the rest, and pair raws with renderings
+uv run --extra calibration python -m calibration.prepare --fetch
+# Measure the looks again
+uv run --extra calibration python -m calibration.fit
+# Try an idea: scores on training and validation photos
+uv run --extra calibration python -m calibration.evaluate
+# The test: the scores on this page
+uv run --extra calibration python -m calibration.benchmark --again
+# Match brightness to your own photos
+uv run --extra calibration python -m calibration.exposure "*.ARW"
 ```
 
 ## Does Lightroom show the same colours?
