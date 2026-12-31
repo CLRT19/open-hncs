@@ -160,7 +160,7 @@ We also tested other projects that try to do the same thing:
 - On the photos that ThomasHMD had set aside for testing, their profile is closer, with 1.0 against 1.1. Both projects learned from other photos of the same shoots, so we show this group separately.
 - The project we started from is much further away. On the 12 shoots where we could test both, OpenHNCS is at 1.4 and the original at 4.7.
 
-Photos taken in low light are also much cleaner than they were in the previous version. With the noise of ISO 6400, the command line version is now off by 2.3 instead of 4.2. [How we made it](docs/how-we-made-it.md#why-is-it-adding-noise)
+Photos taken in low light are also much cleaner than they were in version 1.5. With the noise of ISO 6400, the command line version is now off by 2.3 instead of 4.2. [How we made it](docs/how-we-made-it.md#why-is-it-adding-noise)
 tells how that happened.
 
 These numbers are on the kind side, because we matched exposure, white balance and lens shading before comparing, for every project in the same way. If we only match the exposure, OpenHNCS is at 2.1.

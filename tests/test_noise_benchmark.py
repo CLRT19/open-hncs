@@ -28,7 +28,10 @@ class NoiseBenchmarkTest(unittest.TestCase):
         clean = np.full((2, 258, 258, 3), 0.3, np.float32)
         clean[1, :, np.arange(258) % 18 < 9] = 0.65, 0.22, 0.2
         noisy = clean + 0.02 * np.random.default_rng(5).standard_normal(clean.shape, dtype=np.float32)
-        pictures = noise.versions(noisy, np.ones(3), lambda rgb: rgb)
+        # A filter that keeps all the detail and a fifth of the noise, so this only tests the blur it is compared with.
+        ideal = (clean + (noisy - clean) / 5).reshape(-1, 258, 3)
+        with mock.patch.object(noise.raw, "reduce_noise", return_value=ideal):
+            pictures = noise.versions(noisy, np.ones(3), lambda rgb: rgb)
         for size in (1, 5):
             off, old, hncs, blur = noise.score(clean[:, 54:-54, 54:-54], pictures, size)
             self.assertLess(blur[0], off[0])

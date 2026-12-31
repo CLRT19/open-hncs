@@ -137,8 +137,10 @@ For the first test we took 13 clean test photos, one per shoot, and added the no
 |---|---|---|---|---|
 | Noise left in | 4.65 | 8.99 | 12.16 | 4.62 |
 | OpenHNCS 1.5.0 | 2.41 | 4.17 | 6.10 | 2.65 |
-| **OpenHNCS now** | **1.80** | **2.33** | **3.24** | **1.51** |
-| A plain blur, as strong as OpenHNCS in smooth areas | 3.07 | 3.46 | 4.31 | 2.68 |
+| **OpenHNCS now** | **1.77** | **2.28** | **3.19** | **1.51** |
+| A plain blur, as strong as OpenHNCS in smooth areas | 3.17 | 3.49 | 4.31 | 2.70 |
+
+Version 1.6 was at 2.33 for ISO 6400. The newer filter in 1.7 mostly keeps more faint texture, which hardly shows in an average over the whole photo. [How we made it](how-we-made-it.md#why-is-it-adding-noise) tells you more about that.
 
 A photo without noise comes out unchanged: 0.00. Version 1.5.0 changed it by 1.01.
 
@@ -146,12 +148,12 @@ The second test uses real noise. Only three of our test photos have a high ISO a
 
 | | Grain: Hasselblad | OpenHNCS now | OpenHNCS 1.5.0 | Colour noise: Hasselblad | OpenHNCS now | OpenHNCS 1.5.0 |
 |---|---|---|---|---|---|---|
-| X2D II, ISO 3200 | 0.17 | 0.23 | 0.64 | 0.08 | 0.37 | 1.46 |
-| Milky Way, ISO 800 | 0.23 | 0.17 | 0.31 | 0.57 | 0.22 | 0.49 |
-| Milky Way, ISO 1600 | 0.35 | 0.21 | 0.50 | 0.83 | 0.20 | 0.76 |
+| X2D II, ISO 3200 | 0.17 | 0.20 | 0.64 | 0.08 | 0.40 | 1.46 |
+| Milky Way, ISO 800 | 0.23 | 0.16 | 0.31 | 0.57 | 0.20 | 0.49 |
+| Milky Way, ISO 1600 | 0.35 | 0.19 | 0.50 | 0.83 | 0.18 | 0.76 |
 
 OpenHNCS is now about as clean as Hasselblad, sometimes a little less and sometimes a little more, and edges keep at least 95% of the contrast they have in Hasselblad's picture. Please keep in mind that these are only three photos from two shoots,
-that we assumed the same added noise for every camera, and that we had measured these photos once before, with an earlier filter and an earlier version of this test.
+that we assumed the same added noise for every camera, and that we had already measured these photos twice before, with earlier filters.
 
 ## From Hasselblad to Sony
 

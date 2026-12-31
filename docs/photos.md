@@ -20,8 +20,8 @@ where the photographers offer the raw files.
 *Neutral* is weaker, so in those photos, part of the difference comes from the style.
 
 [How we made it](how-we-made-it.md) and [the science page](science.md#noise) show small parts of two of these photos at full size, by [CLRT19](https://github.com/CLRT19):
-the moon ([camera](images/noise-moon-camera.jpg), [1.5.0](images/noise-moon-before.jpg), [1.6.0](images/noise-moon-now.jpg)) and the trees ([camera](images/noise-trees-camera.jpg), [1.5.0](images/noise-trees-before.jpg), [1.6.0](images/noise-trees-now.jpg)) of the sunrise, and the berries ([camera](images/noise-holly-camera.jpg), [1.5.0](images/noise-holly-before.jpg), [1.6.0](images/noise-holly-now.jpg)) of the holly in snow.
-The numbers are versions of OpenHNCS. All the other photos are developed with 1.6.0.
+the moon ([camera](images/noise-moon-camera.jpg), [1.5.0](images/noise-moon-before.jpg), [1.7.0](images/noise-moon-now.jpg)) and the trees ([camera](images/noise-trees-camera.jpg), [1.5.0](images/noise-trees-before.jpg), [1.7.0](images/noise-trees-now.jpg)) of the sunrise, and the berries ([camera](images/noise-holly-camera.jpg), [1.5.0](images/noise-holly-before.jpg), [1.7.0](images/noise-holly-now.jpg)) of the holly in snow.
+The numbers are versions of OpenHNCS. All the other photos are developed with 1.7.0.
 
 We cropped and resized the photos and lined up each pair, but didn't change anything else. [The website](https://clrt19.com/open-hncs/) shows larger versions of the same photos.
 

@@ -46,20 +46,24 @@ the finest colour noise. It left the larger blotches and all of the grain, so yo
 <p align="center">
   <img src="images/noise-moon-camera.jpg" width="32%" alt="The crescent moon at full size, the camera's JPEG: a little grain">
   <img src="images/noise-moon-before.jpg" width="32%" alt="The crescent moon at full size, OpenHNCS 1.5.0: coloured grain everywhere">
-  <img src="images/noise-moon-now.jpg" width="32%" alt="The crescent moon at full size, OpenHNCS 1.6.0: smooth, with the edges intact">
+  <img src="images/noise-moon-now.jpg" width="32%" alt="The crescent moon at full size, OpenHNCS 1.7.0: smooth, with the edges intact">
 </p>
 <p align="center">
   <img src="images/noise-trees-camera.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, the camera's JPEG: a little grain">
   <img src="images/noise-trees-before.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, OpenHNCS 1.5.0: coloured grain everywhere">
-  <img src="images/noise-trees-now.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, OpenHNCS 1.6.0: smooth, with the edges intact">
+  <img src="images/noise-trees-now.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, OpenHNCS 1.7.0: smooth, with the edges intact">
 </p>
-<p align="center"><sub>The camera's JPEG, OpenHNCS 1.5.0, and OpenHNCS 1.6.0. Two small parts of our sunrise at full size, taken at ISO 8000.</sub></p>
+<p align="center"><sub>The camera's JPEG, OpenHNCS 1.5.0, and OpenHNCS 1.7.0. Two small parts of our sunrise at full size, taken at ISO 8000.</sub></p>
 
 We tried two ways to fix it. One was a small neural network, trained on clean photos with noise added to them. The other was a more traditional filter that looks at the photo at five different sizes
 and uses the brightness, which is less noisy than the colour, to find the real edges.
 
 The traditional filter won. On five other photos, with the noise of ISO 6400 added, it ended up 1.9 away from the clean original, against 2.0 for the neural network and 3.7 for our old version.
 It was also about four times faster than the network, which had two more problems: it stopped working with some unusual white balances, and some of the photos it had learned from had no clear licence. The new filter also leaves clean photos exactly as they are.
+
+After that release I looked at my photos again, and it still felt like we were losing some detail. We were. We had judged the filter by its average error, and faint texture hardly counts in an average.
+So we measured how much of it is left, on seven photos that we had kept aside for this. With the noise of ISO 1600, it was only 71%. The filter in version 1.7 keeps 80% of the faint texture, and 96% of the stronger detail instead of 88%, without leaving more noise.
+We also tried one that kept even more. Its scores were the best, but when we enlarged one of my photos, there was a woven pattern in all the smooth areas. We dropped it, and now we check for that too.
 
 ## A blue lamp that got darker
 

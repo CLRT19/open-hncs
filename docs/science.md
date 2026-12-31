@@ -106,15 +106,16 @@ If you use Lightroom, it takes care of the noise. If you use the command line ve
 
 1. It uses the quietest small squares of the photo to find out how strong the noise is. If there is hardly any, it leaves the photo alone.
 2. It splits the photo into five levels of detail, from single pixels to patches that are 16 pixels wide. Grain is mostly in the finest level, and blotches of colour are in the coarser ones.
-3. On each level it keeps the differences that are clearly larger than the noise, because those are most likely real details, and reduces the rest. A quarter of the finest grain always stays, since skin and skies look like plastic without it.
+3. On each level it keeps the differences that are clearly larger than the noise, because those are most likely real details, and reduces the rest. On the finest level it also looks at directions, in small windows that overlap.
+   A hair or a thread is strong in one direction, while grain is about the same in all of them, so even a line that is fainter than the grain can stay. A little of the finest grain is always left, since skin and skies look like plastic without it.
 4. Brightness is much less noisy than colour. Where the two change together, the colour follows the edge in the brightness, so that it doesn't bleed across it.
 
 <p align="center">
   <img src="images/noise-holly-camera.jpg" width="32%" alt="Holly berries at full size, the camera's JPEG: a little grain">
   <img src="images/noise-holly-before.jpg" width="32%" alt="Holly berries at full size, OpenHNCS 1.5.0: coloured grain everywhere">
-  <img src="images/noise-holly-now.jpg" width="32%" alt="Holly berries at full size, OpenHNCS 1.6.0: smooth, with the edges intact">
+  <img src="images/noise-holly-now.jpg" width="32%" alt="Holly berries at full size, OpenHNCS 1.7.0: smooth, with the edges intact">
 </p>
-<p align="center"><sub>First the camera's JPEG, then OpenHNCS 1.5.0 and OpenHNCS 1.6.0. This is a small part of a photo taken at ISO 3200, shown at full size.</sub></p>
+<p align="center"><sub>First the camera's JPEG, then OpenHNCS 1.5.0 and OpenHNCS 1.7.0. This is a small part of a photo taken at ISO 3200, shown at full size.</sub></p>
 
 You can find the measurements [on the accuracy page](accuracy.md#noise), and the story of how we got there [in How we made it](how-we-made-it.md#why-is-it-adding-noise).
 
