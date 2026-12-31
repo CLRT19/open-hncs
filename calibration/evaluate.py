@@ -16,6 +16,7 @@ Every method gets exactly the same freedom.
 """
 
 import argparse
+import itertools
 import os
 from concurrent.futures import ProcessPoolExecutor
 
@@ -41,16 +42,21 @@ def _load():
     return _scenes
 
 
-def score(method, scene):
-    """Score a differentiable method, from linear ProPhoto to linear sRGB, on one photo."""
+def differences(method, scene, conditions):
+    """CIEDE2000 at every spot of one photo."""
+    with torch.no_grad():
+        attempt = lab(method(apply_conditions(scene.source, scene.edge, conditions)))
+    return delta_E_CIE2000(attempt.numpy(), lab(scene.target).numpy())
+
+
+def match(method, scene):
+    """The conditions that suit a differentiable method best on one photo: {"matched": ..., "exposure": ...}.
+
+    A method turns linear ProPhoto into linear sRGB."""
     target = lab(scene.target)
 
-    def attempt(conditions):
-        return lab(method(apply_conditions(scene.source, scene.edge, conditions)))
-
     def error(conditions):
-        with torch.no_grad():
-            return float(delta_E_CIE2000(attempt(conditions).numpy(), target.numpy()).mean())
+        return float(differences(method, scene, conditions).mean())
 
     def best(exposures):
         choices = torch.zeros(len(exposures), CONDITIONS)
@@ -63,9 +69,16 @@ def score(method, scene):
     optimizer = torch.optim.Adam([conditions], lr=0.02)
     for _ in range(150):
         optimizer.zero_grad()
-        delta_e_94(attempt(conditions), target).mean().backward()
+        attempt = lab(method(apply_conditions(scene.source, scene.edge, conditions)))
+        delta_e_94(attempt, target).mean().backward()
         optimizer.step()
-    return {"matched": min(error(conditions.detach()), error(start)), "exposure": error(start)}
+    return {"matched": min((conditions.detach(), start), key=error), "exposure": start}
+
+
+def score(method, scene):
+    """The average difference on one photo, both ways of matching."""
+    return {kind: float(differences(method, scene, conditions).mean())
+            for kind, conditions in match(method, scene).items()}
 
 
 def average(scores):
@@ -99,6 +112,27 @@ def compare(ours, other, photographers):
     difference = np.asarray(other, dtype=np.float64) - np.asarray(ours, dtype=np.float64)
     middle, half = float(difference.mean()), margin(difference, photographers)
     return {"difference": middle, "low": middle - half, "high": middle + half, "wins": int((difference > 0).sum())}
+
+
+def per_person(values, photographers):
+    """One average for every photographer, so that nobody counts more for having shared more photos."""
+    values, photographers = np.asarray(values, dtype=np.float64), np.asarray(photographers)
+    return np.array([values[photographers == person].mean() for person in dict.fromkeys(photographers.tolist())])
+
+
+def compare_people(ours, other, photographers):
+    """Like compare(), but every photographer counts once.
+
+    "chance" is how often a difference at least this large would come up if the two were equally close. It is an
+    exact count: with no real difference, each photographer could just as well have come out the other way around.
+    With five people it cannot be lower than 0.06, however clear the result looks."""
+    difference = per_person(np.asarray(other, dtype=np.float64) - np.asarray(ours, dtype=np.float64), photographers)
+    people = len(difference)
+    middle, half = float(difference.mean()), margin(difference, range(people))
+    flips = np.array(list(itertools.product((1, -1), repeat=people))) @ difference
+    return {"difference": middle, "low": middle - half, "high": middle + half,
+            "wins": int((difference > 0).sum()), "people": people,
+            "chance": float((np.abs(flips) >= abs(difference.sum()) - 1e-9).mean())}
 
 
 def main():
