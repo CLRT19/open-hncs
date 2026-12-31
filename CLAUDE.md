@@ -18,5 +18,6 @@ python -m calibration.evaluate
 - **One shoot is one test.** Raws from the same session share a `group` in `calibration/samples.csv` and are held out together.
 - **Follow the DNG standard.** `hncs/color.py` must render like Adobe does, or the profile and the command line drift apart.
 - **Published numbers follow from `calibration/scores.json`.** Tests check this.
+- **Raise `__version__` with every change to `hncs/`.** `uvx` keeps serving the old copy until the number changes.
 - **Never commit** raw files, `.dcp` files, Adobe's data, other people's LUTs, or photos without permission from the photographer.
 - **Say what is unproven.** No test has compared the Sony and a Hasselblad on the same scene yet.

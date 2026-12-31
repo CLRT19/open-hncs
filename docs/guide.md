@@ -97,11 +97,8 @@ Hasselblad's colour has changed a little over the years, so there are two looks.
 
 ## Getting a newer version
 
-HNCS stays the way it was when you first ran it. To update, paste this line into Terminal, then follow the steps above again:
-
-```bash
-uv cache prune
-```
+HNCS looks for the newest version each time you run it. To update the profiles in Lightroom or Photoshop, run the install step again,
+then restart the app.
 
 ## If something goes wrong
 
