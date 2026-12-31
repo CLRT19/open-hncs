@@ -100,7 +100,7 @@ Hasselblad's colour has changed a little over the years, so there are two looks.
 HNCS stays the way it was when you first ran it. To update, paste this line into Terminal, then follow the steps above again:
 
 ```bash
-uv cache clean hncs
+uv cache prune
 ```
 
 ## If something goes wrong
