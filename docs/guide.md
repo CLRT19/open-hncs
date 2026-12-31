@@ -1,6 +1,6 @@
 # Step-by-step guide
 
-From a Sony raw photo to Hasselblad colour. No experience needed. It takes about ten minutes the first time.
+This guide takes you from a Sony raw photo to a finished one with Hasselblad's colours. You don't need any experience with Terminal. The first time, it takes about ten minutes.
 
 - [Before you start](#before-you-start)
 - [Lightroom and Photoshop](#lightroom-and-photoshop)
@@ -12,14 +12,14 @@ From a Sony raw photo to Hasselblad colour. No experience needed. It takes about
 
 ## Before you start
 
-**Shoot raw.** A raw photo holds everything the sensor saw. A JPEG already has Sony's colour baked in,
-so HNCS cannot use it. On the camera, set the file format to **RAW** or **RAW & JPEG**. Raw files end in `.ARW`.
+**Shoot raw.** A raw photo contains everything the sensor saw. In a JPEG, Sony's colours are already baked in, so HNCS can't use it.
+Set the file format on your camera to **RAW** or **RAW & JPEG**. The raw files end in `.ARW`.
 
-**Install Adobe's camera data.** HNCS needs to know how your camera sees colour, and Adobe has measured that.
-If you have Lightroom or Photoshop, you already have it. If not, install the free
+**Install Adobe's camera data.** HNCS needs to know how your camera sees colour, and it gets that from Adobe's measurements.
+If you have Lightroom or Photoshop, they are already on your computer. If not, install the free
 [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html). You never have to open it.
 
-**Install uv.** This small free tool downloads and runs HNCS for you.
+**Install uv.** This is a small free program that downloads and runs HNCS for you.
 
 1. Open the **Terminal** app. On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Terminal`, and press <kbd>Return</kbd>.
 2. Paste this line and press <kbd>Return</kbd>:
@@ -30,11 +30,11 @@ If you have Lightroom or Photoshop, you already have it. If not, install the fre
 
 3. Close the Terminal window and open a new one.
 
-On Windows, open the PowerShell app and follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). HNCS has only been tested on a Mac so far.
+On Windows, open the PowerShell app and follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). We have only tested HNCS on a Mac so far.
 
 ## Lightroom and Photoshop
 
-You do this once. After that, HNCS is one click away on every photo.
+You only have to do this once. After that, you can pick HNCS from the list of profiles for any raw photo.
 
 1. In Terminal, type or paste this, **with a space at the end**, but don't press Return yet:
 
@@ -42,7 +42,7 @@ You do this once. After that, HNCS is one click away on every photo.
    uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install 
    ```
 
-2. Drag any `.ARW` photo from Finder into the Terminal window. Its location fills itself in. Now press <kbd>Return</kbd>.
+2. Drag any `.ARW` photo from Finder into the Terminal window. This fills in where the photo is. Now press <kbd>Return</kbd>.
 3. Continue with your app:
 
 **Lightroom Classic.** Restart it. Open a raw photo in the **Develop** module, open the Profile Browser, and
@@ -53,7 +53,7 @@ and choose that preset as the default for raw files.
 **Photoshop.** Restart it and open a raw photo. It opens in Camera Raw first. Open the profile browser there and pick
 **HNCS X2D II**, then continue to Photoshop as usual.
 
-**Lightroom** (the version that keeps your photos in the cloud). It needs one more step: choose
+**Lightroom** (the version that keeps your photos in the cloud). This one needs an extra step. Choose
 **File > Import Profiles & Presets**. Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>, paste the folder below, and select the two files that start with your
 camera's name. Sony calls the A7R III `ILCE-7RM3`.
 
@@ -69,12 +69,12 @@ On Windows, paste this one into the address bar of the window instead:
 
 Then open a raw photo, open the profile list at the top of the **Edit** panel, and pick **HNCS X2D II**.
 
-*So far we have only tried the cloud version ourselves. If a step looks different in Lightroom Classic or Photoshop, please
-[tell us](https://github.com/CLRT19/HNCS/issues).*
+So far we have only tried the cloud version ourselves. If a step looks different in Lightroom Classic or Photoshop, please
+[tell us](https://github.com/CLRT19/HNCS/issues).
 
 ## Pixelmator Pro, Apple Photos, and other apps
 
-These apps develop raw photos in their own way, with their own colour. So HNCS develops the photo first,
+These apps develop raw photos in their own way and with their own colours. That's why HNCS develops the photo first,
 and you open the finished picture in your app.
 
 1. In Terminal, type or paste this, **with a space at the end**:
@@ -86,13 +86,13 @@ and you open the finished picture in your app.
 2. Drag one or more `.ARW` photos, or a whole folder, into the Terminal window and press <kbd>Return</kbd>.
 3. Each finished photo appears next to the original, with `-hncs-x2d.tif` at the end of its name.
    Your raw files are never changed, and no finished photo is ever replaced: a second version gets `-2` at the end.
-4. Open the TIFF in Pixelmator Pro, or drag it into Photos. It holds 16 bits per colour, so you can keep editing.
-   Only areas that are already pure white stay white. For a very bright sky, add `--ev -0.7` and brighten the photo in your app.
+4. Open the TIFF in Pixelmator Pro, or drag it into Photos. It has 16 bits per colour, so you can keep editing it.
+   You can't recover detail in areas that are already pure white. If the sky is very bright, add `--ev -0.7` and brighten the photo in your app.
 
-If you only want to share the photo, leave out `--tiff` and you get a JPEG. For a whole trip that is also kinder to your disk:
-each TIFF takes about 250 MB.
+If you only want to share the photo, leave out `--tiff` and you get a JPEG. That's also a good idea for a whole trip,
+because each TIFF takes up about 250 MB.
 
-Add any of these to the end of the line:
+You can add any of these to the end of the line:
 
 | Add | To get |
 |---|---|
@@ -102,7 +102,7 @@ Add any of these to the end of the line:
 
 ## Let an AI agent do it
 
-Do you use Claude Code, Codex, Antigravity, or another agent that can run commands on your computer? Then you don't have to
+If you use Claude Code, Codex, Antigravity, or another agent that can run commands on your computer, you don't have to
 type any of the above. HNCS comes with a *skill*: a [short page of instructions](../skills/hncs/SKILL.md) that teaches the agent how to use it.
 
 1. Install the skill once. This needs [Node.js](https://nodejs.org), version 22 or newer. When it asks, choose the agents you use.
@@ -117,13 +117,13 @@ type any of the above. HNCS comes with a *skill*: a [short page of instructions]
 
 The agent may ask for permission to download HNCS the first time. Your raw files are never changed.
 
-**No Node.js?** Ask the agent itself: *"Install the skill from https://github.com/CLRT19/HNCS/tree/main/skills/hncs."*
+If you don't have Node.js, you can ask the agent itself: *"Install the skill from https://github.com/CLRT19/HNCS/tree/main/skills/hncs."*
 
 We tried it with Claude Code, Codex and Antigravity. The skill follows the open [Agent Skills](https://agentskills.io) format, so others that support it should work too.
 
 ## Which look should I pick?
 
-Hasselblad's colour has changed a little over the years, so there are two looks. They are close. If you're not sure, use X2D II.
+Hasselblad's colours have changed a little over the years, so there are two looks. They are quite similar. If you're not sure, use X2D II.
 
 | Look | Modelled on | Character |
 |---|---|---|
@@ -132,8 +132,8 @@ Hasselblad's colour has changed a little over the years, so there are two looks.
 
 ## Getting a newer version
 
-HNCS looks for the newest version each time you run it. To update the profiles in Lightroom or Photoshop, run the install step again,
-then restart the app.
+HNCS looks for the newest version each time you run it. If you want to update the profiles in Lightroom or Photoshop, run the install step again
+and restart the app.
 
 ## If something goes wrong
 
@@ -151,7 +151,7 @@ first, or allow Lightroom under **System Settings > Privacy & Security > Files a
 
 **The installation fails on an older Mac with an Intel processor.** Add `--python 3.13` right after `uvx`.
 
-**I have a different camera.** HNCS works out which camera took your photo, and most cameras that Adobe supports will
-run. That includes the A7C II, A7 IV, A7R V, A7CR and a6700. Only the Sony A7R III has been tested closely.
+**I have a different camera.** HNCS works out which camera took your photo, and it should work with most cameras that Adobe supports.
+That includes the A7C II, A7 IV, A7R V, A7CR and a6700. We have only tested the Sony A7R III closely.
 
-Still stuck? [Open an issue](https://github.com/CLRT19/HNCS/issues) and paste what Terminal said.
+If you are still stuck, [open an issue](https://github.com/CLRT19/HNCS/issues) and paste what Terminal said.

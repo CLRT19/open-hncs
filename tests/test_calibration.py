@@ -348,7 +348,7 @@ class ResultsTest(unittest.TestCase):
         self.assert_quoted(self.accuracy, "closest of the four projects on all seven shoots, and on six of the seven with only exposure matched")
         *_, own = benchmark.comparison(self.hammoudi, "ThomasHMD", "matched")
         self.assertEqual((own["wins"], len(self.hammoudi)), (3, 13))
-        self.assert_quoted(self.accuracy, "closer here,** on 10 of the 13 shoots")
+        self.assert_quoted(self.accuracy, "closer here, on 10 of the 13 shoots")
         *_, together = benchmark.comparison(self.newer, "ThomasHMD", "matched")
         self.assertLess(together["low"], 0)
         self.assertGreater(together["high"], 0)
@@ -387,7 +387,7 @@ class ResultsTest(unittest.TestCase):
         aside, new = ([row for row in tested if (row["download"] == "measured") == same] for same in (True, False))
         near = sum(row["group"] in shoots["Training"] for row in aside)
         self.assert_quoted(self.science, f"{sum(row['download'] == 'measured' for row in teachers)} of them taught",
-                           f"because {near} of the {len(aside)} come from", f"The other {len(new)} test photos decide.")
+                           f"because {near} of the {len(aside)} come from", f"the other {len(new)} test photos.")
         self.assertEqual(len({row["source"] for row in new}), 7)
         self.assertFalse({row["source"] for row in new} & {row["source"] for row in teachers})
 
@@ -428,20 +428,20 @@ class ResultsTest(unittest.TestCase):
         self.assert_quoted(
             self.readme,
             f"We developed {sum(row['photos'] for row in self.newer.values())} raw photos",
-            f"On average, the difference is {mean(self.newer):.1f}.", f"They come from {len(self.newer)} shoots.",
-            f"{mean(both):.1f} against {mean(both, 'Original repo'):.1f}, on the {len(both)} shoots where both could be tested.",
-            f"HNCS was the closest:** {mean(self.others):.1f}, against {rivals[0]}, {rivals[1]} and {rivals[2]}.",
-            f"{mean(self.hammoudi, 'ThomasHMD'):.1f} against {mean(self.hammoudi):.1f}.",
-            f"With only exposure matched, HNCS is at {mean(self.newer, kind='exposure'):.1f}.",
+            f"On average, the difference is {mean(self.newer):.1f}.", f"They come from {len(self.newer)} shoots,",
+            f"On the {len(both)} shoots where we could test both, HNCS is at {mean(both):.1f} and the original at {mean(both, 'Original repo'):.1f}.",
+            f"HNCS was the closest: {mean(self.others):.1f}, against {rivals[0]}, {rivals[1]} and {rivals[2]}.",
+            f"with {mean(self.hammoudi, 'ThomasHMD'):.1f} against {mean(self.hammoudi):.1f}.",
+            f"If we only match the exposure, HNCS is at {mean(self.newer, kind='exposure'):.1f}.",
             chart.describe())
 
     def test_website_quotes_the_result(self):
         page = " ".join(re.sub(r"<[^>]+>", "", read("docs", "index.html")).split())
         self.assertEqual((len(self.newer), len({row["photographer"] for row in self.newer.values()})), (20, 6))
-        self.assert_quoted(page, f"measured on {sum(row['photos'] for row in self.newer.values())} Hasselblad raw photos.",
-                           "20 shoots by six photographers, and today’s look was made without them",
-                           f"{mean(self.newer):.1f} with exposure, white balance and lens shading matched first",
-                           f"{mean(self.newer, kind='exposure'):.1f} with only exposure matched")
+        self.assert_quoted(page, f"We developed {sum(row['photos'] for row in self.newer.values())} raw photos from Hasselblad cameras",
+                           "by six photographers, and none of these photos were used to make HNCS",
+                           f"{mean(self.newer):.1f} if we first match exposure, white balance and the darker corners",
+                           f"{mean(self.newer, kind='exposure'):.1f} if we only match the exposure")
 
     def test_science_page_follows_one_colour(self):
         table, curve = LOOKS["x2d"].table, LOOKS["x2d"].curve

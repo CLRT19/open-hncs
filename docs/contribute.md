@@ -2,56 +2,51 @@
 
 [中文版](contribute-zh.md)
 
-We learned Hasselblad's colour from Hasselblad's own files. What nobody has shown yet is that it arrives on a Sony unchanged.
-For that we need **one scene, photographed with both cameras.** We have not found such a pair anywhere.
+We learned Hasselblad's colours from Hasselblad's own files, but we don't know yet how well they carry over to a Sony. To find out, we need the same scene photographed with both cameras. We have looked for such a pair online and haven't found one.
 
-If you own both, or have a friend with the other one, ten minutes would help more than anything else.
+If you own both, or have a friend with the other one, you could help us a lot. It takes about ten minutes.
 
 ## What we need
 
-- **A Sony raw file,** `.ARW`. The A7R III is the best, because HNCS is tested on it. Any other Sony helps too.
-- **A Hasselblad raw file,** `.3FR`, straight from the memory card. An X2D II 100C, X2D 100C, CFV 100C or X1D. Please don't open and save it in Phocus first.
+- One raw file from a Sony (`.ARW`). An A7R III is best, because that's the camera we test with, but any other Sony helps too.
+- One raw file from a Hasselblad (`.3FR`), copied straight from the memory card. It can be an X2D II 100C, X2D 100C, CFV 100C or X1D. Please don't open and save it in Phocus first.
 
 ## How to take them
 
-1. **Choose a flat, colourful scene in daylight.** A poster, a painted wall, books on a shelf, fruit on a table. Two lenses never see depth in quite the same way.
-   **If you have a ColorChecker, or any other colour chart, put it in the middle, large and evenly lit.** A chart in daylight is worth the most, because we can check every patch.
-2. **Pick steady light.** Open shade or an overcast sky is best. Avoid lamps, mixed light, and clouds passing the sun.
-3. **Use a tripod if you can.** Put the second camera where the first one was, and frame the scene alike. It doesn't have to be exact.
-4. **Set both cameras the same way:** lowest ISO, daylight white balance, an aperture around f/8, and nothing pure white in the picture.
-5. **Take the two photos within a few minutes.**
+1. Choose something flat and colourful in daylight, such as a poster, a painted wall, books on a shelf, or fruit on a table. Flat is best because two lenses never see depth in quite the same way.
+   If you have a ColorChecker or another colour chart, please put it in the middle, large and evenly lit. A chart in daylight is the most useful photo of all, because we can check every patch.
+2. Look for steady light. Open shade or an overcast sky works best. Please avoid lamps, mixed light, and moments when clouds are passing the sun.
+3. Use a tripod if you have one. Put the second camera where the first one was and frame the scene in about the same way. It doesn't have to be exact.
+4. Set both cameras to their lowest ISO, daylight white balance and an aperture around f/8, and make sure that nothing in the picture is pure white.
+5. Take the two photos within a few minutes of each other.
 
-Do you have more time? Then these are worth the most, in this order: a face in soft light, green leaves, a blue sky, and the same scene again under a warm lamp.
+If you have more time, these would help the most, in this order: a face in soft light, green leaves, a blue sky, and the same scene again under a warm lamp.
 
 ## How to send them
 
-Put the files in any cloud folder and [open an issue](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml) with the link. The form asks three short questions.
-No GitHub account? Then answer the post through which you found us.
+Put the files in any cloud folder and [open an issue](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml) with the link. The form has three short questions. If you don't have a GitHub account, just reply to the post where you found us.
 
-**Before you send:** a raw file can contain the place where it was taken and the serial number of your camera. Everybody can open a public link.
-Choose a scene you don't mind sharing, and ask the people in it.
+Before you send anything, please remember that a raw file can contain the place where it was taken and the serial number of your camera, and that anybody can open a public link. So choose a scene you don't mind sharing, and ask the people in it first.
 
 ## What happens to your photos
 
-- **We measure them and publish the numbers,** whatever they show, with your name or without it, as you like.
-- **We never pass on the raw files.** They don't become part of the project.
-- **We show a picture only if you say so,** and always with your name.
-- **They stay yours.**
+We measure them and publish the numbers, whatever they show. You decide whether we mention your name. We never pass on the raw files, and they don't become part of the project. We only show a picture if you say that's fine, and then always with your name. The photos stay yours.
 
-One pair from one person counts as one test. The first tells us if something is badly wrong. Around ten, from different people, would tell us how good HNCS really is.
+We count one pair from one person as one test. The first pair will tell us if something is badly wrong. With about ten pairs from different people, we would know how good HNCS really is.
 
 ## Only have a Hasselblad?
 
-That helps too, and more than you might think. HNCS is tested on photos by only eight people, and today's X2D II by just two of them. Every new photographer makes the test fairer for all the projects in it.
+That helps too, and more than you might think. We test HNCS on photos by only eight people, and only two of them used an X2D II. Every new photographer makes the test fairer for all the projects in it.
 
-- **Three to ten different scenes are ideal,** as `.3FR` files straight from the card. People, plants, skies, evening light, high ISO: the more they differ, the better.
-- **They would only be used for testing.** Neither HNCS nor, as far as we can help it, any other project learns from them.
-- [Send them the same way](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml), and write that they are from a Hasselblad only.
+Three to ten different scenes would be ideal, as `.3FR` files straight from the card. The more they differ, the better: people, plants, skies, evening light, high ISO. We would only use them for testing. HNCS won't learn from them,
+and we'll do what we can to keep other projects from learning from them too.
+
+You can [send them the same way](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml). Just write that they are from a Hasselblad only.
 
 ## Only have a Sony?
 
-Try HNCS on your own photos and tell us what looks wrong. Skin and strong greens interest us most. [Show us the photo](https://github.com/CLRT19/HNCS/issues/new?template=problem.yml), or the part of it that bothers you.
+Try HNCS on your own photos and tell us what looks wrong. We are most interested in skin and strong greens. You can [show us the photo](https://github.com/CLRT19/HNCS/issues/new?template=problem.yml), or just the part that bothers you.
 
 ## Measure it yourself
 
-If you know your way around a terminal, [one command](science.md#compare-two-cameras) compares the two files for you, and nothing leaves your computer.
+If you are comfortable with a terminal, there is [a command](science.md#compare-two-cameras) that compares the two files for you, and nothing leaves your computer.

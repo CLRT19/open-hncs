@@ -1,47 +1,45 @@
 # How we made it
 
-It began with a Sony A7R III and a wish: Hasselblad's colour, without the price of a Hasselblad. This is the story of how HNCS was made,
-including the parts that went wrong. [The science page](science.md) explains the maths. This page tells what happened.
+I really like Hasselblad's colours, but a Hasselblad is too expensive for me. What I do have is a Sony A7R III. At the end of December 2026
+I started to wonder how close I could get with the camera I already own.
 
-## Do one thing
+This page is about how that went, including the parts that went wrong. If you'd rather read about the maths, that is on [the science page](science.md).
 
-The project started as a copy of [another one](https://github.com/songjiun10-collab/Hncs), which tried to recreate the colour of several camera makers.
-We kept the idea and started the code again, with one question: what would a Hasselblad have made of this photo?
+## Starting over
 
-Everything that did not help to answer it was taken out.
+On GitHub I found [a project by songjiun10-collab](https://github.com/songjiun10-collab/Hncs) that tried to recreate the look of several camera makers.
+I made a copy of it and began to change things. It soon turned out that I only cared about one of those looks, so we removed the rest and rewrote the code around a single question:
+if a Hasselblad had taken this photo, what would it look like?
 
-## Find the right answers
+When I say "we", I mean myself ([CLRT19](https://github.com/CLRT19)) and two AI agents, Claude and Codex. They wrote most of the code and ran the measurements, and they often checked each other's work.
+I chose the direction, looked at the pictures, and complained when something looked wrong.
 
-To copy a look, you need photos where you know both sides: what the sensor saw, and what Hasselblad made of it.
-At first, that seemed easy. There are "official" sample pictures on the web, next to their raw files.
+## Finding photos we could trust
 
-Then we looked inside them. **Nine of 13 had been made in Photoshop or Lightroom.** They would have taught us Adobe's colour.
+To learn a look, you need photos where you have both the raw file and the picture Hasselblad made from it. We thought that would be easy, because there are official-looking sample
+pictures all over the web, often right next to their raw files. But when we checked how they had been made, 9 of the 13 we looked at turned out to come from Photoshop or Lightroom.
+If we had used them, we would have learned Adobe's colours and called them Hasselblad's.
 
-The honest answer was hidden in the raw files. Each one holds a finished picture, made by the camera or by Hasselblad's own software. So we collected raw files,
-from photographers who share them and from open archives, and compared the two sides, spot by spot.
+Luckily, a Hasselblad raw file also contains a small finished picture, made by the camera or by Hasselblad's own software. So we collected raw files from open archives and from photographers
+who share theirs, and compared each one with the picture inside it.
 
-## The number that was too good
+## A score that was too good
 
-Our first score was 0.7, on a scale where 1 is just visible. We were proud of it, and it was misleading.
+Our first test gave an average difference of 0.7, where 1 is roughly the smallest difference you can see. We were happy with that until we looked at which photos were in the test.
+More than half of them were by one photographer, and we had used other photos by the same person to build the look. It was a bit like an exam with questions from your own homework.
 
-More than half of the photos in that test were by one photographer, whose other photos had taught the look. That is like an exam
-with questions from your homework. So we divided all photos into two piles: one to learn from, and one to be tested on, which nobody may touch.
-The score got worse, and for the first time it meant something.
+So we split the photos into two groups, one to learn from and one that is only for testing. The score got worse, but now we could believe it.
 
-## Whose homework?
-
-There was a second trap. We compare HNCS with other projects, and one of them, by ThomasHMD, had learned from 128 photos that its author shares with everyone.
-Many of those photos were in our test. That was unfair to us, and it said nothing about new photos.
-
-The rule we use now is simple: **a photo that taught any project in the comparison is a training photo, for everyone.** We rebuilt ThomasHMD's own division from their published program,
-photo by photo. Their 128 now teach HNCS too, and the 42 they kept aside are in our test.
+Later we found the same problem in another place. We compare HNCS with a few other projects, and one of them, by ThomasHMD, had learned from 128 photos that its author shares online.
+Many of those photos were in our test, which gave that project a head start. Since then we have a rule: if a photo has taught any of the projects we compare, it can't be in the test. HNCS now learns from
+those 128 photos too. Of ThomasHMD's photos, we only test on the 42 that they had set aside themselves.
 
 ## "Why is it adding noise?"
 
-This question came from looking at our own sunrise at full size. The camera's own JPEG was smooth. Ours had coloured blotches in the sky.
+That is what I asked when I opened one of my own sunrises at full size. The JPEG from the camera looked smooth, and ours had coloured blotches all over the sky.
 
-HNCS did not add the noise. It is in every raw file, and more so when there is little light. A camera removes most of it before it shows you a picture.
-Our filter only took out the finest colour noise, and left the larger blotches and all of the grain.
+It turned out that HNCS wasn't adding anything. The noise is in the raw file, and a camera quietly removes most of it before it shows you a picture. Our version only removed
+the finest colour noise. It left the larger blotches and all of the grain, so you could suddenly see what is normally hidden.
 
 <p align="center">
   <img src="images/noise-moon-camera.jpg" width="32%" alt="The crescent moon at full size, the camera's JPEG: a little grain">
@@ -55,35 +53,32 @@ Our filter only took out the finest colour noise, and left the larger blotches a
 </p>
 <p align="center"><sub>The camera's JPEG, HNCS 1.5.0, and HNCS 1.6.0. Two small parts of our sunrise at full size, taken at ISO 8000.</sub></p>
 
-So we built two new filters, and let them compete.
+We tried two ways to fix it. One was a small neural network, trained on clean photos with noise added to them. The other was a more traditional filter that looks at the photo at five different sizes
+and uses the brightness, which is less noisy than the colour, to find the real edges.
 
-- **A classic one.** It looks at the photo at five sizes, from single pixels to large blotches. The brightness of the photo, which is cleaner than its colour, shows it where the real edges are.
-- **A small neural network,** trained on clean photos to which we had added noise.
+The traditional filter won. On five other photos, with the noise of ISO 6400 added, it ended up 1.9 away from the clean original, against 2.0 for the neural network and 3.7 for our old version.
+It was also about four times faster than the network, which had two more problems: it stopped working with some unusual white balances, and some of the photos it had learned from had no clear licence. The new filter also leaves clean photos exactly as they are.
 
-On five other photos with the noise of ISO 6400, the old filter was 3.7 away from the clean original, the network 2.0, and the classic filter 1.9.
-The network also took four times as long, stopped working with some unusual white balances, and had learned from photos without a clear licence. **So the simple one stayed.**
-It leaves clean photos exactly as they are.
+## A blue lamp that got darker
 
-## The lamp that got darker
+We also found a strange bug in the look itself. If you turn up a blue lamp, it should look brighter. In version 1.5.0, a very strong blue could get slightly darker instead.
 
-A blue lamp should look brighter when you turn it up. In version 1.5.0, very strong blues could do the opposite: with more light, they got a little darker.
+A blue like that is more intense than a screen can show, so part of it gets cut off, and the look was handling that badly. Our first fix made the colours paler, and then some yellows suddenly jumped. The second one
+only makes a colour as pale as its brightness requires. There is still a small drop if you measure it, of up to 3 of the 255 brightness steps a screen has. That is about half as much as before.
 
-The reason was the edge of the screen. Such a blue is stronger than any screen can show, so part of it was cut off, and the look tried to make up for that in the wrong place.
-Our first repair made the colours paler, and suddenly yellows jumped. The second one makes a colour paler only as far as its brightness allows. A strong colour can still lose up to 3 of the 255 steps a screen has, half as much as before.
+## Things we tried and dropped
 
-## What did not work
+Hasselblad's own pictures often have a slight tint, and we thought about copying it. But it is different for each Hasselblad model, so on your photos it would just look like a colour cast.
 
-- **Copying the tint.** Hasselblad's own versions often have a slight tint. It differs from camera to camera, so copying it would only add a colour cast to your photos.
-- **Rescuing very bright colours, as Lightroom does.** It looks softer in a sunset, but in our comparison it was further from Hasselblad's own pictures.
-- **Correcting the step from Sony to Hasselblad by calculation.** The answer changes with the lamp in the photo. Only a real pair of photos can settle it.
-- **A lower number.** Version 1.6.0 learned from many more photos and is cleaner. But on photos by people it had never seen, its colours are exactly as close as before.
+We also tried to save very bright colours the way Lightroom does, which looks softer in a sunset. When we compared the results with real Hasselblad pictures, though, that version was further away.
 
-## Who made it
+And we spent a while trying to correct the remaining difference between a Sony and a Hasselblad with calculations alone. The answer kept changing with the kind of light, so we stopped. We need real photos for that.
 
-One photographer, [CLRT19](https://github.com/CLRT19), who decided what is good enough, and AI agents, Claude and Codex, which wrote most of the code, ran the measurements, and checked each other's work.
-And the people who share their raw files. [All of them are listed here](../calibration/samples.csv).
+I should also say that version 1.6.0 is cleaner than 1.5.0, but on photos by people it had never seen, both get the same score. So its colours aren't any closer to Hasselblad's there.
 
-## What comes next
+## What we need next
 
-The biggest gap is a photo that nobody has taken yet: the same scene, in the same daylight, with a Hasselblad and a Sony. One such pair would tell us more than all the photos we have.
-[Can you help?](contribute.md)
+What I'd most like to have is one scene in daylight, photographed with both a Hasselblad and a Sony. We have looked for one and haven't found any, and it would tell us more than all the photos we have now.
+If you own both cameras, or know someone who does, [please have a look at this page](contribute.md).
+
+And thank you to everyone who shares their raw files. This project wouldn't exist without them. [Here is the full list of photos](../calibration/samples.csv) and where each one comes from.

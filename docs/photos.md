@@ -16,16 +16,13 @@ where the photographers offer the raw files.
 | Fern | [HNCS](images/fern-hncs.jpg), [camera](images/fern-sony.jpg) | [bestman8](https://discuss.pixls.us/t/fern-focus-bracketed/57350) | A7 III | Standard | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Holly in falling snow | [HNCS](images/holly-snowfall-hncs.jpg), [camera](images/holly-snowfall-sony.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | Standard | This project |
 
-**Before and after.** "HNCS" is the raw file developed with the HNCS X2D II look. "Camera" is the JPEG the camera made at the same
-moment, in the picture style the photographer had chosen. *Landscape* and *Vivid* are stronger than Sony's standard colour, and
-*Neutral* is weaker, so part of the difference in those photos comes from the style.
+"HNCS" is the raw file developed with the HNCS X2D II look. "Camera" is the JPEG that the camera made at the same moment, in the picture style the photographer had chosen. *Landscape* and *Vivid* are stronger than Sony's standard colours and
+*Neutral* is weaker, so in those photos, part of the difference comes from the style.
 
-**Noise.** [How we made it](how-we-made-it.md) and [the science page](science.md#noise) show small parts of two of these photos at full size, by [CLRT19](https://github.com/CLRT19):
+[How we made it](how-we-made-it.md) and [the science page](science.md#noise) show small parts of two of these photos at full size, by [CLRT19](https://github.com/CLRT19):
 the moon ([camera](images/noise-moon-camera.jpg), [1.5.0](images/noise-moon-before.jpg), [1.6.0](images/noise-moon-now.jpg)) and the trees ([camera](images/noise-trees-camera.jpg), [1.5.0](images/noise-trees-before.jpg), [1.6.0](images/noise-trees-now.jpg)) of the sunrise, and the berries ([camera](images/noise-holly-camera.jpg), [1.5.0](images/noise-holly-before.jpg), [1.6.0](images/noise-holly-now.jpg)) of the holly in snow.
-The numbers are versions of HNCS. All other photos are developed with 1.6.0.
+The numbers are versions of HNCS. All the other photos are developed with 1.6.0.
 
-**What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else. [The website](https://clrt19.com/HNCS/)
-shows larger versions of the same photos.
+We cropped and resized the photos and lined up each pair, but didn't change anything else. [The website](https://clrt19.com/HNCS/) shows larger versions of the same photos.
 
-**Using them.** The MIT licence covers the code and the looks, not the photos. Our versions of the CC BY-SA photos are shared under that same
-licence: you may use them if you credit the photographer and keep the licence.
+If you want to use them, please note that the MIT licence covers the code and the looks, but not the photos. Our versions of the CC BY-SA photos have the same licence as the originals, so you may use them if you credit the photographer and keep the licence.
