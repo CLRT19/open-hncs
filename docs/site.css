@@ -203,7 +203,8 @@ html:not(.js) .needs-js { display: none; }
 .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem; max-width: 68rem; margin-block: 2rem; }
 .columns div { display: grid; gap: 0.75rem; align-content: start; }
 .columns p { font-size: 1rem; }
-.figures h3 { font-size: 2rem; letter-spacing: 0.06em; }
+.pair { grid-template-columns: 1fr 1fr; width: 100%; max-width: 52rem; }
+.pair .figure { font-size: clamp(7rem, 11vw, 11rem); }
 
 .way { display: grid; gap: 1rem; justify-items: center; width: 100%; max-width: 62rem; margin-top: 2.5rem; }
 .command { display: grid; grid-template-columns: 1fr auto; width: 100%; border: 1px solid #555; }
@@ -224,6 +225,7 @@ html:not(.js) .needs-js { display: none; }
 .guide li + li { margin-top: 0.6rem; }
 .guide li > * { margin-block: 0.75rem; }
 .guide blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--accent); color: #fff; }
+.guide img { display: block; max-width: 100%; height: auto; }
 .guide code, .guide kbd { padding: 0.1em 0.35em; background: #1c1c1c; font-size: 0.85em; overflow-wrap: anywhere; }
 .guide pre { padding: 0.85rem 1.25rem; border: 1px solid #555; line-height: 1.7; }
 .guide pre code { padding: 0; background: none; font-size: 0.875rem; white-space: pre-wrap; }

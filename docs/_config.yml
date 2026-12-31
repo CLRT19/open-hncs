@@ -19,5 +19,11 @@ defaults:
     values: { description: "How HNCS brings Hasselblad's colour to a Sony raw photo." }
   - scope: { path: accuracy.md }
     values: { description: "How close HNCS gets to Hasselblad's own rendering, how that was measured, and what is still unknown." }
+  - scope: { path: science.md }
+    values: { description: "The science behind HNCS: sensors, colour tables, tone curves and statistics, and how to repeat every measurement." }
+  - scope: { path: contribute.md }
+    values: { description: "Own a Sony and a Hasselblad? One scene photographed with both is what this project needs most." }
+  - scope: { path: contribute-zh.md }
+    values: { lang: zh-Hans, description: "索尼和哈苏都有？同一个场景各拍一张，就是这个项目最需要的帮助。" }
   - scope: { path: photos.md }
     values: { description: "Every photo on this website, with its photographer and licence." }

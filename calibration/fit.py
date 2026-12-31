@@ -243,7 +243,7 @@ def fit(scenes, steps=160):
     scenes = [scene for scene in scenes if not scene.adaptive]
     missing = [look for look in LOOKS if look not in {scene.look for scene in scenes}]
     if missing:
-        raise SystemExit(f"No raw files for {', '.join(missing)}. See docs/accuracy.md for where to get them.")
+        raise SystemExit(f"No raw files for {', '.join(missing)}. See docs/science.md for where to get them.")
     models = {look: LookModel() for look in LOOKS}
     batches = {look: _Batch([scene for scene in scenes if scene.look == look]) for look in LOOKS}
     optimizer = torch.optim.Adam([

@@ -55,9 +55,10 @@ def vora_value(sensor):
     return float(np.trace(seen @ wanted) / 3)
 
 
-def svg(width, height, label, parts):
-    return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" font-family="{FONT}" '
-                      f'role="img" aria-label="{label}">', f'<rect width="{width}" height="{height}" fill="#000"/>',
+def svg(height, label, parts):
+    """440 units wide and shown a little larger, so that the words stay readable on a phone."""
+    return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 {height}" width="600" height="{height * 600 / 440:.0f}" '
+                      f'font-family="{FONT}" role="img" aria-label="{label}">', f'<rect width="440" height="{height}" fill="#000"/>',
                       *parts, "</svg>", ""])
 
 
@@ -71,27 +72,31 @@ def line(points, stroke, width=2, dash=""):
     return f'<path d="{path}" fill="none" stroke="{stroke}" stroke-width="{width}" stroke-linejoin="round"{dashes}/>'
 
 
-def spectra_figure():
-    sensor = sensitivities()
-    parts = []
-    panels = (("What the sensor sees", sensor / sensor.max(), None),
-              ("What the eye sees, and the closest the sensor can get", eye(), closest_to_the_eye(sensor)))
-    for i, (title, curves, dashed) in enumerate(panels):
-        left, top, width, height = 30 + i * 430, 60, 390, 230
-        top_value = 1.05 if i == 0 else 1.9
-        parts += [text(left, 34, title, 16, INK), line([(left, top + height), (left + width, top + height)], LINE, 1)]
-        for wavelength in (400, 500, 600, 700):
-            parts.append(text(left + (wavelength - 380) / 400 * width, top + height + 22, f"{wavelength} nm" if wavelength == 400 else wavelength, 13, QUIET, "middle"))
+def spectrum(curves, dashed, most, label, parts=()):
+    """Three curves against wavelength, and three more as dashed lines."""
+    left, top, width, height = 20, 20, 400, 250
+    parts = [line([(left, top + height), (left + width, top + height)], LINE, 1), *parts]
+    for wavelength in (400, 500, 600, 700):
+        words = f"{wavelength} nm" if wavelength == 400 else wavelength
+        parts.append(text(left + (wavelength - 380) / 400 * width, top + height + 22, words, 14, QUIET, "middle"))
+    for values, dash in ((curves, ""), (dashed, "5 4")):
         for channel, stroke in enumerate((RED, GREEN, BLUE)):
-            for values, dash in ((curves, ""), (dashed, "5 4")):
-                if values is not None:
-                    points = [(left + k / 80 * width, top + height * (1 - value / top_value)) for k, value in enumerate(values[:, channel])]
-                    parts.append(line(points, stroke, 2, dash))
-    parts += [line([(460, 332), (490, 332)], TEXT), text(498, 337, "the eye", 13),
-              line([(570, 332), (600, 332)], TEXT, 2, "5 4"), text(608, 337, "the best mix of the sensor’s curves", 13)]
-    label = ("Two charts of sensitivity against wavelength. Left: the red, green and blue pixels of the Sony A7R III. "
-             "Right: the three curves of the human eye, and the best mix of the sensor’s curves, which misses them in places.")
-    return svg(860, 352, label, parts)
+            if values is not None:
+                points = [(left + k / 80 * width, top + height * (1 - value / most)) for k, value in enumerate(values[:, channel])]
+                parts.append(line(points, stroke, 2, dash))
+    return svg(300, label, parts)
+
+
+def sensor_figure():
+    sensor = sensitivities()
+    return spectrum(sensor / sensor.max(), None, 1.05, "Sensitivity against wavelength for the blue, green and red pixels of the Sony A7R III.")
+
+
+def eye_figure():
+    key = [line([(270, 34), (300, 34)], TEXT), text(308, 39, "the eye"),
+           line([(270, 58), (300, 58)], TEXT, 2, "5 4"), text(308, 63, "the sensor’s best")]
+    return spectrum(eye(), closest_to_the_eye(sensitivities()), 1.9, "The three curves of the human eye, and the best mix of the "
+                    "sensor’s curves. The two are close, but do not match everywhere.", key)
 
 
 def turn(rgb):
@@ -99,15 +104,13 @@ def turn(rgb):
     return "#" + "".join(f"{round(float(value) * 255):02x}" for value in srgb_encode(np.asarray(rgb)))
 
 
-def look_figure(hues=24, longer=3):
-    """What the table does: from every colour without it, a line to the same colour with it, in the a*b* plane of CIELAB.
-    And what the curve does."""
-    look, parts = LOOKS["x2d"], []
+def table_figure(hues=24, longer=3):
+    """From every colour without the table, a line to the same colour with it, in the a*b* plane of CIELAB."""
+    look = LOOKS["x2d"]
     unchanged = np.zeros_like(look.table)
     unchanged[..., 1:] = 1
-    x0, y0, scale = 215, 235, 3.4
-    parts += [text(30, 34, "What the table does to colours", 16, INK)]
-    parts += [f'<circle cx="{x0}" cy="{y0}" r="{radius * scale:.0f}" fill="none" stroke="{LINE}"/>' for radius in (15, 30, 45)]
+    x0, y0, scale = 215, 210, 3.5
+    parts = [f'<circle cx="{x0}" cy="{y0}" r="{radius * scale:.0f}" fill="none" stroke="{LINE}"/>' for radius in (15, 30, 45)]
     for saturation in (0.25, 0.5, 0.75):
         hue = np.arange(hues) * 6 / hues
         rgb = hsv_to_rgb(hue, np.full(hues, saturation), np.full(hues, 0.14)).astype(np.float32)
@@ -117,27 +120,31 @@ def look_figure(hues=24, longer=3):
             (x, y), (dx, dy) = (x0 + from_[0] * scale, y0 - from_[1] * scale), (to - from_) * scale * longer
             parts += [line([(x, y), (x + dx, y - dy)], INK, 1.5),
                       f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{turn(np.clip(shade * 1.6, 0, 1))}"/>']
-    parts.append(text(x0, 436, f"Each line shows where a colour moves, drawn {longer} times longer than it is.", 13, QUIET, "middle"))
+    parts.append(text(220, 424, f"Each line is drawn {longer} times longer than the move.", 14, QUIET, "middle"))
+    return svg(440, "A colour wheel. A line from each colour shows where the table moves it. Most move only a little.", parts)
 
-    left, top, size = 500, 65, 330
-    parts += [text(left, 34, "What the curve does to brightness", 16, INK),
-              line([(left, top + size), (left + size, top)], LINE, 1), line([(left, top), (left, top + size), (left + size, top + size)], LINE, 1)]
+
+def curve_figure():
+    left, top, size = 50, 20, 340
+    parts = [line([(left, top + size), (left + size, top)], LINE, 1),
+             line([(left, top), (left, top + size), (left + size, top + size)], LINE, 1)]
     for name, stroke, dash in (("x1d", QUIET, "5 4"), ("x2d", ACCENT, "")):
         curve = LOOKS[name].curve
         steps = np.linspace(0, 1, len(curve))
         parts.append(line([(left + x * size, top + size * (1 - y)) for x, y in zip(steps, curve)], stroke, 2.5, dash))
-    parts += [text(left + 6, top + size + 22, "darker", 13, QUIET), text(left + size, top + size + 22, "brighter in the raw", 13, QUIET, "end"),
-              line([(left + 20, top + 22), (left + 48, top + 22)], ACCENT, 2.5), text(left + 56, top + 27, "HNCS X2D II", 13),
-              line([(left + 20, top + 46), (left + 48, top + 46)], QUIET, 2.5, "5 4"), text(left + 56, top + 51, "HNCS X1D", 13)]
-    return svg(860, 452, "Left: a colour wheel on which most colours barely move, and greens and blues move a little. "
-                         "Right: the tone curves of the two looks, both above the straight line, almost alike.", parts)
+    parts += [text(left, top + size + 24, "dark in the raw", 14, QUIET), text(left + size, top + size + 24, "bright", 14, QUIET, "end"),
+              line([(left + 20, top + 22), (left + 48, top + 22)], ACCENT, 2.5), text(left + 56, top + 27, "HNCS X2D II"),
+              line([(left + 20, top + 48), (left + 48, top + 48)], QUIET, 2.5, "5 4"), text(left + 56, top + 53, "HNCS X1D")]
+    return svg(400, "The tone curves of the two looks, almost alike. They darken the shadows a little and lift the rest.", parts)
+
+
+FIGURES = {"science-sensor": sensor_figure, "science-eye": eye_figure, "science-table": table_figure, "science-curve": curve_figure}
 
 
 def main():
-    figures = {"science-spectra": spectra_figure(), "science-look": look_figure()}
-    for name, drawing in figures.items():
+    for name, draw in FIGURES.items():
         with open(os.path.join(IMAGES, name + ".svg"), "w", encoding="utf-8") as file:
-            file.write(drawing)
+            file.write(draw())
     print(f"The sensor's Vora value: {vora_value(sensitivities()):.2f}")
 
 

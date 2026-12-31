@@ -1,0 +1,9 @@
+name: An idea or a question · 想法或问题
+description: What would make HNCS, or the way we test it, better for you? · 怎样能让 HNCS 或我们的测试对你更有用？
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or question · 你的想法或问题
+      description: English or Chinese, both are fine. · 中文英文都可以
+    validations: { required: true }

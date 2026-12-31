@@ -7,7 +7,7 @@ again as a check. Three questions are new. They were written down before the fir
 published, also where HNCS does badly.
 
 1. How far off is a photo without HNCS? Three yardsticks, with the same freedom to match each photo:
-   "Adobe Standard" is what Lightroom makes of the raw by itself. "Curve only" is HNCS without its colour table.
+   "Adobe Standard" is Adobe's own plain profile for the camera. "Curve only" is HNCS without its colour table.
    "No look" is Adobe's calibration alone.
 2. How far off are the worst spots? The score is an average that counts rare colours more than their area. Here every
    usable spot counts the same, and we also give the 95th percentile and the share of spots that are off by more than 2.

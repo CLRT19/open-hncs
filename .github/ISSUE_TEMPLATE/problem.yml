@@ -1,0 +1,21 @@
+name: Something looks wrong · 有问题
+description: A colour that looks off, or a step that doesn't work · 颜色不对，或者某一步不成功
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · 发生了什么？你原本期待什么？
+      description: For a colour, a screenshot or a small part of the photo helps most. · 如果是颜色问题，截图最有帮助
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Camera, app and computer · 相机、软件和电脑
+      placeholder: "Sony A7R III, Lightroom 10.1, Mac"
+    validations: { required: true }
+  - type: textarea
+    id: message
+    attributes:
+      label: Everything the Terminal said, if you used it · 终端里显示的全部文字（如果用了终端）
+      description: Remove your name from file paths if you like. · 可以先删掉路径里的名字
+      render: text

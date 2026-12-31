@@ -149,28 +149,24 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: HNCS, this project, 1.1; Lightroom profile by ThomasHMD, made from some of these photos, 1.1; Sony A7C II profile by baoraven, from a phone, 1.3">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad, on Hasselblad raw files. Photos that taught none of the projects: 21 photos from 7 shoots: HNCS, this project, 1.3; Lightroom profile, by ThomasHMD, for the X2D II, 1.5; Sony A7C II profile, by baoraven, from a phone, 1.7; HNCS without its colour table, only its tone curve, 1.6; Adobe Standard, Adobe’s plain profile, rendered by us, 1.5; No look at all, neutral colour, no contrast, 2.8. ThomasHMD’s own photos, most of which taught their profile: 111 photos from 11 shoots: HNCS, this project, 1.0; Lightroom profile, by ThomasHMD, for the X2D II, 0.8; Sony A7C II profile, by baoraven, from a phone, 1.0. Photos on which the original repo could be tested: 19 photos from 12 shoots, old and new cameras: HNCS, this project, 1.4; Original repo, by songjiun10-collab, where this project began, 4.7">
 </picture>
 
-We developed 142 Hasselblad photos with HNCS and compared each one with Hasselblad's own version of it. They are by eight photographers,
-and today's look was made without any of their photos. Earlier versions had learned from some of them. A difference of 1 is just visible when two plain colours sit side by side.
-These are averages, so some colours differ more.
+We developed 132 raw photos from today's Hasselblads with HNCS, and compared each one with the version Hasselblad made of it. On average, the difference is 1.1.
+A difference of 1 is just visible when two plain colours sit side by side. The look was made without any of these photos.
+They come from 18 shoots. Photos of one shoot are much alike, so each shoot counts once.
 
-The chart shows **HNCS X2D II** on all 18 test shoots with today's 100-megapixel Hasselblads. On average, the three are level. A closer look:
+- **It is far closer than the project it grew from:** 1.4 against 4.7, on the 12 shoots where both could be tested.
+- **On photos that taught nobody, HNCS was the closest:** 1.3, against 1.5 for ThomasHMD and 1.7 for baoraven. It led for all five photographers,
+  but five people are too few to be sure.
+- **On ThomasHMD's own photos, their profile is closer:** 0.8 against 1.0. It was made from most of them, so we show them apart.
+- **Most of it comes from the tone curve.** The colour table adds a little on average, and more on some photos than on others.
+- **These numbers are kind.** Exposure, white balance and lens shading were matched first, for every method alike. With only exposure matched, HNCS is at 2.1 and both others at 2.0.
+- **Hasselblad doesn't quite agree with itself.** On 33 of the photos, the JPEG from the camera and the one from Hasselblad's own software are 1.4 apart.
+  On the same photos, HNCS is 1.8 from that software.
 
-- **On the seven shoots that, as far as we know, none of the three projects learned from, HNCS is the closest every time:** 1.3 on average,
-  against 1.5 for ThomasHMD and 1.7 for baoraven. Four of these are from the X2D 100C, a camera that HNCS learned from and ThomasHMD never measured.
-- **On the eleven others, ThomasHMD is closer than HNCS every time:** 0.8, against 1.0 for both HNCS and baoraven. These are ThomasHMD's own photos,
-  and their profile was made from many of them.
-
-**HNCS X1D** is at 1.4, on 7 shoots with the older X1D. The X2D II often seems to pick a separate tone curve for a single photo. No fixed look can
-follow that, and there the difference is 2.3.
-
-This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
-With only exposure matched, HNCS is at 2.1 and both others at 2.0.
-
-**Does Hasselblad agree with itself?** Not perfectly. On 33 of the photos, the JPEG from the camera and the one from Hasselblad's own
-software, Phocus, are 1.4 apart. On the same photos, HNCS is 1.8 from Phocus.
+**What about a Sony?** Nobody has photographed the same scene with both cameras for us yet. We could only calculate that step, and it may cost
+as much again, or more. **[Do you own both? One photo would help more than anything else.](docs/contribute.md)** · [中文](docs/contribute-zh.md)
 
 **Where the others come from.** [ThomasHMD](https://github.com/ThomasHMD/hncs-lightroom-profile) makes a Lightroom profile for
 raw files from the Hasselblad X2D II. If you own that camera, try theirs first. [baoraven](https://github.com/baoraven/LUT_EXPLORE_A7C2) makes one for the
@@ -178,14 +174,13 @@ Sony A7C II, with colours read from the software of a phone with Hasselblad colo
 which it was not made for. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs)
 started the project this one grew from.
 
-[See how it was measured](docs/accuracy.md)
+[All results](docs/accuracy.md) &nbsp;·&nbsp; [The science behind it](docs/science.md)
 
 <br>
 
 ## Good to know
 
-- **It is very close, not identical.** Nobody has yet photographed the same scene with both cameras
-  for us, so the last step from Hasselblad to Sony relies on Adobe's measurements of each camera.
+- **It is not identical.** It comes close on Hasselblad's own files. The step from there to a Sony has only been calculated.
 - **The profiles are new.** In Lightroom they [match our own renderer](docs/accuracy.md#does-lightroom-show-the-same-colours), except in
   very bright skies, on the two photos tested so far. Nobody has tried Lightroom Classic or Photoshop yet. If something looks off, [tell us](https://github.com/CLRT19/HNCS/issues).
 - **It changes colour and contrast.** Your lens and sensor stay what they are.
@@ -200,7 +195,9 @@ started the project this one grew from.
 <p align="center">
   <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp;
   <a href="docs/how-it-works.md">How it works</a> &nbsp;·&nbsp;
-  <a href="docs/accuracy.md">Accuracy</a>
+  <a href="docs/accuracy.md">Accuracy</a> &nbsp;·&nbsp;
+  <a href="docs/science.md">The science</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center"><sub>

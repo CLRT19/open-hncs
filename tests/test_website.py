@@ -8,7 +8,7 @@ from hncs.cli import _parser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-GUIDES = ("guide", "how-it-works", "accuracy", "photos")
+GUIDES = ("guide", "how-it-works", "accuracy", "science", "contribute", "contribute-zh", "photos")
 
 
 def read(*path):
@@ -62,7 +62,7 @@ class WebsiteTest(unittest.TestCase):
     def test_every_page_describes_itself(self):
         config = read("_config.yml")
         for name in GUIDES:
-            self.assertRegex(config, rf'path: {name}\.md }}\n    values: {{ description: "')
+            self.assertRegex(config, rf'path: {name}\.md }}\n    values: {{ (lang: \S+, )?description: "')
 
     def test_it_never_pretends_to_be_hasselblad(self):
         first_screen = self.home.split("</section>")[0]

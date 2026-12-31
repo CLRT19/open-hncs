@@ -1,15 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 208" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Average colour difference from Hasselblad, lower is closer: HNCS, this project, 1.1, Lightroom profile by ThomasHMD, made from some of these photos 1.1, Sony A7C II profile by baoraven, from a phone 1.3">
-<text y="18" font-size="15" fill="#666666">Average colour difference from Hasselblad’s own rendering, on test photos only. Shorter is closer.</text>
-<text y="58" font-size="17" font-weight="600" fill="#191919">HNCS</text>
-<text y="76" font-size="13" fill="#666666">this project</text>
-<path d="M330 48h286.3a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-286.3z" fill="#f47230"/>
-<text x="632.3" y="66" font-size="17" font-weight="600" fill="#191919">1.1</text>
-<text y="114" font-size="17" font-weight="400" fill="#191919">Lightroom profile</text>
-<text y="132" font-size="13" fill="#666666">by ThomasHMD, made from some of these photos</text>
-<path d="M330 104h274.9a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-274.9z" fill="#c9c9c9"/>
-<text x="620.9" y="122" font-size="17" font-weight="400" fill="#191919">1.1</text>
-<text y="170" font-size="17" font-weight="400" fill="#191919">Sony A7C II profile</text>
-<text y="188" font-size="13" fill="#666666">by baoraven, from a phone</text>
-<path d="M330 160h326.6a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-326.6z" fill="#c9c9c9"/>
-<text x="672.6" y="178" font-size="17" font-weight="400" fill="#191919">1.3</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 751" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Average colour difference from Hasselblad on Hasselblad raw files, lower is closer. Photos that taught none of the projects: 21 photos from 7 shoots: HNCS, this project, 1.3; Lightroom profile, by ThomasHMD, for the X2D II, 1.5; Sony A7C II profile, by baoraven, from a phone, 1.7; HNCS without its colour table, only its tone curve, 1.6; Adobe Standard, Adobe’s plain profile, rendered by us, 1.5; No look at all, neutral colour, no contrast, 2.8. ThomasHMD’s own photos, most of which taught their profile: 111 photos from 11 shoots: HNCS, this project, 1.0; Lightroom profile, by ThomasHMD, for the X2D II, 0.8; Sony A7C II profile, by baoraven, from a phone, 1.0. Photos on which the original repo could be tested: 19 photos from 12 shoots, old and new cameras: HNCS, this project, 1.4; Original repo, by songjiun10-collab, where this project began, 4.7">
+<text y="16" font-size="15" fill="#666666">On Hasselblad raw files: average colour difference from Hasselblad’s own version. Shorter is closer.</text>
+<text y="48" font-size="15" font-weight="600" fill="#666666">Photos that taught none of the projects: 21 photos from 7 shoots</text>
+<text y="88" font-size="17" font-weight="600" fill="#191919">HNCS</text>
+<text y="106" font-size="13" fill="#666666">this project</text>
+<path d="M330 78h121.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-121.8z" fill="#f47230"/>
+<text x="467.8" y="96" font-size="17" font-weight="600" fill="#191919">1.3</text>
+<text y="140" font-size="17" font-weight="400" fill="#191919">Lightroom profile</text>
+<text y="158" font-size="13" fill="#666666">by ThomasHMD, for the X2D II</text>
+<path d="M330 130h142.5a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-142.5z" fill="#a8a8a8"/>
+<text x="488.5" y="148" font-size="17" font-weight="400" fill="#191919">1.5</text>
+<text y="192" font-size="17" font-weight="400" fill="#191919">Sony A7C II profile</text>
+<text y="210" font-size="13" fill="#666666">by baoraven, from a phone</text>
+<path d="M330 182h165.4a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-165.4z" fill="#a8a8a8"/>
+<text x="511.4" y="200" font-size="17" font-weight="400" fill="#191919">1.7</text>
+<text y="255" font-size="17" font-weight="400" fill="#191919">HNCS without its colour table</text>
+<text y="273" font-size="13" fill="#666666">only its tone curve</text>
+<path d="M330 245h156.0a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-156.0z" fill="#dedede"/>
+<text x="502.0" y="263" font-size="17" font-weight="400" fill="#191919">1.6</text>
+<text y="307" font-size="17" font-weight="400" fill="#191919">Adobe Standard</text>
+<text y="325" font-size="13" fill="#666666">Adobe’s plain profile, rendered by us</text>
+<path d="M330 297h144.9a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-144.9z" fill="#dedede"/>
+<text x="490.9" y="315" font-size="17" font-weight="400" fill="#191919">1.5</text>
+<text y="359" font-size="17" font-weight="400" fill="#191919">No look at all</text>
+<text y="377" font-size="13" fill="#666666">neutral colour, no contrast</text>
+<path d="M330 349h272.9a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-272.9z" fill="#dedede"/>
+<text x="618.9" y="367" font-size="17" font-weight="400" fill="#191919">2.8</text>
+<text y="427" font-size="15" font-weight="600" fill="#666666">ThomasHMD’s own photos, most of which taught their profile: 111 photos from 11 shoots</text>
+<text y="467" font-size="17" font-weight="600" fill="#191919">HNCS</text>
+<text y="485" font-size="13" fill="#666666">this project</text>
+<path d="M330 457h98.7a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-98.7z" fill="#f47230"/>
+<text x="444.7" y="475" font-size="17" font-weight="600" fill="#191919">1.0</text>
+<text y="519" font-size="17" font-weight="400" fill="#191919">Lightroom profile</text>
+<text y="537" font-size="13" fill="#666666">by ThomasHMD, for the X2D II</text>
+<path d="M330 509h78.3a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-78.3z" fill="#a8a8a8"/>
+<text x="424.3" y="527" font-size="17" font-weight="400" fill="#191919">0.8</text>
+<text y="571" font-size="17" font-weight="400" fill="#191919">Sony A7C II profile</text>
+<text y="589" font-size="13" fill="#666666">by baoraven, from a phone</text>
+<path d="M330 561h96.3a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-96.3z" fill="#a8a8a8"/>
+<text x="442.3" y="579" font-size="17" font-weight="400" fill="#191919">1.0</text>
+<text y="639" font-size="15" font-weight="600" fill="#666666">Photos on which the original repo could be tested: 19 photos from 12 shoots, old and new cameras</text>
+<text y="679" font-size="17" font-weight="600" fill="#191919">HNCS</text>
+<text y="697" font-size="13" fill="#666666">this project</text>
+<path d="M330 669h136.2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-136.2z" fill="#f47230"/>
+<text x="482.2" y="687" font-size="17" font-weight="600" fill="#191919">1.4</text>
+<text y="731" font-size="17" font-weight="400" fill="#191919">Original repo</text>
+<text y="749" font-size="13" fill="#666666">by songjiun10-collab, where this project began</text>
+<path d="M330 721h462.0a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-462.0z" fill="#a8a8a8"/>
+<text x="808.0" y="739" font-size="17" font-weight="400" fill="#191919">4.7</text>
 </svg>

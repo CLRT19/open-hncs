@@ -4,7 +4,7 @@ One goal: given a raw photo from a Sony A7R III, produce the image a Hasselblad 
 
 - `hncs/` is what people install. Keep it small: no torch, no OpenCV.
 - `calibration/` measured the looks. `data/` holds raw files and is never committed.
-- `docs/` and `README.md` are for photographers, not programmers. Short sentences, no jargon.
+- `docs/` and `README.md` are for photographers, not programmers. Short sentences, no jargon. Only `docs/science.md` may go into the technical details.
 - `docs/` is also the website, https://clrt19.com/HNCS/. GitHub builds it with Jekyll on every push to main. `index.html` is the home page.
 
 ```bash
@@ -12,6 +12,9 @@ pip install -e ".[calibration]"
 python -m unittest discover -s tests -t .
 python -m calibration.evaluate     # try an idea: scores on training and validation photos
 python -m calibration.benchmark    # publish a new look: scores on the test photos, once
+python -m calibration.details      # then the worst spots, the colours and the yardsticks
+python -m calibration.sony         # then the calculated step from Hasselblad to Sony
+python -m calibration.chart && python -m calibration.figures    # then draw the pictures again
 ```
 
 ## Rules

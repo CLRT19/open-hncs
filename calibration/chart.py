@@ -8,46 +8,91 @@ import os
 
 FOLDER = os.path.dirname(__file__)
 IMAGES = os.path.join(FOLDER, "..", "docs", "images")
-OTHERS = {  # name in benchmark.json: (name in the chart, who made it)
-    "ThomasHMD": ("Lightroom profile", "ThomasHMD, made from some of these photos"),
-    "baoraven": ("Sony A7C II profile", "baoraven, from a phone"),
+PROJECTS = {  # name in benchmark.json: (name in the chart, what it is)
+    "HNCS": ("HNCS", "this project"),
+    "ThomasHMD": ("Lightroom profile", "by ThomasHMD, for the X2D II"),
+    "baoraven": ("Sony A7C II profile", "by baoraven, from a phone"),
 }
+YARDSTICKS = {  # the same, in details.json
+    "Curve only": ("HNCS without its colour table", "only its tone curve"),
+    "Adobe Standard": ("Adobe Standard", "Adobe’s plain profile, rendered by us"),
+    "No look": ("No look at all", "neutral colour, no contrast"),
+}
+BEFORE = "Original repo"  # it needs raw files, so it is compared only on the shoots where it could be tested
 FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
-THEMES = {  # text, quiet text, our bar, the other bars
-    "light": ("#191919", "#666666", "#f47230", "#c9c9c9"),
-    "dark": ("#efefef", "#9c9c9c", "#e76624", "#4a4a4a"),
+THEMES = {  # text, quiet text, our bar, the other projects, the yardsticks
+    "light": ("#191919", "#666666", "#f47230", "#a8a8a8", "#dedede"),
+    "dark": ("#efefef", "#9c9c9c", "#e76624", "#6a6a6a", "#454545"),
 }
-LEFT, SCALE, ROW, BAR = 330, 260, 56, 24
+LEFT, SCALE, ROW, BAR, GAP = 330, 100, 52, 24, 22
+HEADING = 34
 
 
-def rows():
-    """[(name, maker, average difference)], ours first, on every test shoot from today's cameras."""
+def average(shoots, name):
+    return sum(row[name]["matched"] for row in shoots) / len(shoots)
+
+
+def groups():
+    """[(heading, [(name, what it is, average difference, which colour)])].
+
+    ThomasHMD's profile learned from ThomasHMD's photos, so these stand apart from the photos that taught nobody.
+    """
     with open(os.path.join(FOLDER, "benchmark.json"), encoding="utf-8") as file:
-        shoots = [row for row in json.load(file)["shoots"].values() if row["body"] != "x1d"]
-    return [(name, maker, sum(row[key]["matched"] for row in shoots) / len(shoots))
-            for key, (name, maker) in {"HNCS": ("HNCS", "this project"), **OTHERS}.items()]
+        shoots = list(json.load(file)["shoots"].values())
+    with open(os.path.join(FOLDER, "details.json"), encoding="utf-8") as file:
+        yardsticks = json.load(file)["x2d without Thomas Hammoudi"]
+    newer = [row for row in shoots if row["body"] != "x1d"]
+    theirs = [row for row in newer if "Hammoudi" in row["photographer"]]
+    fresh = [row for row in newer if row not in theirs]
+    both = [row for row in shoots if BEFORE in row]
+
+    def size(part):
+        return f"{sum(row['photos'] for row in part)} photos from {len(part)} shoots"
+
+    def projects(part):
+        return [(*words, average(part, key), int(key != "HNCS")) for key, words in PROJECTS.items()]
+    return [
+        (f"Photos that taught none of the projects: {size(fresh)}",
+         projects(fresh) + [(*words, yardsticks[key]["score"]["matched"], 2) for key, words in YARDSTICKS.items()]),
+        (f"ThomasHMD’s own photos, most of which taught their profile: {size(theirs)}", projects(theirs)),
+        (f"Photos on which the original repo could be tested: {size(both)}, old and new cameras",
+         [("HNCS", "this project", average(both, "HNCS"), 0),
+          (BEFORE, "by songjiun10-collab, where this project began", average(both, BEFORE), 1)]),
+    ]
+
+
+def describe():
+    """The chart in words."""
+    return ". ".join(f"{heading}: " + "; ".join(f"{name}, {what}, {value:.1f}" for name, what, value, _ in rows)
+                     for heading, rows in groups())
 
 
 def draw(theme):
-    ink, quiet, accent, grey = THEMES[theme]
-    data = rows()
-    label = ", ".join(f"{name} by {maker} {value:.1f}" if i else f"{name}, {maker}, {value:.1f}"
-                      for i, (name, maker, value) in enumerate(data))
-    lines = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {40 + ROW * len(data)}" font-family="{FONT}" '
-             f'role="img" aria-label="Average colour difference from Hasselblad, lower is closer: {label}">',
-             f'<text y="18" font-size="15" fill="{quiet}">'
-             "Average colour difference from Hasselblad’s own rendering, on test photos only. Shorter is closer.</text>"]
-    for i, (name, maker, value) in enumerate(data):
-        top, width = 48 + i * ROW, value * SCALE
-        weight, fill = (600, accent) if i == 0 else (400, grey)
-        lines += [
-            f'<text y="{top + 10}" font-size="17" font-weight="{weight}" fill="{ink}">{name}</text>',
-            f'<text y="{top + 28}" font-size="13" fill="{quiet}">{maker if i == 0 else "by " + maker}</text>',
-            f'<path d="M{LEFT} {top}h{width - 4:.1f}a4 4 0 0 1 4 4v{BAR - 8}a4 4 0 0 1-4 4h-{width - 4:.1f}z" fill="{fill}"/>',
-            f'<text x="{LEFT + width + 12:.1f}" y="{top + 18}" font-size="17" font-weight="{weight}" fill="{ink}">'
-            f"{value:.1f}</text>",
-        ]
-    return "\n".join([*lines, "</svg>", ""])
+    ink, quiet, accent, *greys = THEMES[theme]
+    lines, top = [], 44
+    for heading, rows in groups():
+        lines.append(f'<text y="{top + 4}" font-size="15" font-weight="600" fill="{quiet}">{heading}</text>')
+        top += HEADING
+        for i, (name, what, value, shade) in enumerate(rows):
+            if i and shade > rows[i - 1][3] > 0:
+                top += GAP // 2  # the yardsticks stand a little apart
+            weight, width = 400 if shade else 600, value * SCALE
+            lines += [
+                f'<text y="{top + 10}" font-size="17" font-weight="{weight}" fill="{ink}">{name}</text>',
+                f'<text y="{top + 28}" font-size="13" fill="{quiet}">{what}</text>',
+                f'<path d="M{LEFT} {top}h{width - 4:.1f}a4 4 0 0 1 4 4v{BAR - 8}a4 4 0 0 1-4 4h-{width - 4:.1f}z" '
+                f'fill="{(accent, *greys)[shade]}"/>',
+                f'<text x="{LEFT + width + 12:.1f}" y="{top + 18}" font-size="17" font-weight="{weight}" fill="{ink}">'
+                f"{value:.1f}</text>",
+            ]
+            top += ROW
+        top += GAP
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {top - 2 * GAP}" font-family="{FONT}" role="img" '
+        f'aria-label="Average colour difference from Hasselblad on Hasselblad raw files, lower is closer. {describe()}">',
+        f'<text y="16" font-size="15" fill="{quiet}">'
+        "On Hasselblad raw files: average colour difference from Hasselblad’s own version. Shorter is closer.</text>",
+        *lines, "</svg>", ""])
 
 
 def main():

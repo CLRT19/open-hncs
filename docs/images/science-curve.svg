@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="600" height="545" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="The tone curves of the two looks, almost alike. They darken the shadows a little and lift the rest.">
+<rect width="440" height="400" fill="#000"/>
+<path d="M50.0 360.0L390.0 20.0" fill="none" stroke="#333333" stroke-width="1" stroke-linejoin="round"/>
+<path d="M50.0 20.0L50.0 360.0L390.0 360.0" fill="none" stroke="#333333" stroke-width="1" stroke-linejoin="round"/>
+<path d="M50.0 360.0L62.6 354.2L75.2 347.9L87.8 336.6L100.4 322.0L113.0 306.2L125.6 289.2L138.1 271.1L150.7 252.3L163.3 232.9L175.9 213.5L188.5 194.8L201.1 176.6L213.7 158.9L226.3 141.6L238.9 125.3L251.5 110.4L264.1 96.5L276.7 84.0L289.3 73.4L301.9 63.8L314.4 55.3L327.0 47.8L339.6 41.1L352.2 35.5L364.8 30.5L377.4 25.5L390.0 20.0" fill="none" stroke="#a6a6a6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M50.0 360.0L62.6 355.1L75.2 348.9L87.8 337.9L100.4 324.7L113.0 309.9L125.6 293.7L138.1 276.5L150.7 258.2L163.3 239.5L175.9 220.6L188.5 202.2L201.1 184.3L213.7 166.8L226.3 149.4L238.9 133.0L251.5 117.7L264.1 103.7L276.7 91.0L289.3 79.5L301.9 69.2L314.4 59.9L327.0 51.6L339.6 44.6L352.2 38.6L364.8 33.1L377.4 27.2L390.0 20.0" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="50" y="384" font-size="14" fill="#a6a6a6" text-anchor="start" font-weight="400">dark in the raw</text>
+<text x="390" y="384" font-size="14" fill="#a6a6a6" text-anchor="end" font-weight="400">bright</text>
+<path d="M70.0 42.0L98.0 42.0" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="106" y="47" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">HNCS X2D II</text>
+<path d="M70.0 68.0L98.0 68.0" fill="none" stroke="#a6a6a6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="106" y="73" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">HNCS X1D</text>
+</svg>

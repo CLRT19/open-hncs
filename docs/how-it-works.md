@@ -11,7 +11,7 @@ Sony raw ──▶ 1. remove the camera ──▶ 2. add the look ──▶ Hass
 
 Every sensor sees colour in its own way. Adobe has measured this for each camera, and installs the
 result with Lightroom. With that data, a raw photo from a Sony and one from a Hasselblad end up in
-the same neutral colour space. HNCS reads it from your computer. None of it is in this repository.
+nearly the same neutral colours. HNCS reads it from your computer. None of it is in this repository.
 
 ## 2. Add the look
 
@@ -24,14 +24,14 @@ over many photos, reveals the look. It is stored in two parts:
 
 - **A colour table.** For 24 hues, 7 levels of saturation and 7 levels of brightness, it says how far
   to shift the hue, and how much to change saturation and brightness.
-- **A tone curve.** It sets contrast. It is applied in a way that never shifts the hue.
+- **A tone curve.** It sets contrast. It is applied in a way that keeps the hue.
 
 What does it do to colours? Less than you might think. **HNCS X2D II** makes leaves and grass a little calmer and less yellow, and leans blue skies
 slightly towards cyan. Lemons, skin and most other colours stay almost where they are. **HNCS X1D** makes most colours richer, by about a twentieth to a seventh,
 and yellow the most. The rest of the character comes from the tone curve.
 
 Lightroom's profile format holds exactly these two parts, so nothing has to be left out. HNCS applies them the way
-Adobe's published standard describes.
+Adobe's published standard and sample code describe. [The science page](science.md) has the details.
 
 ## Three rules that keep it natural
 
@@ -56,4 +56,4 @@ It does not sharpen, and does not correct lens distortion or dark corners.
 | [`hncs/camera.py`](../hncs/camera.py) | finds Adobe's data for your camera |
 | [`hncs/dcp.py`](../hncs/dcp.py) | reads and writes Lightroom's profile format |
 | [`hncs/raw.py`](../hncs/raw.py), [`hncs/lens.py`](../hncs/lens.py), [`hncs/noise.py`](../hncs/noise.py) | develop a raw file without Lightroom |
-| [`calibration/`](../calibration) | how the looks were measured ([more](accuracy.md)) |
+| [`calibration/`](../calibration) | how the looks were measured ([more](science.md)) |

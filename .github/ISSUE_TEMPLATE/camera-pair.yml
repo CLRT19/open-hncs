@@ -1,0 +1,41 @@
+name: A photo from both cameras · 同一场景两台相机
+description: One scene from a Sony and a Hasselblad, or raw files from a Hasselblad · 索尼和哈苏各拍一张，或哈苏 RAW 文件
+title: "Photos: "
+labels: [photos]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! [How to take them](https://clrt19.com/HNCS/contribute.html) · 谢谢！[怎么拍](https://clrt19.com/HNCS/contribute-zh.html)
+
+        This page is public. A raw file can contain the place where it was taken and the serial number of your camera.
+        这个页面是公开的。RAW 文件里可能带有拍摄地点和相机序列号。
+  - type: input
+    id: link
+    attributes:
+      label: Link to the files · 文件链接
+      description: Any cloud folder that opens without an account is best. · 最好是不用登录就能打开的网盘
+    validations: { required: true }
+  - type: textarea
+    id: scene
+    attributes:
+      label: Cameras, lenses and light · 相机、镜头和光线
+      placeholder: "Sony A7R III, 55mm. Hasselblad X2D 100C, 55mm. Open shade, both photos within two minutes, ColorChecker in the picture."
+    validations: { required: true }
+  - type: dropdown
+    id: name
+    attributes:
+      label: May we show the picture? · 可以展示照片吗？
+      description: We always measure the files and publish the numbers. · 我们都会测量并公布数字
+      options:
+        - Only the numbers, without my name · 只公布数字，不署名
+        - Only the numbers, with my name · 只公布数字，署名
+        - The numbers and the picture, with my name · 数字和照片都可以，署名
+    validations: { required: true }
+  - type: checkboxes
+    id: mine
+    attributes:
+      label: One last thing · 最后一点
+      options:
+        - label: I took these photos, and the people in them agree · 照片是我拍的，画面里的人也同意
+          required: true
