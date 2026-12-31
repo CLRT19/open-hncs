@@ -13,8 +13,8 @@ Thomas Hammoudi published measurements of 170 X2D II photos, raw against Phocus 
 samples.csv says what each photo is for. "train" photos teach the look and help to choose between ideas. "test"
 photos are only for the published comparison. A photo that taught any project we compare with is a training photo.
 Hammoudi's profile (ThomasHMD) learned from 128 of these 170, so we learn from the same 128. The 42 they kept aside
-are test photos. Their script picks them without chance: every fourth photo per lens, in the order of their names
-(tools/ajuster_v2.py, "decouper"). Apart from these, no photographer is in both training and test.
+are test photos. Their script names the first 8, and takes every fourth of the later photos per lens, in the order of
+their names (tools/ajuster_v2.py, "decouper"). Apart from these, no photographer is in both training and test.
 """
 
 import argparse
@@ -158,6 +158,8 @@ def _save(name, usable, source, target, native, white_balance, radius, **about):
 
 def _log_blur(x):
     g = np.log(cv2.GaussianBlur(x.astype(np.float32), (0, 0), 2) + 0.01)
+    if not np.ptp(g) > 0:
+        raise ValueError("This picture is the same everywhere, so it cannot be aligned.")
     return ((g - g.mean()) / g.std()).astype(np.float32)
 
 

@@ -127,7 +127,7 @@ class SplitTest(unittest.TestCase):
     def test_photos_are_loaded_from_one_part_only(self):
         """Neither photos of another part nor stray copies get in."""
         spots = np.random.default_rng(5).random((300, 3))
-        rows = [{"body": "x2d", "file": split + ".3FR", "group": "", "split": split, "download": "", "source": split}
+        rows = [{"body": "x2d", "file": split + ".3FR", "group": "", "split": split, "note": "", "download": "", "source": split}
                 for split in ("train", "test")]
         with (tempfile.TemporaryDirectory() as folder, mock.patch.object(fit, "PAIRS", folder),
               mock.patch.object(prepare, "samples", return_value=rows)):

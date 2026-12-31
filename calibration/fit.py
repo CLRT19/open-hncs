@@ -74,7 +74,7 @@ def load_scenes(samples, split="train"):
     for row in prepare.samples():
         name = prepare.pair_name(row)
         path = os.path.join(PAIRS, name + ".npz")
-        if row["split"] != split or not os.path.exists(path):
+        if row["split"] != split or row["note"] or not os.path.exists(path):  # a note says why it can't be used
             continue
         with np.load(path) as pair:
             if len(pair["x"]) < FEWEST_SPOTS:

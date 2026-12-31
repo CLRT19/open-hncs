@@ -2,9 +2,10 @@
 
     python -m calibration.benchmark    # writes calibration/benchmark.json
 
-Every number we publish comes from here. The rules, fixed before the first run:
+Every number we publish comes from here. The rules, fixed before the run:
 
 - samples.csv names the test photos. As far as we know, no look in this comparison was trained on them.
+- Most of them were in the test of version 1.5.0 too. They are new to the look, but not to the people who made it.
 - "Photos by people nobody learned from" decide who is closer. HNCS never saw any other photo by these people either.
 - Thomas Hammoudi's 42 photos are a group of their own. HNCS and ThomasHMD both learned from the same other 128 photos
   of theirs, and 39 of the 42 are from the same shoots as those. So they are easy for both, and say little about new
@@ -15,13 +16,13 @@ Every number we publish comes from here. The rules, fixed before the first run:
   photos that were edited in Phocus, because they do not show Hasselblad's own colour.
 - One shoot counts once, however many photos it has. Intervals treat photographers as the independent units.
 - Every project gets the same spots, and the same freedom to match exposure, white balance and lens shading.
-- Two projects are level if the interval of their difference contains zero.
+- If the interval of a difference contains zero, this test can't tell which of the two is closer.
 - The chart shows both groups, whoever wins them.
 
 Version 1.5.0 was tested on all of Hammoudi's test photos, 111, though most of them had taught ThomasHMD's profile.
-On those, HNCS was at 1.03 and ThomasHMD at 0.82. They are training photos now, so this can't be repeated.
-Hammoudi's photos are compared with Phocus, all others with the picture the camera or Phocus stored in the raw. For 33
-of them there is also the camera's own JPEG. As a second opinion, every method is compared with that too.
+On those, HNCS was at 1.03 and ThomasHMD at 0.82. 85 of them teach HNCS now, so this can't be repeated.
+Hammoudi's photos are compared with Phocus, all others with the picture the camera or Phocus stored in the raw. For a
+few of them there is also the camera's own JPEG. As a second opinion, every method is compared with that too.
 The original repo needs raw files and its code does not run from here. Its recorded scores, from an earlier version
 of this test, are in original_repo.json. They are compared only on shoots where both have the same photos.
 
@@ -39,7 +40,7 @@ import numpy as np
 import torch
 
 from calibration import others
-from calibration.evaluate import KINDS, WORKERS, average, compare, margin, score
+from calibration.evaluate import KINDS, WORKERS, average, compare, compare_people, margin, score
 from calibration.fit import TRAINED_ON, fingerprint, load_scenes, render
 from calibration.prepare import pair_name, samples
 from hncs import LOOKS
@@ -58,6 +59,9 @@ def problems(scenes):
     rows = {pair_name(row): row for row in samples()}
     if trained["looks"] != fingerprint():
         yield "calibration/trained_on.json does not describe hncs/looks.npz. Run calibration.fit"
+    measured = {name for name, row in rows.items() if row["split"] == "train" and row["download"] == "measured"}
+    for name in sorted(measured - set(trained["photos"])):
+        yield f"the look did not learn from {name}, but ThomasHMD's profile did"
     teachers = {rows[name]["source"] for name in trained["photos"]}
     aside = {name for name, row in rows.items() if row["split"] == "test" and row["download"] == "measured"}
     for name in trained["photos"]:
@@ -125,6 +129,14 @@ def comparison(shoots, name, kind):
     return np.mean(ours), np.mean(theirs), compare(ours, theirs, [row["photographer"] for row in shared])
 
 
+def once_per_person(shoots, name, kind):
+    """The same comparison if every photographer counts once, however many shoots they shared."""
+    shared = [row for row in shoots.values() if name in row]
+    ours, theirs = ([row[method][kind] for row in shared] for method in ("HNCS", name))
+    result = compare_people(ours, theirs, [row["photographer"] for row in shared])
+    return f"{result['difference']:+.2f}, {result['wins']}/{result['people']} photographers"
+
+
 def show(title, shoots):
     people = [row["photographer"] for row in shoots.values()]
     print(f"\n{title}: {len(shoots)} shoots, {sum(row['photos'] for row in shoots.values())} photos, "
@@ -143,13 +155,18 @@ def show(title, shoots):
                 line += (f", ours {ours:.2f}, closer by {result['difference']:+.2f} [{result['low']:+.2f}, "
                          f"{result['high']:+.2f}], {result['wins']}/{shared}")
         print(line)
+        if name in others.PROFILES and len(set(people)) > 1:
+            print(" " * 17 + "if every photographer counts once: " + " | ".join(
+                f"{kind} {once_per_person(shoots, name, kind)}" for kind in KINDS))
 
 
 def report(shoots):
     newer = {group: row for group, row in shoots.items() if row["body"] != "x1d"}
-    show("Today's 100-megapixel cameras (the chart)", newer)
-    show("  by people nobody learned from",
+    show("Today's cameras, by people nobody learned from. This decides",
          {group: row for group, row in newer.items() if "Hammoudi" not in row["photographer"]})
+    show("Today's cameras, by Thomas Hammoudi, who taught HNCS and ThomasHMD with other photos",
+         {group: row for group, row in newer.items() if "Hammoudi" in row["photographer"]})
+    show("Both together", newer)
     for key in ("photographer", "body"):
         for value in sorted({row[key] for row in shoots.values()}):
             show(value, {group: row for group, row in shoots.items() if row[key] == value})
