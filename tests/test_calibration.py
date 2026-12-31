@@ -4,13 +4,16 @@ import plistlib
 import re
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import torch
 
-from calibration import chart, evaluate, fit, prepare
+from calibration import chart, evaluate, fit, others, prepare, second_test
 from hncs import LOOKS
 from hncs.color import apply_look
+from hncs.dcp import read_dcp, write_dcp
+from tests import fakes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,6 +36,17 @@ class PrepareTest(unittest.TestCase):
                                   (False, {"points": ends}), (False, {"EV": 1.7, "Vibrancy": 0})):
             with self.subTest(arguments), phocus_file(**arguments) as file:
                 self.assertEqual(prepare.phocus_edited(file.name), edited)
+
+
+    def test_files_of_one_shoot_stay_together(self):
+        names = [row["file"] for row in prepare.samples() if row["group"] == "x2d-2025-09-01"]
+        self.assertGreater(len(names), 1)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(prepare, "DATA", folder):
+            os.makedirs(os.path.join(folder, "x2d"))
+            for i, name in enumerate(names):
+                with open(os.path.join(folder, "x2d", name if i else name.lower()), "wb") as file:
+                    file.write(b"raw data")
+            self.assertEqual([group for *_, group in prepare.find_raws()], ["x2d-2025-09-01"] * len(names))
 
 
 class FitTest(unittest.TestCase):
@@ -59,85 +73,110 @@ class FitTest(unittest.TestCase):
         self.assertGreater(result["exposure"], 1)
 
 
-class LutTest(unittest.TestCase):
-    def test_a_neutral_lut_changes_nothing(self):
-        steps = np.linspace(0, 1, 5)
-        with tempfile.NamedTemporaryFile("w", suffix=".cube") as file:
-            file.write("LUT_3D_SIZE 5\n")
-            file.writelines(f"{r} {g} {b}\n" for b in steps for g in steps for r in steps)
-            file.flush()
-            cube = evaluate.read_cube(file.name)
-        rgb = torch.rand(500, 3, generator=torch.Generator().manual_seed(0))
-        np.testing.assert_allclose(evaluate._look_up(cube, rgb).numpy(), rgb.numpy(), atol=1e-6)
+class OthersTest(unittest.TestCase):
+    def test_a_profile_scores_like_the_look_it_was_made_from(self):
+        x = torch.tensor(np.random.default_rng(4).random((2000, 3)).astype(np.float32) * 0.9)
+        for look in LOOKS.values():
+            with self.subTest(look.name), tempfile.NamedTemporaryFile(suffix=".dcp") as file:
+                write_dcp(file.name, look.profile(fakes.calibration()))
+                found = others.look(read_dcp(file.name))(x)
+                expected = fit.render(torch.tensor(look.table), torch.tensor(look.curve), x)
+                np.testing.assert_allclose(fit.encode(found), fit.encode(expected), atol=6e-3)
+
+
+class HeldOutTest(unittest.TestCase):
+    def test_a_shoot_is_never_scored_with_a_look_that_saw_it(self):
+        empty = torch.zeros(1, 3), torch.zeros(1, 3), torch.zeros(1)
+        scenes = [fit.Scene(f"{group}{i}", "x2d", "x2d", group, adaptive, *empty)
+                  for group in "abc" for i, adaptive in enumerate((False, True))]
+        with (mock.patch.object(evaluate, "_scenes", scenes), mock.patch.object(evaluate, "score", return_value=dict.fromkeys(evaluate.KINDS, 0)),
+              mock.patch.object(evaluate, "fit", return_value={"x2d": (np.zeros(1), np.zeros(1))}) as fitted):
+            evaluate.score_held_out(("b", False))
+        self.assertEqual({scene.group for scene in fitted.call_args.args[0]}, {"a", "c"})
+
+
+def read(*path):
+    with open(os.path.join(ROOT, *path), encoding="utf-8") as file:
+        return file.read()
+
+
+def mean(rows, kind="matched"):
+    return np.mean([row[kind] for row in rows])
 
 
 class ScoresTest(unittest.TestCase):
     """Every number we publish must follow from the recorded scores."""
 
     def setUp(self):
-        with open(evaluate.SCORES, encoding="utf-8") as file:
-            self.scores = json.load(file)
-        with open(evaluate.BASELINES, encoding="utf-8") as file:
-            self.baselines = json.load(file)
+        recorded = json.loads(read("calibration", "scores.json"))
+        self.scores, self.adaptive = recorded["fixed tone"], recorded["adaptive tone"]
+        self.others = json.loads(read("calibration", "baselines.json"))
+        self.x1d = [row for row in self.scores.values() if row["body"] == "x1d"]
+        self.newer = {shoot: row for shoot, row in self.scores.items() if row["body"] != "x1d"}
+        self.accuracy, self.readme = (" ".join(read(*path).split()) for path in (("docs", "accuracy.md"), ("README.md",)))
 
     def test_closer_than_every_alternative(self):
-        for part, ours in self.scores.items():
-            for name, scores in self.baselines[part].items():
-                for kind in evaluate.KINDS:
-                    with self.subTest(name, part=part, kind=kind):
-                        self.assertEqual(scores.keys(), ours.keys())
-                        pairs = [(ours[shoot][kind], scores[shoot][kind]) for shoot in ours]
-                        self.assertGreater(evaluate.compare(*zip(*pairs))["low"], 0)
+        for name, scores in self.others.items():
+            self.assertLessEqual(self.newer.keys(), scores.keys())
+            for kind in evaluate.KINDS:
+                with self.subTest(name, kind=kind):
+                    pairs = [(self.scores[shoot][kind], row[kind]) for shoot, row in scores.items()]
+                    self.assertGreater(evaluate.compare(*zip(*pairs))["low"], 0)
 
-    def test_documentation_quotes_the_recorded_scores(self):
-        expected = [[f"{np.mean([row[kind] for row in scores.values()]):.2f}" for kind in evaluate.KINDS]
-                    for scores in (self.scores["fixed tone"], *self.baselines["fixed tone"].values())]
-        with open(os.path.join(ROOT, "docs", "accuracy.md"), encoding="utf-8") as file:
-            text = file.read()
-        table = re.findall(r"^\|[^|]+\| \**(\d+\.\d+)\** \| (\d+\.\d+) \|", text, re.M)
-        self.assertEqual(sorted(map(list, table)), sorted(expected))
+    def test_documentation_quotes_the_comparison(self):
+        ours = [self.newer[shoot] for shoot in self.newer]
+        self.assertIn(f"| **{mean(ours):.2f}** | {mean(ours, 'exposure'):.2f} | | |", self.accuracy)
+        for name, scores in self.others.items():
+            theirs = [scores[shoot] for shoot in self.newer]
+            result = evaluate.compare([row["matched"] for row in ours], [row["matched"] for row in theirs])
+            self.assertIn(f"| {mean(theirs):.2f} | {mean(theirs, 'exposure'):.2f} | {result['difference']:.2f} "
+                          f"({result['low']:.2f} to {result['high']:.2f}) | {result['wins']} of {len(ours)} |", self.accuracy)
+        x2d_ii = [shoot for shoot, row in self.newer.items() if row["body"] == "x2d"]
+        self.assertIn(f"it averages {mean([self.others['ThomasHMD'][shoot] for shoot in x2d_ii]):.2f}, "
+                      f"and HNCS {mean([self.newer[shoot] for shoot in x2d_ii]):.2f}.", self.accuracy)
 
-        rows = list(self.scores["fixed tone"].values())
-        expected = [[row["matched"] for row in rows if row["body"] == body] for body in {row["body"] for row in rows}]
-        table = re.findall(r"^\|[^|]+\| (\d+) \| (\d+\.\d+) \|", text, re.M)
-        self.assertEqual(sorted(table), sorted((str(len(values)), f"{np.mean(values):.2f}") for values in expected))
+    def test_documentation_quotes_each_look_and_camera(self):
+        self.assertIn(f"The X2D II look averages {mean(self.newer.values()):.2f} over {len(self.newer)} shoots. "
+                      f"The X1D look averages {mean(self.x1d):.2f} over {len(self.x1d)} shoots.** "
+                      f"Over all {len(self.scores)} shoots that is {mean(self.scores.values()):.2f}.", self.accuracy)
+        for body in {row["body"] for row in self.scores.values()}:
+            rows = [row for row in self.scores.values() if row["body"] == body]
+            self.assertIn(f"| {len(rows)} | {mean(rows):.2f} | ±", self.accuracy)
+        self.assertIn(f"the average difference is {mean(self.adaptive.values()):.2f}.", self.accuracy)
+
+    def test_readme_quotes_the_recorded_scores(self):
+        x2d_ii = [row for row in self.newer.values() if row["body"] == "x2d"]
+        best = min(mean([scores[shoot] for shoot in self.newer], "exposure") for scores in self.others.values())
+        for quote in (f"from {len(self.scores)} different Hasselblad shoots",
+                      f"on the {len(self.newer)} shoots with today's 100-megapixel Hasselblads",
+                      f"**HNCS X1D** is at {mean(self.x1d):.1f}, on {len(self.x1d)} shoots",
+                      f"The X2D II camera itself is at {mean(x2d_ii):.1f}",
+                      f"there the difference is {mean(self.adaptive.values()):.1f}.",
+                      f"HNCS is at {mean(self.newer.values(), 'exposure'):.1f} and the next best at {best:.1f}."):
+            self.assertIn(quote, self.readme)
+
+    def test_documentation_quotes_the_second_test(self):
+        with open(second_test.RESULTS, encoding="utf-8") as file:
+            rows = json.load(file).values()
+        both = [row for row in rows if "camera JPEG" in row]
+        ours, jpeg = ([row[method] for row in both] for method in ("HNCS", "camera JPEG"))
+        for quote in (f"| {len(rows)} | {mean([row['HNCS'] for row in rows]):.2f} |",
+                      f"| {len(both)} | {mean(ours):.2f} |", f"| {len(both)} | {mean(jpeg):.2f} |",
+                      f"is at {mean(jpeg, 'exposure'):.2f} on these {len(both)} photos and HNCS at {mean(ours, 'exposure'):.2f}."):
+            self.assertIn(quote, self.accuracy)
+        self.assertIn(f"are {mean(jpeg):.1f} apart. On the same photos, HNCS is {mean(ours):.1f} from Phocus.", self.readme)
 
     def test_chart_shows_the_recorded_scores(self):
         for theme in chart.THEMES:
             with open(os.path.join(chart.IMAGES, f"accuracy-{theme}.svg"), encoding="utf-8") as file:
                 self.assertEqual(file.read(), chart.draw(theme), "run python -m calibration.chart")
 
-    def test_readme_quotes_the_stricter_numbers(self):
-        def mean(scores, kind):
-            return np.mean([row[kind] for row in scores.values()])
-
-        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as file:
-            text = " ".join(file.read().split())
-        best = min(mean(scores, "exposure") for scores in self.baselines["fixed tone"].values())
-        self.assertIn(f"HNCS is at {mean(self.scores['fixed tone'], 'exposure'):.1f} and the best LUT at {best:.1f}.", text)
-        self.assertIn(f"there the difference is {mean(self.scores['adaptive tone'], 'matched'):.1f}.", text)
-
-    def test_documentation_quotes_each_look(self):
-        with open(evaluate.SCORES, encoding="utf-8") as file:
-            shoots = json.load(file)["fixed tone"].values()
-        x1d = [shoot["matched"] for shoot in shoots if shoot["body"] == "x1d"]
-        x2d = [shoot["matched"] for shoot in shoots if shoot["body"] != "x1d"]
-        with open(os.path.join(ROOT, "docs", "accuracy.md"), encoding="utf-8") as file:
-            text = " ".join(file.read().split())
-        self.assertIn(f"The X2D II look averages {np.mean(x2d):.2f} over {len(x2d)} shoots. "
-                      f"The X1D look averages {np.mean(x1d):.2f} over {len(x1d)} shoots.", text)
-
     def test_documentation_quotes_the_fresh_test(self):
-        with open(os.path.join(os.path.dirname(evaluate.SCORES), "fresh_test.json"), encoding="utf-8") as file:
-            fresh = json.load(file)
-        ours, *luts = ([row["matched"] for row in fresh[name].values()] for name in ("HNCS", "X1D II LUT", "Portrait LUT"))
-        wins = sum(own < min(others) for own, *others in zip(ours, *luts))
-        with open(os.path.join(ROOT, "docs", "accuracy.md"), encoding="utf-8") as file:
-            text = " ".join(file.read().split())
-        for quote in (f"{fresh['raws']} more raw files from {len(ours)} new shoots", f"It scored {np.mean(ours):.2f}",
-                      f"{np.mean(luts[0]):.2f} for the X1D II LUT", f"{np.mean(luts[1]):.2f} for the Portrait LUT",
-                      f"{wins} of {len(ours)} shoots"):
-            self.assertIn(quote, text)
+        fresh = json.loads(read("calibration", "fresh_test.json"))
+        rows = fresh["HNCS"].values()
+        x1d, x2d = ([row for row in rows if (row["body"] == "x1d") == old] for old in (True, False))
+        self.assertIn(f"{fresh['raws']} more raw files from {len(rows)} new shoots", self.accuracy)
+        self.assertIn(f"It scored {mean(rows):.2f}: the X2D II look {mean(x2d):.2f} and the X1D look {mean(x1d):.2f}.", self.accuracy)
 
     def test_comparison_can_be_inconclusive(self):
         result = evaluate.compare([1, 2, 3, 4], [2, 1, 4, 3])

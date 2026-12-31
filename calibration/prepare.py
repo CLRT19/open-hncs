@@ -45,7 +45,7 @@ Image.MAX_IMAGE_PIXELS = None
 
 
 def samples():
-    """Every known sample file. Files that show the same subject share a group."""
+    """Every known sample file. Photos of one day or one subject, by one photographer, share a group."""
     with open(SAMPLES, encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
 
@@ -116,17 +116,18 @@ def has_adaptive_tone(path):
 
 def find_raws():
     """Every raw that shows an unedited Hasselblad rendering, as (path, body, scene name, group)."""
-    groups = {(row["body"], row["file"]): row["group"] for row in samples()}
+    groups = {(row["body"], row["file"].lower()): row["group"] for row in samples()}
     raws = []
     for body in BODIES:
         for path in sorted(glob.glob(os.path.join(DATA, body, "*"))):
             if not path.lower().endswith((".3fr", ".fff")) or phocus_edited(path):
                 continue
             file = os.path.basename(path)
-            if (body, file) not in groups:
+            key = (body, file.lower())
+            if key not in groups:
                 print(f"{path} is not in samples.csv, so it counts as a shoot of its own")
             name = f"{body}-{file.split('.')[0]}"
-            raws.append((path, body, name, groups.get((body, file)) or name))
+            raws.append((path, body, name, groups.get(key) or name))
     return raws
 
 
@@ -177,6 +178,7 @@ def register(job):
     ok = ~blocks(bad)[..., 0].any((1, 3)) & flat & (radius < 0.85)  # skip corners: vignetting differs
     np.savez_compressed(os.path.join(PAIRS, name + ".npz"), x=blocks(pp).mean((1, 3)),
                         y=np.maximum(blocks(lin).mean((1, 3)), 0), ok=ok, body=body, look=look, group=group,
+                        native=blocks(native).mean((1, 3)), white_balance=wb,
                         adaptive=has_adaptive_tone(path))
     return f"{name:32s} aligned {corr:.3f}, {ok.mean():.0%} usable"
 

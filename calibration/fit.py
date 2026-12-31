@@ -47,6 +47,8 @@ class Scene:
     source: torch.Tensor  # calibrated raw, linear ProPhoto
     target: torch.Tensor  # Hasselblad's rendering of the same spots, linear sRGB
     edge: torch.Tensor  # squared distance from the centre: 0 in the middle, 1 in the corners
+    native: np.ndarray = None  # the raw before calibration, for methods that bring their own
+    white_balance: np.ndarray = None
 
 
 def load_scenes(samples):
@@ -59,6 +61,7 @@ def load_scenes(samples):
             body, look, group = (str(pair[key]) for key in ("body", "look", "group"))
             adaptive = bool(pair["adaptive"])
             source, target = pair["x"][usable].astype(np.float32), pair["y"][usable].astype(np.float32)
+            native, white_balance = pair["native"][usable], pair["white_balance"]
         half = np.array(usable.shape) / 2
         edge = (((np.argwhere(usable) + 0.5 - half) ** 2).sum(1) / (half ** 2).sum()).astype(np.float32)
         cells = np.round(lab(torch.tensor(target)).numpy() / [8, 6, 6]).astype(int)
@@ -67,7 +70,7 @@ def load_scenes(samples):
         pick = np.random.default_rng(zlib.crc32(name.encode())).choice(
             len(source), min(samples, len(source)), replace=False, p=weight / weight.sum())
         parts = (torch.tensor(part[pick]) for part in (source, target, edge))
-        scenes.append(Scene(name, body, look, group, adaptive, *parts))
+        scenes.append(Scene(name, body, look, group, adaptive, *parts, native[pick], white_balance))
     return scenes
 
 
@@ -128,7 +131,10 @@ def apply_tone(prophoto, curve):
     return (toned @ _TO_SRGB.T).clamp(0, 1)
 
 
-def render(table, curve, prophoto):
+def render(table, curve, prophoto, encoded=True):
+    """encoded: whether the table looks up and changes brightness on an sRGB scale, as ours do."""
+    hues, saturations, values = table.shape[:3]
+    to_table, from_table = (encode, decode) if encoded else (lambda x: x, lambda x: x)
     rgb = prophoto.clamp(0, 1)
     value, low = rgb.max(1)[0], rgb.min(1)[0]
     chroma = value - low
@@ -140,13 +146,13 @@ def render(table, curve, prophoto):
     saturation = chroma / value.clamp_min(1e-9)
 
     change = 0
-    for i, a in _nodes(hue / 6 * HUES, HUES, wrap=True):
-        for j, b in _nodes(saturation.clamp(0, 1) * (SATURATIONS - 1), SATURATIONS):
-            for k, c in _nodes(encode(value) * (VALUES - 1), VALUES):
+    for i, a in _nodes(hue / 6 * hues, hues, wrap=True):
+        for j, b in _nodes(saturation.clamp(0, 1) * (saturations - 1), saturations):
+            for k, c in _nodes(to_table(value) * (values - 1), values):
                 change = change + (a * b * c)[:, None] * table[i, j, k]
     hue = (hue + change[:, 0] / 60) % 6
     saturation = (saturation * change[:, 1]).clamp(0, 1)
-    value = decode((encode(value) * change[:, 2]).clamp(0, 1))
+    value = from_table((to_table(value) * change[:, 2]).clamp(0, 1))
     k = torch.stack([(5 + hue) % 6, (3 + hue) % 6, (1 + hue) % 6], 1)
     rgb = value[:, None] * (1 - saturation[:, None] * torch.minimum(k, 4 - k).clamp(0, 1))
 

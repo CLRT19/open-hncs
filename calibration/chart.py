@@ -9,8 +9,8 @@ import os
 FOLDER = os.path.dirname(__file__)
 IMAGES = os.path.join(FOLDER, "..", "docs", "images")
 OTHERS = {  # name in baselines.json: (name in the chart, who made it)
-    "X1D II LUT": ("X1D II LUT", "Roger Wang"),
-    "Portrait LUT": ("Portrait LUT", "Roger Wang"),
+    "ThomasHMD": ("Lightroom profile", "ThomasHMD"),
+    "baoraven": ("Sony A7C II profile", "baoraven"),
     "Original repo": ("Original HNCS repo", "songjiun10-collab"),
 }
 FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
@@ -21,18 +21,18 @@ THEMES = {  # text, quiet text, our bar, the other bars
 LEFT, SCALE, ROW, BAR = 210, 112, 56, 24
 
 
-def _average(scores):
-    return sum(row["matched"] for row in scores.values()) / len(scores)
-
-
 def rows():
-    """[(name, maker, average difference)], ours first."""
+    """[(name, maker, average difference)], ours first, for the X2D II look."""
+    def average(scores):
+        return sum(scores[shoot]["matched"] for shoot in shoots) / len(shoots)
+
     with open(os.path.join(FOLDER, "scores.json"), encoding="utf-8") as file:
-        ours = _average(json.load(file)["fixed tone"])
+        ours = json.load(file)["fixed tone"]
     with open(os.path.join(FOLDER, "baselines.json"), encoding="utf-8") as file:
-        others = json.load(file)["fixed tone"]
-    return [("HNCS", "this project", ours),
-            *((name, maker, _average(others[key])) for key, (name, maker) in OTHERS.items())]
+        others = json.load(file)
+    shoots = [shoot for shoot, row in ours.items() if row["body"] != "x1d"]
+    return [("HNCS", "this project", average(ours)),
+            *((name, maker, average(others[key])) for key, (name, maker) in OTHERS.items())]
 
 
 def draw(theme):

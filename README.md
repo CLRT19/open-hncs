@@ -140,22 +140,26 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: HNCS, this project, 0.9; X1D II LUT by Roger Wang 1.5; Portrait LUT by Roger Wang 2.2; original HNCS repo by songjiun10-collab 4.6">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: HNCS, this project, 0.7; Lightroom profile by ThomasHMD 0.9; Sony A7C II profile by baoraven 1.3; original HNCS repo by songjiun10-collab 4.5">
 </picture>
 
-We rendered Hasselblad raw photos from 48 different shoots, and compared each one with Hasselblad's own version of it.
+We rendered raw photos from 45 different Hasselblad shoots, and compared each one with Hasselblad's own version of it.
 Every shoot was one the look had never seen. A difference of 1 is just visible when two plain colours sit side by side.
 These are averages, so some colours differ more.
 
-It is closest to the X2D 100C and CFV 100C, at 0.5 to 0.6. The X1D cameras are at 1.2. The X2D II is at 1.4, from only six shoots so far.
-That camera often picks a separate tone curve for a single photo. No fixed look can follow that, and there the difference is 2.5.
+The chart shows **HNCS X2D II** on the 27 shoots with today's 100-megapixel Hasselblads. **HNCS X1D** is at 1.3, on 18 shoots with the older X1D.
+The X2D II camera itself is at 1.5, from only four shoots. It often picks a separate tone curve for a single photo. No fixed look can
+follow that, and there the difference is 2.4.
 
 This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
-With only exposure matched, HNCS is at 2.1 and the best LUT at 2.4.
+With only exposure matched, HNCS is at 1.7 and the next best at 2.0.
 
-**Where the others come from.** Both LUTs are by Roger Wang. The original HNCS repo is
-[songjiun10-collab/Hncs](https://github.com/songjiun10-collab/Hncs), the project this one grew from.
-[Exact files and versions](docs/accuracy.md#where-the-others-come-from)
+**Does Hasselblad agree with itself?** Not perfectly. On 33 other photos, the JPEG from the camera and the one from Hasselblad's own
+software, Phocus, are 1.4 apart. On the same photos, HNCS is 1.7 from Phocus.
+
+**Where the others come from.** [ThomasHMD](https://github.com/ThomasHMD/hncs-lightroom-profile) makes a Lightroom profile for
+Hasselblad's own raw files. On the X2D II it is as close as ours. [baoraven](https://github.com/baoraven/LUT_EXPLORE_A7C2) makes one for the
+Sony A7C II. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs) started the project this one grew from.
 
 [See how it was measured](docs/accuracy.md)
 

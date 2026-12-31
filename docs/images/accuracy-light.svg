@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 264" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Average colour difference from Hasselblad, lower is closer: HNCS, this project, 0.9, X1D II LUT by Roger Wang 1.5, Portrait LUT by Roger Wang 2.2, Original HNCS repo by songjiun10-collab 4.6">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 264" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Average colour difference from Hasselblad, lower is closer: HNCS, this project, 0.7, Lightroom profile by ThomasHMD 0.9, Sony A7C II profile by baoraven 1.3, Original HNCS repo by songjiun10-collab 4.5">
 <text y="18" font-size="15" fill="#666666">Average colour difference from Hasselblad’s own rendering. Shorter is closer.</text>
 <text y="58" font-size="17" font-weight="600" fill="#191919">HNCS</text>
 <text y="76" font-size="13" fill="#666666">this project</text>
-<path d="M210 48h100.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-100.8z" fill="#f47230"/>
-<text x="326.8" y="66" font-size="17" font-weight="600" fill="#191919">0.9</text>
-<text y="114" font-size="17" font-weight="400" fill="#191919">X1D II LUT</text>
-<text y="132" font-size="13" fill="#666666">by Roger Wang</text>
-<path d="M210 104h167.4a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-167.4z" fill="#c9c9c9"/>
-<text x="393.4" y="122" font-size="17" font-weight="400" fill="#191919">1.5</text>
-<text y="170" font-size="17" font-weight="400" fill="#191919">Portrait LUT</text>
-<text y="188" font-size="13" fill="#666666">by Roger Wang</text>
-<path d="M210 160h238.8a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-238.8z" fill="#c9c9c9"/>
-<text x="464.8" y="178" font-size="17" font-weight="400" fill="#191919">2.2</text>
+<path d="M210 48h76.2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-76.2z" fill="#f47230"/>
+<text x="302.2" y="66" font-size="17" font-weight="600" fill="#191919">0.7</text>
+<text y="114" font-size="17" font-weight="400" fill="#191919">Lightroom profile</text>
+<text y="132" font-size="13" fill="#666666">by ThomasHMD</text>
+<path d="M210 104h92.2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-92.2z" fill="#c9c9c9"/>
+<text x="318.2" y="122" font-size="17" font-weight="400" fill="#191919">0.9</text>
+<text y="170" font-size="17" font-weight="400" fill="#191919">Sony A7C II profile</text>
+<text y="188" font-size="13" fill="#666666">by baoraven</text>
+<path d="M210 160h137.3a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-137.3z" fill="#c9c9c9"/>
+<text x="363.3" y="178" font-size="17" font-weight="400" fill="#191919">1.3</text>
 <text y="226" font-size="17" font-weight="400" fill="#191919">Original HNCS repo</text>
 <text y="244" font-size="13" fill="#666666">by songjiun10-collab</text>
-<path d="M210 216h511.2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-511.2z" fill="#c9c9c9"/>
-<text x="737.2" y="234" font-size="17" font-weight="400" fill="#191919">4.6</text>
+<path d="M210 216h495.4a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-495.4z" fill="#c9c9c9"/>
+<text x="721.4" y="234" font-size="17" font-weight="400" fill="#191919">4.5</text>
 </svg>
