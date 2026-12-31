@@ -18,9 +18,11 @@ class PhotosTest(unittest.TestCase):
         self.photos = [name for name in os.listdir(IMAGES) if name.endswith(".jpg")]
 
     def test_every_photo_is_shown_and_credited(self):
+        shown = read("README.md") + "".join(read("docs", page).replace("images/", "docs/images/")
+                                            for page in ("science.md", "how-we-made-it.md"))
         for name in self.photos:
             with self.subTest(name):
-                self.assertIn(f"docs/images/{name}", read("README.md"))
+                self.assertTrue(f"docs/images/{name}" in shown, "not shown anywhere")
                 self.assertIn(f"(images/{name})", read("docs", "photos.md"))
 
     def test_no_photo_reveals_where_it_was_taken(self):

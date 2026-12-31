@@ -43,6 +43,18 @@ This question came from looking at our own sunrise at full size. The camera's ow
 HNCS did not add the noise. It is in every raw file, and more so when there is little light. A camera removes most of it before it shows you a picture.
 Our filter only took out the finest colour noise, and left the larger blotches and all of the grain.
 
+<p align="center">
+  <img src="images/noise-moon-camera.jpg" width="32%" alt="The crescent moon at full size, the camera's JPEG: a little grain">
+  <img src="images/noise-moon-before.jpg" width="32%" alt="The crescent moon at full size, HNCS 1.5.0: coloured grain everywhere">
+  <img src="images/noise-moon-now.jpg" width="32%" alt="The crescent moon at full size, HNCS 1.6.0: smooth, with the edges intact">
+</p>
+<p align="center">
+  <img src="images/noise-trees-camera.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, the camera's JPEG: a little grain">
+  <img src="images/noise-trees-before.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, HNCS 1.5.0: coloured grain everywhere">
+  <img src="images/noise-trees-now.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, HNCS 1.6.0: smooth, with the edges intact">
+</p>
+<p align="center"><sub>The camera's JPEG, HNCS 1.5.0, and HNCS 1.6.0. Two small parts of our sunrise at full size, taken at ISO 8000.</sub></p>
+
 So we built two new filters, and let them compete.
 
 - **A classic one.** It looks at the photo at five sizes, from single pixels to large blotches. The brightness of the photo, which is cleaner than its colour, shows it where the real edges are.

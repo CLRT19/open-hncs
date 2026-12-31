@@ -114,6 +114,13 @@ So the command line version cleans the raw photo first. In Lightroom, Lightroom 
 3. **Keep what stands out.** At every size, a difference that is clearly larger than the noise is a detail and stays. The rest is made smaller. A quarter of the finest grain always stays, because skin and sky look like plastic without it.
 4. **Let brightness guide colour.** The brightness of a photo is much cleaner than its colour. Where the two change together, the colour follows the edge in the brightness, so it doesn't run over it.
 
+<p align="center">
+  <img src="images/noise-holly-camera.jpg" width="32%" alt="Holly berries at full size, the camera's JPEG: a little grain">
+  <img src="images/noise-holly-before.jpg" width="32%" alt="Holly berries at full size, HNCS 1.5.0: coloured grain everywhere">
+  <img src="images/noise-holly-now.jpg" width="32%" alt="Holly berries at full size, HNCS 1.6.0: smooth, with the edges intact">
+</p>
+<p align="center"><sub>The camera's JPEG, HNCS 1.5.0, and HNCS 1.6.0. A small part of a photo at full size, taken at ISO 3200.</sub></p>
+
 [The results](accuracy.md#noise) are on the accuracy page, and [the story behind it](how-we-made-it.md#why-is-it-adding-noise), with a neural network that lost, is in How we made it.
 
 ## How the look was measured

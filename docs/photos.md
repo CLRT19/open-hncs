@@ -20,7 +20,9 @@ where the photographers offer the raw files.
 moment, in the picture style the photographer had chosen. *Landscape* and *Vivid* are stronger than Sony's standard colour, and
 *Neutral* is weaker, so part of the difference in those photos comes from the style.
 
-**Which version.** Six photos are developed with HNCS 1.6.0. The four by CLRT19 still show version 1.5.0, whose colours are nearly the same, with more noise.
+**Noise.** [How we made it](how-we-made-it.md) and [the science page](science.md#noise) show small parts of two of these photos at full size, by [CLRT19](https://github.com/CLRT19):
+the moon ([camera](images/noise-moon-camera.jpg), [1.5.0](images/noise-moon-before.jpg), [1.6.0](images/noise-moon-now.jpg)) and the trees ([camera](images/noise-trees-camera.jpg), [1.5.0](images/noise-trees-before.jpg), [1.6.0](images/noise-trees-now.jpg)) of the sunrise, and the berries ([camera](images/noise-holly-camera.jpg), [1.5.0](images/noise-holly-before.jpg), [1.6.0](images/noise-holly-now.jpg)) of the holly in snow.
+The numbers are versions of HNCS. All other photos are developed with 1.6.0.
 
 **What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else. [The website](https://clrt19.com/HNCS/)
 shows larger versions of the same photos.
