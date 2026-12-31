@@ -16,9 +16,6 @@ published, also where HNCS does badly.
 
 import json
 import os
-import re
-import urllib.request
-from base64 import b64decode
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -27,9 +24,7 @@ import torch
 from calibration import benchmark, others
 from calibration.evaluate import KINDS, WORKERS, average, differences, match
 from calibration.fit import apply_conditions, fingerprint, lab, load_scenes, render
-from calibration.prepare import BODIES
 from hncs import LOOKS
-from hncs.camera import load_calibration
 
 RESULTS = os.path.join(os.path.dirname(__file__), "details.json")
 YARDSTICKS = ("Adobe Standard", "Curve only", "No look")
@@ -48,28 +43,13 @@ FAMILIES = {
     "highlights": ((80, 100), (0, 200), (0, 360)),
     "shadows": ((0, 20), (0, 200), (0, 360)),
 }
-# Adobe Standard has no tone curve of its own. Lightroom then uses this one, from Adobe's DNG SDK.
-DEFAULT_CURVE = ("https://android.googlesource.com/platform/external/dng_sdk/+/refs/heads/main/source/dng_render.cpp"
-                 "?format=TEXT")
-
-
-def default_curve():
-    path = os.path.join(others.FOLDER, "dng_render.cpp")
-    if not os.path.exists(path):
-        os.makedirs(others.FOLDER, exist_ok=True)
-        with urllib.request.urlopen(DEFAULT_CURVE) as page, open(path, "wb") as file:
-            file.write(b64decode(page.read()))
-    with open(path, encoding="utf-8") as file:
-        table = re.search(r"acr3_default::Evaluate.*?\{.*?\{(.*?)\}", file.read(), re.S)[1]
-    values = [float(value) for value in re.findall(r"\d\.\d+", table)]
-    return np.stack([np.linspace(0, 1, len(values)), values], 1).ravel()
 
 
 def yardstick(name, scene):
     look = LOOKS[scene.look]
     table, curve = torch.tensor(look.table), torch.tensor(look.curve)
     if name == "Adobe Standard":
-        return others.look({**load_calibration(BODIES[scene.body][0]), "ToneCurve": default_curve()})
+        return others.look(others.adobe_standard(scene.body))
     unchanged = torch.zeros_like(table)
     unchanged[..., 1:] = 1
     return lambda prophoto: render(unchanged, curve if name == "Curve only" else torch.linspace(0, 1, 2), prophoto)
@@ -161,7 +141,6 @@ def look_closer(split):
     """{shoot: results}, and {shoot: photographer}."""
     scenes, wholes = (load_scenes(samples=count, split=split) for count in (1000, 10 ** 9))
     others.fetch()
-    default_curve()
     with ProcessPoolExecutor(WORKERS) as pool:
         results = pool.map(examine, zip(scenes, wholes), chunksize=2)
         shoots = {}

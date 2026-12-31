@@ -1,12 +1,15 @@
 import contextlib
+import html
 import importlib
 import io
 import json
 import os
 import plistlib
 import re
+import struct
 import tempfile
 import unittest
+import zlib
 from unittest import mock
 
 import numpy as np
@@ -110,6 +113,34 @@ class OthersTest(unittest.TestCase):
                 found = others.look(read_dcp(file.name))(x)
                 expected = fit.render(torch.tensor(look.table), torch.tensor(look.curve), x)
                 np.testing.assert_allclose(fit.encode(found), fit.encode(expected), atol=6e-3)
+
+    def test_reads_the_table_of_a_lightroom_look(self):
+        table = np.random.default_rng(6).random((3, 5, 4, 3)).astype("<f4")  # stored by value, hue, saturation
+        data = struct.pack("<5I", 0, 1, 5, 4, 3) + table.tobytes() + struct.pack("<I", 1)
+        packed = struct.pack("<I", len(data)) + zlib.compress(data)
+        text = ""
+        for start in range(0, len(packed), 4):
+            word = packed[start:start + 4]
+            number = int.from_bytes(word, "little")
+            text += "".join(others._DIGITS[number // 85 ** i % 85] for i in range(len(word) + 1))
+        with tempfile.NamedTemporaryFile("w", suffix=".xmp") as file:
+            file.write(f'<x crs:LookTable="AB" crs:Table_AB="{html.escape(text)}"/>')
+            file.flush()
+            found, encoded = others._table(others.read_xmp(file.name))
+        self.assertTrue(encoded)
+        np.testing.assert_array_equal(found, table.transpose(1, 2, 0, 3))
+
+    def test_a_look_for_adobe_standard_comes_after_adobes_table(self):
+        def profile(turn, brighter):
+            table = np.tile([turn, 1, 1], (2, 6, 2, 1)).astype(np.float32)
+            table[1, 1, 1, 2] = brighter  # only for one hue, so that the order of two tables matters
+            return {"LookTableDims": (6, 2, 2), "LookTableData": table, "ToneCurve": [0, 0, 1, 1]}
+        first, second = profile(60, 1), profile(0, 0.5)
+        yellow = torch.tensor([[0.5, 0.5, 0.0], [0.5, 0.0, 0.0]])
+        found = others.look(second, base=first)(yellow)
+        step = fit.apply_table(others._table(first)[0], yellow, False)
+        np.testing.assert_allclose(found, others.look(second)(step), atol=1e-6)
+        self.assertGreater(float((found - others.look(first, base=second)(yellow)).abs().max()), 0.05)
 
 
 class SplitTest(unittest.TestCase):

@@ -12,6 +12,7 @@ PROJECTS = {  # name in benchmark.json: (name in the chart, what it is)
     "HNCS": ("HNCS", "this project"),
     "ThomasHMD": ("Lightroom profile", "by ThomasHMD, for the X2D II"),
     "baoraven": ("Sony A7C II profile", "by baoraven, from a phone"),
+    "fishvivfish": ("Lightroom look", "by fishvivfish, the version for daylight"),
 }
 YARDSTICKS = {  # the same, in details.json
     "Curve only": ("HNCS without its colour table", "only its tone curve"),
