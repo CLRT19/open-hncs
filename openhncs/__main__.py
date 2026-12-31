@@ -1,5 +1,5 @@
 import sys
 
-from hncs.cli import main
+from openhncs.cli import main
 
 sys.exit(main())

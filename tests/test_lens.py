@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from hncs.lens import remove_fringes
+from openhncs.lens import remove_fringes
 
 STEPS = 16
 # Red 0.2% smaller than green and blue 0.15% larger, in Sony's units.

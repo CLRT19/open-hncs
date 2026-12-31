@@ -1,6 +1,6 @@
 # The science
 
-This page explains how HNCS works and how we measured it, for anyone who is curious. You don't need any of it to use HNCS. For that, [the guide](guide.md) is enough.
+This page explains how OpenHNCS works and how we measured it, for anyone who is curious. You don't need any of it to use OpenHNCS. For that, [the guide](guide.md) is enough.
 
 ## What we are trying to copy
 
@@ -9,7 +9,7 @@ because they didn't want photographers to have to choose a different colour prof
 some processing that adapts to the light. It hasn't published how these work in detail, and we haven't taken its software apart to find out.
 
 We can still learn a lot from the outside, because a Hasselblad raw file contains two things. One is what the sensor recorded, and the other is a finished picture that the camera or Hasselblad's software
-made from it. If you compare the two for enough photos, you can work out how one turns into the other. That is the basic idea behind HNCS.
+made from it. If you compare the two for enough photos, you can work out how one turns into the other. That is the basic idea behind OpenHNCS.
 
 ## Why two cameras see different colours
 
@@ -61,14 +61,14 @@ All of this follows the published [DNG standard](https://helpx.adobe.com/camera-
 The look consists of a table and a curve, because those are the two things a Lightroom profile can store.
 
 The table covers 72 hues × 16 saturations × 16 levels of brightness. Each of its 18,432 entries says how far to turn the hue, and how much to change the saturation and the brightness. Colours in between
-are blended from the eight nearest entries. The changes are smaller than you might expect: among the colours that a screen can show, nine out of ten entries of HNCS X2D II turn the hue
+are blended from the eight nearest entries. The changes are smaller than you might expect: among the colours that a screen can show, nine out of ten entries of OpenHNCS X2D II turn the hue
 by −5.4 to +4.7 degrees, and change saturation by a factor of 0.84 to 1.18. Greys stay grey, because they have no saturation to change.
 
-![A colour wheel, with lines that show where the table of HNCS X2D II moves each colour](images/science-table.svg)
+![A colour wheel, with lines that show where the table of OpenHNCS X2D II moves each colour](images/science-table.svg)
 
 The curve sets the contrast.
 
-![The tone curves of HNCS X2D II and HNCS X1D](images/science-curve.svg)
+![The tone curves of OpenHNCS X2D II and OpenHNCS X1D](images/science-curve.svg)
 
 You could apply the curve to red, green and blue separately, but then colours shift. Oranges, for example, turn yellow as they get brighter. We use the method from
 Adobe's [sample code](https://android.googlesource.com/platform/external/dng_sdk/+/refs/heads/main/source/dng_reference.cpp) instead. Only the largest and the smallest of the three values go through the curve,
@@ -102,7 +102,7 @@ With the table, the leaf ends up a little calmer and less yellow than without it
 Light reaches the sensor as single photons, and they arrive a little irregularly, like raindrops on a roof. When there are only a few of them you start to notice, which is why photos taken in low light look grainy.
 Developing the photo makes this more visible. Adding contrast also makes the grain stronger, and correcting the camera's colours means subtracting one noisy channel from another.
 
-If you use Lightroom, it takes care of the noise. If you use the command line version, HNCS cleans up the raw photo before it adds the look:
+If you use Lightroom, it takes care of the noise. If you use the command line version, OpenHNCS cleans up the raw photo before it adds the look:
 
 1. It uses the quietest small squares of the photo to find out how strong the noise is. If there is hardly any, it leaves the photo alone.
 2. It splits the photo into five levels of detail, from single pixels to patches that are 16 pixels wide. Grain is mostly in the finest level, and blotches of colour are in the coarser ones.
@@ -111,10 +111,10 @@ If you use Lightroom, it takes care of the noise. If you use the command line ve
 
 <p align="center">
   <img src="images/noise-holly-camera.jpg" width="32%" alt="Holly berries at full size, the camera's JPEG: a little grain">
-  <img src="images/noise-holly-before.jpg" width="32%" alt="Holly berries at full size, HNCS 1.5.0: coloured grain everywhere">
-  <img src="images/noise-holly-now.jpg" width="32%" alt="Holly berries at full size, HNCS 1.6.0: smooth, with the edges intact">
+  <img src="images/noise-holly-before.jpg" width="32%" alt="Holly berries at full size, OpenHNCS 1.5.0: coloured grain everywhere">
+  <img src="images/noise-holly-now.jpg" width="32%" alt="Holly berries at full size, OpenHNCS 1.6.0: smooth, with the edges intact">
 </p>
-<p align="center"><sub>First the camera's JPEG, then HNCS 1.5.0 and HNCS 1.6.0. This is a small part of a photo taken at ISO 3200, shown at full size.</sub></p>
+<p align="center"><sub>First the camera's JPEG, then OpenHNCS 1.5.0 and OpenHNCS 1.6.0. This is a small part of a photo taken at ISO 3200, shown at full size.</sub></p>
 
 You can find the measurements [on the accuracy page](accuracy.md#noise), and the story of how we got there [in How we made it](how-we-made-it.md#why-is-it-adding-noise).
 
@@ -157,9 +157,9 @@ people [notice less](https://www.cambridge.org/core/journals/visual-neuroscience
 Ten photos from one afternoon tell you nearly the same thing ten times, so each shoot counts once, no matter how many photos it has. We work out the uncertainty from how much
 the photographers differ from each other. This [gives wider but more realistic intervals](https://arxiv.org/abs/2205.03285).
 
-We also check how easily a result could be luck. If HNCS and another project were equally good, each photographer's result could just as well have gone the other way. So we go
+We also check how easily a result could be luck. If OpenHNCS and another project were equally good, each photographer's result could just as well have gone the other way. So we go
 through [every combination of that](https://www.econometricsociety.org/publications/econometrica/2017/05/01/randomization-tests-under-approximate-symmetry-assumption) and count how often the lead is at least as large
-as the one we found. With five photographers there are only 32 combinations, so even if HNCS wins for all five, that number is 2 in 32, or about 0.06. More photos by the same people wouldn't change this,
+as the one we found. With five photographers there are only 32 combinations, so even if OpenHNCS wins for all five, that number is 2 in 32, or about 0.06. More photos by the same people wouldn't change this,
 which is why we keep asking for more photographers.
 
 ## Training photos and test photos
@@ -171,13 +171,13 @@ which is why we keep asking for more photographers.
 
 Once you use a test to choose between ideas, [it is no longer a real test](https://arxiv.org/abs/1506.02629). So we never try ideas on the test photos, and the test program refuses to run if the look has learned from any of them.
 All the photos are listed in [`samples.csv`](../calibration/samples.csv), and the rules are at the top of [`benchmark.py`](../calibration/benchmark.py). For version 1.6.0, we published the look, the photos and
-the rules [before we ran the test](https://github.com/CLRT19/HNCS/tree/benchmark-1.6-frozen).
+the rules [before we ran the test](https://github.com/CLRT19/open-hncs/tree/benchmark-1.6-frozen).
 
 If a photo has taught any of the projects we compare, it counts as a training photo for us too. Thomas Hammoudi shared measurements of 170 photos, and 128 of them taught Hammoudi's own profile, which we
-call ThomasHMD in the results. Those 128 now teach HNCS as well, and the 42 that were set aside are in our test. That treats both projects the same way, but it also makes the test easy for both of them,
+call ThomasHMD in the results. Those 128 now teach OpenHNCS as well, and the 42 that were set aside are in our test. That treats both projects the same way, but it also makes the test easy for both of them,
 because 39 of the 42 come from the same shoots as photos they learned from. For that reason we always show the result for these 42 separately.
 
-The result that matters most is the one on the other 31 test photos. They come from seven people and archives. None of their photos taught HNCS or, as far as we know, any other project here.
+The result that matters most is the one on the other 31 test photos. They come from seven people and archives. None of their photos taught OpenHNCS or, as far as we know, any other project here.
 
 You should also know that we divided the photos differently before version 1.6.0. Back then, 85 of today's training photos were in the test, and 16 of the 42 had helped us check ideas. We had also seen earlier results
 for most of today's test photos. New photos by new people would make a better test, and [you can help us with that](contribute.md).
@@ -186,7 +186,7 @@ If you want to try something similar yourself, these are the things that nearly 
 
 - Of the 13 "official" sample JPEGs we looked at, 9 had been made with Photoshop or Lightroom, so they show Adobe's colours. We use the picture inside each raw file instead.
 - Ten raw files contained creative edits, such as added contrast or vibrance. Our program detects them and skips those files.
-- The X2D II has two ways of making a picture, and often seems to [pick a tone curve for a single photo](accuracy.md#when-the-x2d-ii-adapts). An earlier version of HNCS mixed the two, and was further off on X2D photos.
+- The X2D II has two ways of making a picture, and often seems to [pick a tone curve for a single photo](accuracy.md#when-the-x2d-ii-adapts). An earlier version of OpenHNCS mixed the two, and was further off on X2D photos.
 - The X1D and the newer cameras render colours differently, and one look for all of them doesn't fit either group well. That is why there are two. The X2D 100C, the CFV 100C and the X2D II share one.
 
 ## What we are not sure about
@@ -208,7 +208,7 @@ because the program uses those to keep files from the same shoot together. If yo
 To check our numbers, with the look exactly as people download it:
 
 ```bash
-git clone https://github.com/CLRT19/HNCS && cd HNCS
+git clone https://github.com/CLRT19/open-hncs && cd open-hncs
 
 # Download the rest, and pair raws with renderings
 uv run --extra calibration python -m calibration.prepare --fetch
@@ -235,7 +235,7 @@ uv run --extra calibration python -m calibration.exposure "*.ARW"
 
 ### Compare two cameras
 
-If you have photographed one scene with a Sony and a Hasselblad, this command develops both with HNCS and compares each one with Hasselblad's own picture.
+If you have photographed one scene with a Sony and a Hasselblad, this command develops both with OpenHNCS and compares each one with Hasselblad's own picture.
 The gap between the two scores is what the change of camera costs:
 
 ```bash
@@ -249,4 +249,4 @@ uv run --extra calibration python -m calibration.same_scene sony.ARW hasselblad.
 - Konrad Michels wrote about [what a Lightroom profile can and can't copy from Phocus](https://blog.tonalphoto.com/lightroom-camera-profile-phocus-color/), a careful look at the same question.
 - The colours of the ColorChecker come from [BabelColor](https://babelcolor.com/colorchecker-2.htm) and [X-Rite](https://www.xrite.com/service-support/new_color_specifications_for_colorchecker_sg_and_classic_charts), by way of the [colour](https://github.com/colour-science/colour) package.
 - Our formula for CIEDE2000 follows [Sharma, Wu and Dalal, 2005](https://hajim.rochester.edu/ece/sites/gsharma/papers/CIEDE2000CRNAFeb05.pdf).
-- HNCS grew out of [songjiun10-collab/Hncs](https://github.com/songjiun10-collab/Hncs).
+- OpenHNCS grew out of [songjiun10-collab/Hncs](https://github.com/songjiun10-collab/Hncs).

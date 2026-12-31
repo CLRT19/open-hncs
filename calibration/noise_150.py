@@ -1,4 +1,4 @@
-"""HNCS 1.5.0 (a6f9cda), kept only for the noise comparison. The same filter without threading."""
+"""OpenHNCS 1.5.0 (a6f9cda), kept only for the noise comparison. The same filter without threading."""
 
 import numpy as np
 from scipy.ndimage import uniform_filter

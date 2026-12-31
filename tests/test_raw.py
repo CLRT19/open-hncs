@@ -6,8 +6,8 @@ import numpy as np
 import tifffile
 from PIL import Image
 
-from hncs import LOOKS, raw
-from hncs.camera import HNCSError
+from openhncs import LOOKS, raw
+from openhncs.camera import OpenHNCSError
 from tests import fakes
 
 WHITE_BALANCE = [2.4, 1.0, 1.6]
@@ -39,7 +39,7 @@ class RawTest(unittest.TestCase):
 
     def test_a_missing_white_balance_is_reported(self):
         fakes.raw_photo(self.photo, np.full((64, 64, 3), 0.2, np.float32), None)
-        with self.assertRaisesRegex(HNCSError, "white balance"):
+        with self.assertRaisesRegex(OpenHNCSError, "white balance"):
             raw.decode(self.photo)
 
     def test_the_looks_have_not_changed_by_accident(self):

@@ -9,13 +9,13 @@ import os
 FOLDER = os.path.dirname(__file__)
 IMAGES = os.path.join(FOLDER, "..", "docs", "images")
 PROJECTS = {  # name in benchmark.json: (name in the chart, what it is)
-    "HNCS": ("HNCS", "this project"),
+    "OpenHNCS": ("OpenHNCS", "this project"),
     "ThomasHMD": ("Lightroom profile", "by ThomasHMD, for the X2D II"),
     "baoraven": ("Sony A7C II profile", "by baoraven, from a phone"),
     "fishvivfish": ("Lightroom look", "by fishvivfish, the version for daylight"),
 }
 YARDSTICKS = {  # the same, in details.json
-    "Curve only": ("HNCS without its colour table", "only its tone curve"),
+    "Curve only": ("OpenHNCS without its colour table", "only its tone curve"),
     "Adobe Standard": ("Adobe Standard", "Adobe’s plain profile, rendered by us"),
     "No look": ("No look at all", "neutral colour, no contrast"),
 }
@@ -36,7 +36,7 @@ def average(shoots, name):
 def groups():
     """[(heading, [(name, what it is, average difference, which colour)])].
 
-    HNCS and ThomasHMD both learned from other photos by Thomas Hammoudi, so the ones kept aside stand apart from
+    OpenHNCS and ThomasHMD both learned from other photos by Thomas Hammoudi, so the ones kept aside stand apart from
     the photos by people nobody learned from.
     """
     with open(os.path.join(FOLDER, "benchmark.json"), encoding="utf-8") as file:
@@ -52,13 +52,13 @@ def groups():
         return f"{sum(row['photos'] for row in part)} photos from {len(part)} shoots"
 
     def projects(part):
-        return [(*words, average(part, key), int(key != "HNCS")) for key, words in PROJECTS.items()]
+        return [(*words, average(part, key), int(key != "OpenHNCS")) for key, words in PROJECTS.items()]
     return [
         (f"By photographers none of the projects learned from: {size(fresh)}",
          projects(fresh) + [(*words, yardsticks[key]["score"]["matched"], 2) for key, words in YARDSTICKS.items()]),
         (f"Photos that ThomasHMD kept aside for testing: {size(theirs)}", projects(theirs)),
         (f"Photos on which the original repo could be tested: {size(both)}, old and new cameras",
-         [("HNCS", "this project", average(both, "HNCS"), 0),
+         [("OpenHNCS", "this project", average(both, "OpenHNCS"), 0),
           (BEFORE, "by songjiun10-collab, where this project began", average(both, BEFORE), 1)]),
     ]
 

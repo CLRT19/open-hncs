@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hncs"
-description = "Hasselblad Natural Colour Solution, recreated for Sony raw files."
+name = "openhncs"
+description = "Hasselblad's natural colours (HNCS) for Sony raw files. An independent project."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -22,17 +22,17 @@ dynamic = ["version"]
 calibration = ["colour-science>=0.4.6", "opencv-python-headless>=4.10.0.84", "torch>=2.4"]
 
 [project.scripts]
-hncs = "hncs.cli:main"
+openhncs = "openhncs.cli:main"
 
 [project.urls]
-Homepage = "https://clrt19.com/HNCS/"
-Source = "https://github.com/CLRT19/HNCS"
+Homepage = "https://clrt19.com/open-hncs/"
+Source = "https://github.com/CLRT19/open-hncs"
 
 [tool.setuptools]
-packages = ["hncs"]
+packages = ["openhncs"]
 
 [tool.setuptools.package-data]
-hncs = ["looks.npz"]
+openhncs = ["looks.npz"]
 
 [tool.setuptools.dynamic]
-version = { attr = "hncs.__version__" }
+version = { attr = "openhncs.__version__" }

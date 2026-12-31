@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from hncs import LOOKS, color
+from openhncs import LOOKS, color
 from tests import fakes
 
 

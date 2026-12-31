@@ -15,8 +15,8 @@ import numpy as np
 
 from calibration.chart import FONT, IMAGES
 from calibration.prepare import DATA
-from hncs import LOOKS
-from hncs.color import SRGB_TO_XYZ, apply_look, hsv_to_rgb, srgb_encode
+from openhncs import LOOKS
+from openhncs.color import SRGB_TO_XYZ, apply_look, hsv_to_rgb, srgb_encode
 
 SENSOR = ("https://raw.githubusercontent.com/AcademySoftwareFoundation/rawtoaces-data/"
           "e9b8503cf8a0641f40e5345d9757bde60c15f423/data/camera/Sony_ILCE-7RM3_380_780_5.json")
@@ -133,8 +133,8 @@ def curve_figure():
         steps = np.linspace(0, 1, len(curve))
         parts.append(line([(left + x * size, top + size * (1 - y)) for x, y in zip(steps, curve)], stroke, 2.5, dash))
     parts += [text(left, top + size + 24, "dark in the raw", 14, QUIET), text(left + size, top + size + 24, "bright", 14, QUIET, "end"),
-              line([(left + 20, top + 22), (left + 48, top + 22)], ACCENT, 2.5), text(left + 56, top + 27, "HNCS X2D II"),
-              line([(left + 20, top + 48), (left + 48, top + 48)], QUIET, 2.5, "5 4"), text(left + 56, top + 53, "HNCS X1D")]
+              line([(left + 20, top + 22), (left + 48, top + 22)], ACCENT, 2.5), text(left + 56, top + 27, "OpenHNCS X2D II"),
+              line([(left + 20, top + 48), (left + 48, top + 48)], QUIET, 2.5, "5 4"), text(left + 56, top + 53, "OpenHNCS X1D")]
     return svg(400, "The tone curves of the two looks, almost alike. They darken the shadows a little and lift the rest.", parts)
 
 

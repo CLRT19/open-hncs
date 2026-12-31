@@ -9,12 +9,12 @@ import rawpy
 import tifffile
 from PIL import Image, ImageCms
 
-from hncs.camera import HNCSError, camera_name, hidden_exposure, load_calibration, sensor_tags
-from hncs.color import apply_look, calibrate, srgb_encode
-from hncs.dcp import read_tags
-from hncs.lens import FRINGE_TABLE, remove_fringes
-from hncs.look import LOOKS
-from hncs.noise import reduce_noise
+from openhncs.camera import OpenHNCSError, camera_name, hidden_exposure, load_calibration, sensor_tags
+from openhncs.color import apply_look, calibrate, srgb_encode
+from openhncs.dcp import read_tags
+from openhncs.lens import FRINGE_TABLE, remove_fringes
+from openhncs.look import LOOKS
+from openhncs.noise import reduce_noise
 
 _SRGB_ICC = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 _ROWS = 128  # pixel rows per work item, to save memory
@@ -30,7 +30,7 @@ def decode(path, half_size=False, upright=True):
         with rawpy.imread(path) as raw:
             white_balance = np.array(raw.camera_whitebalance[:3])
             if not white_balance.min() > 0:
-                raise HNCSError("This raw photo does not say which white balance was used.")
+                raise OpenHNCSError("This raw photo does not say which white balance was used.")
             # Demosaicing compares the three colours with each other, so it needs them balanced.
             # Otherwise every fine edge gets a coloured outline. The balance is taken out again below.
             gain = (white_balance / white_balance.min()).astype(np.float32)
@@ -39,9 +39,9 @@ def decode(path, half_size=False, upright=True):
                                   half_size=half_size, user_flip=None if upright else 0)
             return rgb / (65535 * gain), white_balance
     except rawpy.LibRawFileUnsupportedError:
-        raise HNCSError("This is not a raw photo, or a kind that HNCS cannot read yet.") from None
+        raise OpenHNCSError("This is not a raw photo, or a kind that OpenHNCS cannot read yet.") from None
     except rawpy.LibRawError:
-        raise HNCSError("This raw photo is damaged.") from None
+        raise OpenHNCSError("This raw photo is damaged.") from None
 
 
 def _is_complete(path, sensor):
@@ -72,7 +72,7 @@ def render(raw_path, look="x2d", ev=0.0, camera=None, half_size=False):
     calibration = load_calibration(camera or camera_name(raw_path))
     sensor = sensor_tags(raw_path)
     if not _is_complete(raw_path, sensor):
-        raise HNCSError("Part of this raw photo is missing. Copy it from the memory card again.")
+        raise OpenHNCSError("Part of this raw photo is missing. Copy it from the memory card again.")
     native, white_balance = decode(raw_path, half_size)
     native = remove_fringes(native, sensor.get(FRINGE_TABLE))
     native = reduce_noise(native, white_balance)

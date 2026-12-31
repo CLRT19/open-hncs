@@ -1,4 +1,4 @@
-"""Step 4: compare HNCS with other projects on the test photos.
+"""Step 4: compare OpenHNCS with other projects on the test photos.
 
     python -m calibration.benchmark    # writes calibration/benchmark.json
 
@@ -6,11 +6,11 @@ Every number we publish comes from here. The rules, fixed before the run:
 
 - samples.csv names the test photos. As far as we know, no look in this comparison was trained on them.
 - Most of them were in the test of version 1.5.0 too. They are new to the look, but not to the people who made it.
-- "Photos by people nobody learned from" decide who is closer. HNCS never saw any other photo by these people either.
-- Thomas Hammoudi's 42 photos are a group of their own. HNCS and ThomasHMD both learned from the same other 128 photos
+- "Photos by people nobody learned from" decide who is closer. OpenHNCS never saw any other photo by these people either.
+- Thomas Hammoudi's 42 photos are a group of their own. OpenHNCS and ThomasHMD both learned from the same other 128 photos
   of theirs, and 39 of the 42 are from the same shoots as those. So they are easy for both, and say little about new
   photographers. 12 of the 42 also helped to choose between versions of ThomasHMD's profile, and 16 were validation
-  photos of HNCS until 1.5.0.
+  photos of OpenHNCS until 1.5.0.
 - The look that is scored is the one people download. This program and a unit test compare fingerprints.
 - Every test photo counts, also those for which the camera chose a tone curve of its own. Left out are only the
   photos that were edited in Phocus, because they do not show Hasselblad's own colour.
@@ -20,7 +20,7 @@ Every number we publish comes from here. The rules, fixed before the run:
 - The chart shows both groups, whoever wins them.
 
 Version 1.5.0 was tested on all of Hammoudi's test photos, 111, though most of them had taught ThomasHMD's profile.
-On those, HNCS was at 1.03 and ThomasHMD at 0.82. 85 of them teach HNCS now, so this can't be repeated.
+On those, OpenHNCS was at 1.03 and ThomasHMD at 0.82. 85 of them teach OpenHNCS now, so this can't be repeated.
 Hammoudi's photos are compared with Phocus, all others with the picture the camera or Phocus stored in the raw. For a
 few of them there is also the camera's own JPEG. As a second opinion, every method is compared with that too.
 The original repo needs raw files and its code does not run from here. Its recorded scores, from an earlier version
@@ -43,12 +43,12 @@ from calibration import others
 from calibration.evaluate import KINDS, WORKERS, average, compare, compare_people, margin, score
 from calibration.fit import TRAINED_ON, fingerprint, load_scenes, render
 from calibration.prepare import pair_name, samples
-from hncs import LOOKS
+from openhncs import LOOKS
 
 FOLDER = os.path.dirname(__file__)
 RESULTS = os.path.join(FOLDER, "benchmark.json")
 ORIGINAL = os.path.join(FOLDER, "original_repo.json")
-METHODS = ("HNCS", *others.PROFILES, "Original repo")
+METHODS = ("OpenHNCS", *others.PROFILES, "Original repo")
 PHOCUS, CAMERA = "Phocus", "the camera's JPEG"
 
 
@@ -58,7 +58,7 @@ def problems(scenes):
         trained = json.load(file)
     rows = {pair_name(row): row for row in samples()}
     if trained["looks"] != fingerprint():
-        yield "calibration/trained_on.json does not describe hncs/looks.npz. Run calibration.fit"
+        yield "calibration/trained_on.json does not describe openhncs/looks.npz. Run calibration.fit"
     measured = {name for name, row in rows.items() if row["split"] == "train" and row["download"] == "measured"}
     for name in sorted(measured - set(trained["photos"])):
         yield f"the look did not learn from {name}, but ThomasHMD's profile did"
@@ -79,7 +79,7 @@ def score_methods(scene):
     """Every method on one photo."""
     look = LOOKS[scene.look]
     table, curve = torch.tensor(look.table), torch.tensor(look.curve)
-    results = {"HNCS": score(lambda prophoto: render(table, curve, prophoto), scene)}
+    results = {"OpenHNCS": score(lambda prophoto: render(table, curve, prophoto), scene)}
     for name in others.PROFILES:
         prepared = others.prepare(name, scene)
         if prepared:
@@ -125,14 +125,14 @@ def by_shoot(scenes, results):
 def comparison(shoots, name, kind):
     """(our average, theirs, compare()) on the shoots that both were scored on."""
     shared = [row for row in shoots.values() if name in row]
-    ours, theirs = ([row[method][kind] for row in shared] for method in ("HNCS", name))
+    ours, theirs = ([row[method][kind] for row in shared] for method in ("OpenHNCS", name))
     return np.mean(ours), np.mean(theirs), compare(ours, theirs, [row["photographer"] for row in shared])
 
 
 def once_per_person(shoots, name, kind):
     """The same comparison if every photographer counts once, however many shoots they shared."""
     shared = [row for row in shoots.values() if name in row]
-    ours, theirs = ([row[method][kind] for row in shared] for method in ("HNCS", name))
+    ours, theirs = ([row[method][kind] for row in shared] for method in ("OpenHNCS", name))
     result = compare_people(ours, theirs, [row["photographer"] for row in shared])
     return f"{result['difference']:+.2f}, {result['wins']}/{result['people']} photographers"
 
@@ -149,7 +149,7 @@ def show(title, shoots):
         for kind in KINDS:
             ours, theirs, result = comparison(shoots, name, kind)
             line += f" | {kind} {theirs:.2f}"
-            if name == "HNCS":
+            if name == "OpenHNCS":
                 line += f" +- {margin([row[name][kind] for row in shoots.values()], people):.2f}"
             else:
                 line += (f", ours {ours:.2f}, closer by {result['difference']:+.2f} [{result['low']:+.2f}, "
@@ -164,7 +164,7 @@ def report(shoots):
     newer = {group: row for group, row in shoots.items() if row["body"] != "x1d"}
     show("Today's cameras, by people nobody learned from. This decides",
          {group: row for group, row in newer.items() if "Hammoudi" not in row["photographer"]})
-    show("Today's cameras, by Thomas Hammoudi, who taught HNCS and ThomasHMD with other photos",
+    show("Today's cameras, by Thomas Hammoudi, who taught OpenHNCS and ThomasHMD with other photos",
          {group: row for group, row in newer.items() if "Hammoudi" in row["photographer"]})
     show("Both together", newer)
     for key in ("photographer", "body"):

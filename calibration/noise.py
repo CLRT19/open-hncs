@@ -1,6 +1,6 @@
 """Add noise to one low-ISO raw per shoot. Compare with the unfiltered original in CIEDE2000 so lost detail
 counts too. At real high ISO compare grain and edge contrast with Hasselblad's own preview at matched exposure.
-The control blurs all channels equally to match HNCS's median Lab variation in 24 quiet squares.
+The control blurs all channels equally to match OpenHNCS's median Lab variation in 24 quiet squares.
 Use --train to try ideas. Otherwise score the test photos and write calibration/noise.json once."""
 
 import argparse
@@ -17,11 +17,11 @@ from scipy.ndimage import gaussian_filter, uniform_filter
 from scipy.optimize import brentq, minimize_scalar
 from calibration.noise_150 import reduce_color_noise
 from calibration.prepare import BODIES, DATA, pair_name, samples
-from hncs import LOOKS, camera, color, raw
+from openhncs import LOOKS, camera, color, raw
 
 RESULTS = Path(__file__).with_suffix(".json")
 SHIFTS = {1600: (0, 400), 6400: (400, 0), 12800: (400, 400)}
-METHODS = ("off", "1.5.0", "HNCS", "blur")
+METHODS = ("off", "1.5.0", "OpenHNCS", "blur")
 
 def crops(image, starts, side):
     return np.stack([image[y:y+side, x:x+side] for y, x in starts])

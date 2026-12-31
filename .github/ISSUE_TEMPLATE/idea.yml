@@ -1,5 +1,5 @@
 name: An idea or a question · 想法或问题
-description: What would make HNCS, or the way we test it, better for you? · 怎样能让 HNCS 或我们的测试对你更有用？
+description: What would make OpenHNCS, or the way we test it, better for you? · 怎样能让 OpenHNCS 或我们的测试对你更有用？
 body:
   - type: textarea
     id: idea

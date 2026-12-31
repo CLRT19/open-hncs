@@ -24,7 +24,7 @@ If you have more time, these would help the most, in this order: a face in soft 
 
 ## How to send them
 
-Put the files in any cloud folder and [open an issue](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml) with the link. The form has three short questions. If you don't have a GitHub account, just reply to the post where you found us.
+Put the files in any cloud folder and [open an issue](https://github.com/CLRT19/open-hncs/issues/new?template=camera-pair.yml) with the link. The form has three short questions. If you don't have a GitHub account, just reply to the post where you found us.
 
 Before you send anything, please remember that a raw file can contain the place where it was taken and the serial number of your camera, and that anybody can open a public link. So choose a scene you don't mind sharing, and ask the people in it first.
 
@@ -32,20 +32,20 @@ Before you send anything, please remember that a raw file can contain the place 
 
 We measure them and publish the numbers, whatever they show. You decide whether we mention your name. We never pass on the raw files, and they don't become part of the project. We only show a picture if you say that's fine, and then always with your name. The photos stay yours.
 
-We count one pair from one person as one test. The first pair will tell us if something is badly wrong. With about ten pairs from different people, we would know how good HNCS really is.
+We count one pair from one person as one test. The first pair will tell us if something is badly wrong. With about ten pairs from different people, we would know how good OpenHNCS really is.
 
 ## Only have a Hasselblad?
 
-That helps too, and more than you might think. We test HNCS on photos by only eight people, and only two of them used an X2D II. Every new photographer makes the test fairer for all the projects in it.
+That helps too, and more than you might think. We test OpenHNCS on photos by only eight people, and only two of them used an X2D II. Every new photographer makes the test fairer for all the projects in it.
 
-Three to ten different scenes would be ideal, as `.3FR` files straight from the card. The more they differ, the better: people, plants, skies, evening light, high ISO. We would only use them for testing. HNCS won't learn from them,
+Three to ten different scenes would be ideal, as `.3FR` files straight from the card. The more they differ, the better: people, plants, skies, evening light, high ISO. We would only use them for testing. OpenHNCS won't learn from them,
 and we'll do what we can to keep other projects from learning from them too.
 
-You can [send them the same way](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml). Just write that they are from a Hasselblad only.
+You can [send them the same way](https://github.com/CLRT19/open-hncs/issues/new?template=camera-pair.yml). Just write that they are from a Hasselblad only.
 
 ## Only have a Sony?
 
-Try HNCS on your own photos and tell us what looks wrong. We are most interested in skin and strong greens. You can [show us the photo](https://github.com/CLRT19/HNCS/issues/new?template=problem.yml), or just the part that bothers you.
+Try OpenHNCS on your own photos and tell us what looks wrong. We are most interested in skin and strong greens. You can [show us the photo](https://github.com/CLRT19/open-hncs/issues/new?template=problem.yml), or just the part that bothers you.
 
 ## Measure it yourself
 

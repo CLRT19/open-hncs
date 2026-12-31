@@ -9,9 +9,9 @@ from unittest import mock
 import numpy as np
 from PIL import Image
 
-from hncs import camera, cli, raw
-from hncs.dcp import read_dcp
-from hncs.lens import FRINGE_TABLE
+from openhncs import camera, cli, raw
+from openhncs.dcp import read_dcp
+from openhncs.lens import FRINGE_TABLE
 from tests import fakes
 
 PICTURE = np.zeros((4, 6, 3), np.float32)
@@ -82,7 +82,7 @@ class CommandLineTest(unittest.TestCase):
 
     def test_names_every_photo_that_failed_and_carries_on(self):
         photos = [self.photo(name) for name in ("bad.ARW", "good.ARW")]
-        render = mock.Mock(side_effect=[camera.HNCSError("This raw photo is damaged."), PICTURE])
+        render = mock.Mock(side_effect=[camera.OpenHNCSError("This raw photo is damaged."), PICTURE])
         code, output, errors = self.run_command("render", *photos, os.path.join(self.folder, "gone.ARW"),
                                                 render=lambda path, *rest: raw.render(path) if "gone" in path else render())
         self.assertEqual(code, 1)
@@ -111,7 +111,7 @@ class CommandLineTest(unittest.TestCase):
               mock.patch.object(raw, "decode", return_value=(PICTURE, np.array([2.0, 1.0, 1.5])))):
             self.assertEqual(raw.render(photo).shape, PICTURE.shape)
             os.truncate(photo, os.path.getsize(photo) - 1)
-            with self.assertRaisesRegex(camera.HNCSError, "Copy it from the memory card again"):
+            with self.assertRaisesRegex(camera.OpenHNCSError, "Copy it from the memory card again"):
                 raw.render(photo)
 
     def test_reads_what_the_camera_noted_about_the_lens(self):
@@ -143,7 +143,7 @@ class CommandLineTest(unittest.TestCase):
             code, output, _ = self.run_command("install", self.photo("DSC1.ARW"))
         self.assertEqual(code, 0)
         names = [read_dcp(os.path.join(self.results, name))["ProfileName"] for name in sorted(os.listdir(self.results))]
-        self.assertEqual(names, ["HNCS X1D", "HNCS X2D II"])
+        self.assertEqual(names, ["OpenHNCS X1D", "OpenHNCS X2D II"])
         self.assertIn(self.results, output)
 
 

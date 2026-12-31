@@ -7,7 +7,7 @@ import torch
 from calibration import same_scene
 from calibration.evaluate import score
 from calibration.fit import render
-from hncs import LOOKS
+from openhncs import LOOKS
 
 
 class SameSceneTest(unittest.TestCase):

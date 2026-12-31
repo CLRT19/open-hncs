@@ -12,14 +12,14 @@ This guide takes you from a Sony raw photo to a finished one with Hasselblad's c
 
 ## Before you start
 
-**Shoot raw.** A raw photo contains everything the sensor saw. In a JPEG, Sony's colours are already baked in, so HNCS can't use it.
+**Shoot raw.** A raw photo contains everything the sensor saw. In a JPEG, Sony's colours are already baked in, so OpenHNCS can't use it.
 Set the file format on your camera to **RAW** or **RAW & JPEG**. The raw files end in `.ARW`.
 
-**Install Adobe's camera data.** HNCS needs to know how your camera sees colour, and it gets that from Adobe's measurements.
+**Install Adobe's camera data.** OpenHNCS needs to know how your camera sees colour, and it gets that from Adobe's measurements.
 If you have Lightroom or Photoshop, they are already on your computer. If not, install the free
 [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html). You never have to open it.
 
-**Install uv.** This is a small free program that downloads and runs HNCS for you.
+**Install uv.** This is a small free program that downloads and runs OpenHNCS for you.
 
 1. Open the **Terminal** app. On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Terminal`, and press <kbd>Return</kbd>.
 2. Paste this line and press <kbd>Return</kbd>:
@@ -30,28 +30,28 @@ If you have Lightroom or Photoshop, they are already on your computer. If not, i
 
 3. Close the Terminal window and open a new one.
 
-On Windows, open the PowerShell app and follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). We have only tested HNCS on a Mac so far.
+On Windows, open the PowerShell app and follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). We have only tested OpenHNCS on a Mac so far.
 
 ## Lightroom and Photoshop
 
-You only have to do this once. After that, you can pick HNCS from the list of profiles for any raw photo.
+You only have to do this once. After that, you can pick OpenHNCS from the list of profiles for any raw photo.
 
 1. In Terminal, type or paste this, **with a space at the end**, but don't press Return yet:
 
    ```bash
-   uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install 
+   uvx --from https://github.com/CLRT19/open-hncs/archive/refs/heads/main.zip openhncs install 
    ```
 
 2. Drag any `.ARW` photo from Finder into the Terminal window. This fills in where the photo is. Now press <kbd>Return</kbd>.
 3. Continue with your app:
 
 **Lightroom Classic.** Restart it. Open a raw photo in the **Develop** module, open the Profile Browser, and
-look for a group called **Profiles**. Pick **HNCS X2D II**.
+look for a group called **Profiles**. Pick **OpenHNCS X2D II**.
 *To use it on every new photo,* save a preset that contains only this profile. Then go to **Preferences > Presets**
 and choose that preset as the default for raw files.
 
 **Photoshop.** Restart it and open a raw photo. It opens in Camera Raw first. Open the profile browser there and pick
-**HNCS X2D II**, then continue to Photoshop as usual.
+**OpenHNCS X2D II**, then continue to Photoshop as usual.
 
 **Lightroom** (the version that keeps your photos in the cloud). This one needs an extra step. Choose
 **File > Import Profiles & Presets**. Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>, paste the folder below, and select the two files that start with your
@@ -67,20 +67,20 @@ On Windows, paste this one into the address bar of the window instead:
 %APPDATA%\Adobe\CameraRaw\CameraProfiles
 ```
 
-Then open a raw photo, open the profile list at the top of the **Edit** panel, and pick **HNCS X2D II**.
+Then open a raw photo, open the profile list at the top of the **Edit** panel, and pick **OpenHNCS X2D II**.
 
 So far we have only tried the cloud version ourselves. If a step looks different in Lightroom Classic or Photoshop, please
-[tell us](https://github.com/CLRT19/HNCS/issues).
+[tell us](https://github.com/CLRT19/open-hncs/issues).
 
 ## Pixelmator Pro, Apple Photos, and other apps
 
-These apps develop raw photos in their own way and with their own colours. That's why HNCS develops the photo first,
+These apps develop raw photos in their own way and with their own colours. That's why OpenHNCS develops the photo first,
 and you open the finished picture in your app.
 
 1. In Terminal, type or paste this, **with a space at the end**:
 
    ```bash
-   uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render --tiff 
+   uvx --from https://github.com/CLRT19/open-hncs/archive/refs/heads/main.zip openhncs render --tiff 
    ```
 
 2. Drag one or more `.ARW` photos, or a whole folder, into the Terminal window and press <kbd>Return</kbd>.
@@ -103,21 +103,21 @@ You can add any of these to the end of the line:
 ## Let an AI agent do it
 
 If you use Claude Code, Codex, Antigravity, or another agent that can run commands on your computer, you don't have to
-type any of the above. HNCS comes with a *skill*: a [short page of instructions](../skills/hncs/SKILL.md) that teaches the agent how to use it.
+type any of the above. OpenHNCS comes with a *skill*: a [short page of instructions](../skills/openhncs/SKILL.md) that teaches the agent how to use it.
 
 1. Install the skill once. This needs [Node.js](https://nodejs.org), version 22 or newer. When it asks, choose the agents you use.
 
    ```bash
-   npx skills add CLRT19/HNCS --global
+   npx skills add CLRT19/open-hncs --global
    ```
 
 2. Start a new conversation with your agent and ask in your own words:
 
    > Give the raw photos in my Iceland folder Hasselblad colours, and put the JPEGs in a new folder.
 
-The agent may ask for permission to download HNCS the first time. Your raw files are never changed.
+The agent may ask for permission to download OpenHNCS the first time. Your raw files are never changed.
 
-If you don't have Node.js, you can ask the agent itself: *"Install the skill from https://github.com/CLRT19/HNCS/tree/main/skills/hncs."*
+If you don't have Node.js, you can ask the agent itself: *"Install the skill from https://github.com/CLRT19/open-hncs/tree/main/skills/openhncs."*
 
 We tried it with Claude Code, Codex and Antigravity. The skill follows the open [Agent Skills](https://agentskills.io) format, so others that support it should work too.
 
@@ -127,12 +127,12 @@ Hasselblad's colours have changed a little over the years, so there are two look
 
 | Look | Modelled on | Character |
 |---|---|---|
-| **HNCS X2D II** | today's Hasselblad: the X2D II, X2D 100C and CFV 100C | calm and natural |
-| **HNCS X1D** | the X1D and X1D II | slightly richer colour |
+| **OpenHNCS X2D II** | today's Hasselblad: the X2D II, X2D 100C and CFV 100C | calm and natural |
+| **OpenHNCS X1D** | the X1D and X1D II | slightly richer colour |
 
 ## Getting a newer version
 
-HNCS looks for the newest version each time you run it. If you want to update the profiles in Lightroom or Photoshop, run the install step again
+OpenHNCS looks for the newest version each time you run it. If you want to update the profiles in Lightroom or Photoshop, run the install step again
 and restart the app.
 
 ## If something goes wrong
@@ -151,7 +151,7 @@ first, or allow Lightroom under **System Settings > Privacy & Security > Files a
 
 **The installation fails on an older Mac with an Intel processor.** Add `--python 3.13` right after `uvx`.
 
-**I have a different camera.** HNCS works out which camera took your photo, and it should work with most cameras that Adobe supports.
+**I have a different camera.** OpenHNCS works out which camera took your photo, and it should work with most cameras that Adobe supports.
 That includes the A7C II, A7 IV, A7R V, A7CR and a6700. We have only tested the Sony A7R III closely.
 
-If you are still stuck, [open an issue](https://github.com/CLRT19/HNCS/issues) and paste what Terminal said.
+If you are still stuck, [open an issue](https://github.com/CLRT19/open-hncs/issues) and paste what Terminal said.

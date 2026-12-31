@@ -3,8 +3,8 @@
     python -m calibration.exposure "photos/*.ARW"
 
 Compares each raw with the JPEG the camera stored inside it. Reports the exposure of each look, used
-in hncs/look.py, and checks the hidden exposure that hncs/camera.py reads from Adobe's profiles.
-It also runs Adobe's "Camera Standard" profile through hncs.color: the closer that gets to the
+in openhncs/look.py, and checks the hidden exposure that openhncs/camera.py reads from Adobe's profiles.
+It also runs Adobe's "Camera Standard" profile through openhncs.color: the closer that gets to the
 camera's JPEG, the more our maths behaves like Lightroom's.
 Your photos are only read. Nothing about them is saved.
 """
@@ -24,11 +24,11 @@ from colour.difference import delta_E_CIE2000
 from PIL import Image
 
 from calibration.fit import lab
-from hncs.camera import PROFILE_FOLDERS, camera_name, load_calibration
-from hncs.color import apply_look, calibrate, srgb_decode, srgb_encode
-from hncs.dcp import read_dcp
-from hncs.look import LOOKS
-from hncs.raw import decode
+from openhncs.camera import PROFILE_FOLDERS, camera_name, load_calibration
+from openhncs.color import apply_look, calibrate, srgb_decode, srgb_encode
+from openhncs.dcp import read_dcp
+from openhncs.look import LOOKS
+from openhncs.raw import decode
 
 STEPS = np.arange(-1.5, 2.6, 0.1)
 WIDTH = 180

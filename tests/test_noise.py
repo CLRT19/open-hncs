@@ -3,8 +3,8 @@ from unittest import mock
 
 import numpy as np
 
-from hncs import noise
-from hncs.noise import reduce_noise
+from openhncs import noise
+from openhncs.noise import reduce_noise
 
 WHITE_BALANCE = np.array([2.2, 1.0, 1.6])
 

@@ -7,7 +7,7 @@
 <text x="50" y="384" font-size="14" fill="#a6a6a6" text-anchor="start" font-weight="400">dark in the raw</text>
 <text x="390" y="384" font-size="14" fill="#a6a6a6" text-anchor="end" font-weight="400">bright</text>
 <path d="M70.0 42.0L98.0 42.0" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="106" y="47" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">HNCS X2D II</text>
+<text x="106" y="47" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">OpenHNCS X2D II</text>
 <path d="M70.0 68.0L98.0 68.0" fill="none" stroke="#a6a6a6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
-<text x="106" y="73" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">HNCS X1D</text>
+<text x="106" y="73" font-size="14" fill="#cccccc" text-anchor="start" font-weight="400">OpenHNCS X1D</text>
 </svg>

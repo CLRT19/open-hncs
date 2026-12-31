@@ -1,20 +1,20 @@
-"""Command line: `hncs install` and `hncs render`."""
+"""Command line: `openhncs install` and `openhncs render`."""
 
 import argparse
 import os
 import sys
 
-from hncs.camera import YOUR_PROFILES, HNCSError, camera_name, load_calibration
-from hncs.dcp import write_dcp
-from hncs.look import LOOKS
-from hncs.raw import render, save, shot_details
+from openhncs.camera import YOUR_PROFILES, OpenHNCSError, camera_name, load_calibration
+from openhncs.dcp import write_dcp
+from openhncs.look import LOOKS
+from openhncs.raw import render, save, shot_details
 
 RAW_EXTENSIONS = (".arw", ".sr2", ".cr2", ".cr3", ".nef", ".raf", ".rw2", ".orf", ".pef", ".dng", ".3fr", ".fff")
 FINISHED_EXTENSIONS = (".jpg", ".jpeg", ".tif", ".tiff")
 
 
 def _parser():
-    parser = argparse.ArgumentParser(prog="hncs", description="Hasselblad colour for your raw files.")
+    parser = argparse.ArgumentParser(prog="openhncs", description="Hasselblad colour for your raw files.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     command = commands.add_parser("install", help="add the looks to Lightroom and Photoshop")
@@ -39,14 +39,14 @@ def _parser():
 
 def _install(args):
     if not args.output:
-        raise HNCSError("Adobe has no apps for this system. Choose a folder with -o.")
+        raise OpenHNCSError("Adobe has no apps for this system. Choose a folder with -o.")
     camera = os.path.expanduser(args.camera)
     if os.path.isdir(camera):
-        raise HNCSError(f"{camera} is a folder. Choose one raw photo in it.")
+        raise OpenHNCSError(f"{camera} is a folder. Choose one raw photo in it.")
     if os.path.isfile(camera):
         camera = camera_name(camera)
     elif os.path.dirname(camera) or camera.lower().endswith(RAW_EXTENSIONS + FINISHED_EXTENSIONS):
-        raise HNCSError(f"There is no file {camera}")
+        raise OpenHNCSError(f"There is no file {camera}")
     calibration = load_calibration(camera)
     os.makedirs(args.output, exist_ok=True)
     for look in LOOKS.values():
@@ -69,7 +69,7 @@ def _find_photos(paths):
         names = [name for name in sorted(os.listdir(path))
                  if name.lower().endswith(RAW_EXTENSIONS) and not name.startswith(".")]
         if not names:
-            raise HNCSError(f"There are no raw photos in {path}")
+            raise OpenHNCSError(f"There are no raw photos in {path}")
         yield from (os.path.join(path, name) for name in names)
 
 
@@ -85,13 +85,13 @@ def _free_path(stem, extension):
 def _render(args):
     if args.output:
         if args.output.lower().endswith(FINISHED_EXTENSIONS):
-            raise HNCSError("-o takes a folder, not the name of a photo.")
+            raise OpenHNCSError("-o takes a folder, not the name of a photo.")
         os.makedirs(args.output, exist_ok=True)
     failed = 0
     for photo in list(_find_photos(args.photos)):
         try:
             image = render(photo, args.look, args.ev, args.camera, args.half)
-        except (HNCSError, OSError) as error:
+        except (OpenHNCSError, OSError) as error:
             failed += 1
             _report(f"{photo}: {getattr(error, 'strerror', None) or error}")
             continue
@@ -101,13 +101,13 @@ def _render(args):
         try:
             save(image, path, shot_details(photo))
         except OSError:
-            raise HNCSError(f"Could not write {path}. Is the drive full, or the folder locked?") from None
+            raise OpenHNCSError(f"Could not write {path}. Is the drive full, or the folder locked?") from None
         print(path, flush=True)  # at once, so that a stopped run still shows what is done
     return 1 if failed else 0
 
 
 def _report(problem):
-    print(f"hncs: {problem}", file=sys.stderr)
+    print(f"openhncs: {problem}", file=sys.stderr)
 
 
 def main(argv=None):
@@ -118,7 +118,7 @@ def main(argv=None):
         args.output = os.path.expanduser(args.output)
     try:
         return args.run(args) or 0
-    except (HNCSError, OSError) as error:
+    except (OpenHNCSError, OSError) as error:
         _report(error)
         return 1
     except KeyboardInterrupt:

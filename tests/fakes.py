@@ -5,7 +5,7 @@ import os
 import numpy as np
 import tifffile
 
-from hncs.dcp import write_dcp
+from openhncs.dcp import write_dcp
 
 CAMERA = "Sony ILCE-7RM3"
 

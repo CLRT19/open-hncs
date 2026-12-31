@@ -9,7 +9,7 @@ own picture in it. The Sony half is calculated, from the measured sensitivity of
 
     red, green or blue = sum over all wavelengths of light x paint x sensitivity
 
-Both then take the same way through HNCS. The rules, fixed before the first run:
+Both then take the same way through OpenHNCS. The rules, fixed before the first run:
 
 - The chart was photographed four times with the same settings. That is one test, not four.
 - Its light is a lamp we do not know, of about 4200 K. We try several, each tinted to the measured colour. The main one
@@ -40,10 +40,10 @@ from calibration.figures import WAVELENGTHS, sensitivities
 from calibration.fit import fingerprint
 from calibration.prepare import BODIES, DATA
 from calibration.same_scene import align, develop, hasselblad_picture
-from hncs import LOOKS
-from hncs.camera import load_calibration
-from hncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, WARM_K, apply_look, calibrate, warm_weight
-from hncs.raw import decode
+from openhncs import LOOKS
+from openhncs.camera import load_calibration
+from openhncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, WARM_K, apply_look, calibrate, warm_weight
+from openhncs.raw import decode
 
 RESULTS = os.path.join(os.path.dirname(__file__), "sony.json")
 PHOTOS = [os.path.join(DATA, "x2d", f"B_3132{n}.3FR") for n in (5, 6, 7, 8)]

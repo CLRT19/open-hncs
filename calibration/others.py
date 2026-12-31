@@ -30,9 +30,9 @@ from scipy.interpolate import CubicSpline
 
 from calibration import fit
 from calibration.prepare import BODIES, DATA
-from hncs.camera import load_calibration
-from hncs.color import calibrate, srgb_decode, srgb_encode
-from hncs.dcp import read_dcp
+from openhncs.camera import load_calibration
+from openhncs.color import calibrate, srgb_decode, srgb_encode
+from openhncs.dcp import read_dcp
 
 FOLDER = os.path.join(DATA, "others")
 _THOMAS = ("https://raw.githubusercontent.com/ThomasHMD/hncs-lightroom-profile/"

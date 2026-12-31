@@ -2,8 +2,8 @@
 
     python -m calibration.same_scene sony.ARW hasselblad.3FR
 
-The Sony raw is developed with HNCS and compared with the picture that Hasselblad stored in its own raw file.
-The Hasselblad raw is developed with HNCS and compared too. The gap between the two scores is what changing the
+The Sony raw is developed with OpenHNCS and compared with the picture that Hasselblad stored in its own raw file.
+The Hasselblad raw is developed with OpenHNCS and compared too. The gap between the two scores is what changing the
 camera costs. Use the same light and the same place for both cameras. Flat scenes work best, because two lenses
 never see depth in quite the same way.
 """
@@ -20,10 +20,10 @@ from PIL import Image
 from calibration.evaluate import KINDS, score
 from calibration.fit import Scene, render
 from calibration.prepare import BLOCK, BODIES, BRIGHTEST, BRIGHTEST_RAW, LONG_SIDE, WIDEST
-from hncs import LOOKS
-from hncs.camera import camera_name, load_calibration
-from hncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, calibrate, srgb_decode
-from hncs.raw import decode
+from openhncs import LOOKS
+from openhncs.camera import camera_name, load_calibration
+from openhncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, calibrate, srgb_decode
+from openhncs.raw import decode
 
 FLAT = 0.18  # how much the brightness may vary within one spot, in log units
 ALIKE = 0.8  # how well the detail around a spot must agree in the two photos, from -1 to 1

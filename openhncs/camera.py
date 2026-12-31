@@ -11,7 +11,7 @@ import struct
 import sys
 from statistics import mode
 
-from hncs.dcp import read_dcp, read_tags
+from openhncs.dcp import read_dcp, read_tags
 
 PROFILE_FOLDERS = [
     "/Applications/Adobe Lightroom.app/Contents/Resources/CameraProfiles",
@@ -31,7 +31,7 @@ _MAKE, _MODEL, _SENSOR_DATA = 271, 272, 330
 _REQUIRED = ("ColorMatrix1", "ColorMatrix2", "ForwardMatrix1", "ForwardMatrix2")
 
 
-class HNCSError(Exception):
+class OpenHNCSError(Exception):
     """Something the user can solve. The message says how."""
 
 
@@ -40,13 +40,13 @@ def camera_name(raw_path):
     with open(raw_path, "rb") as file:
         data = file.read(1 << 20)
     if data.startswith(b"\xff\xd8"):
-        raise HNCSError("This is a JPEG. Choose the raw photo, a file ending in .ARW on a Sony.")
+        raise OpenHNCSError("This is a JPEG. Choose the raw photo, a file ending in .ARW on a Sony.")
     try:
         _, tags = read_tags(data)
         return f"{tags[_MAKE].split()[0]} {tags[_MODEL]}"
     except (ValueError, KeyError, IndexError, AttributeError, struct.error):
-        raise HNCSError("This does not look like a raw photo. If it is one, name the camera: hncs install "
-                        '"Fujifilm X-T5", or hncs render --camera "Fujifilm X-T5".') from None
+        raise OpenHNCSError("This does not look like a raw photo. If it is one, name the camera: openhncs install "
+                        '"Fujifilm X-T5", or openhncs render --camera "Fujifilm X-T5".') from None
 
 
 def sensor_tags(raw_path):
@@ -90,11 +90,11 @@ def load_calibration(camera, folders=None):
             if name.endswith(SUFFIX) and _key(name[:-len(SUFFIX)]) == wanted:
                 profile = read_dcp(os.path.join(folder, name))
                 if any(len(profile.get(tag, ())) != 9 for tag in _REQUIRED):
-                    raise HNCSError(f"Adobe's calibration for the {camera} is too old to use here.")
+                    raise OpenHNCSError(f"Adobe's calibration for the {camera} is too old to use here.")
                 return profile
     if installed:
-        raise HNCSError(f'Adobe has no calibration for "{camera}". Check the name, or update Lightroom.')
-    raise HNCSError("Adobe's camera calibration is not installed. "
+        raise OpenHNCSError(f'Adobe has no calibration for "{camera}". Check the name, or update Lightroom.')
+    raise OpenHNCSError("Adobe's camera calibration is not installed. "
                       "Install Lightroom, Photoshop, or the free Adobe DNG Converter.")
 
 

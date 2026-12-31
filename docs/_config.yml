@@ -1,7 +1,7 @@
-# The website, https://clrt19.com/HNCS/. GitHub Pages builds it from this folder.
-title: HNCS
+# The website, https://clrt19.com/open-hncs/. GitHub Pages builds it from this folder.
+title: OpenHNCS
 url: https://clrt19.com
-baseurl: /HNCS
+baseurl: /open-hncs
 plugins:
   - jekyll-optional-front-matter
   - jekyll-titles-from-headings
@@ -16,13 +16,13 @@ defaults:
   - scope: { path: guide.md }
     values: { description: "Step by step: Hasselblad colour for your Sony raw photos in Lightroom, Photoshop, Pixelmator Pro and other apps." }
   - scope: { path: how-it-works.md }
-    values: { description: "How HNCS brings Hasselblad's colour to a Sony raw photo." }
+    values: { description: "How OpenHNCS brings Hasselblad's colour to a Sony raw photo." }
   - scope: { path: accuracy.md }
-    values: { description: "How close HNCS gets to Hasselblad's own pictures, how we measured it, and what we don't know yet." }
+    values: { description: "How close OpenHNCS gets to Hasselblad's own pictures, how we measured it, and what we don't know yet." }
   - scope: { path: science.md }
-    values: { description: "The science behind HNCS: sensors, colour tables, tone curves and statistics, and how to repeat every measurement." }
+    values: { description: "The science behind OpenHNCS: sensors, colour tables, tone curves and statistics, and how to repeat every measurement." }
   - scope: { path: how-we-made-it.md }
-    values: { description: "How HNCS was made with a Sony A7R III and two AI agents, including the things that went wrong." }
+    values: { description: "How OpenHNCS was made with a Sony A7R III and two AI agents, including the things that went wrong." }
   - scope: { path: contribute.md }
     values: { description: "If you own a Sony and a Hasselblad, you can help this project with one scene photographed with both." }
   - scope: { path: contribute-zh.md }

@@ -5,8 +5,8 @@ import unittest
 
 import numpy as np
 
-from hncs import LOOKS, camera, color
-from hncs.dcp import read_dcp, write_dcp
+from openhncs import LOOKS, camera, color
+from openhncs.dcp import read_dcp, write_dcp
 from tests import fakes
 
 
@@ -81,18 +81,18 @@ class CameraTest(FolderTest):
             self.assertEqual(camera.load_calibration(name, [self.folder])["UniqueCameraModel"], "Hasselblad 100-22-Coated6")
 
     def test_errors_say_what_to_do(self):
-        with self.assertRaisesRegex(camera.HNCSError, "DNG Converter"):
+        with self.assertRaisesRegex(camera.OpenHNCSError, "DNG Converter"):
             camera.load_calibration(fakes.CAMERA, [self.folder])
         fakes.install(self.folder)
-        with self.assertRaisesRegex(camera.HNCSError, "Check the name"):
+        with self.assertRaisesRegex(camera.OpenHNCSError, "Check the name"):
             camera.load_calibration("Sony ILCE-7RM33", [self.folder])
         fakes.install(self.folder, "Old Camera", ForwardMatrix1=np.eye(3)[:1])
-        with self.assertRaisesRegex(camera.HNCSError, "too old"):
+        with self.assertRaisesRegex(camera.OpenHNCSError, "too old"):
             camera.load_calibration("Old Camera", [self.folder])
         unknown = os.path.join(self.folder, "photo.raw")
         with open(unknown, "wb") as file:
             file.write(b"something else")
-        with self.assertRaisesRegex(camera.HNCSError, "--camera"):
+        with self.assertRaisesRegex(camera.OpenHNCSError, "--camera"):
             camera.camera_name(unknown)
 
     def test_adobes_own_profiles_reveal_the_hidden_exposure(self):
@@ -105,7 +105,7 @@ class CameraTest(FolderTest):
 
     def test_a_plus_in_a_name_counts(self):
         fakes.install(self.folder, "Phase One P45")
-        with self.assertRaises(camera.HNCSError):
+        with self.assertRaises(camera.OpenHNCSError):
             camera.load_calibration("Phase One P45+", [self.folder])
 
 

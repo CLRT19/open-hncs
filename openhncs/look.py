@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from hncs.color import srgb_decode
+from openhncs.color import srgb_decode
 
 _DATA = os.path.join(os.path.dirname(__file__), "looks.npz")
 
@@ -41,7 +41,7 @@ class Look:
             **camera,
             "UniqueCameraModel": calibration["UniqueCameraModel"],
             "ProfileName": self.name,
-            "Copyright": "Look: HNCS project, MIT. Calibration: Adobe, from this computer.",
+            "Copyright": "Look: OpenHNCS project, MIT. Calibration: Adobe, from this computer.",
             "EmbedPolicy": 0,
             "LookTableDims": self.table.shape[:3],
             "LookTableData": self.table.transpose(2, 0, 1, 3),  # stored by value, hue, saturation
@@ -53,6 +53,6 @@ class Look:
 
 
 LOOKS = {look.key: look for look in (
-    Look("x2d", "HNCS X2D II", exposure=0.47),
-    Look("x1d", "HNCS X1D", exposure=0.30),
+    Look("x2d", "OpenHNCS X2D II", exposure=0.47),
+    Look("x1d", "OpenHNCS X1D", exposure=0.30),
 )}

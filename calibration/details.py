@@ -4,10 +4,10 @@
 
 The photos, the look and the other projects are exactly those of calibration/benchmark.py, whose numbers come out
 again as a check. Three questions are new. They were written down before the first run, and every answer is
-published, also where HNCS does badly.
+published, also where OpenHNCS does badly.
 
-1. How far off is a photo without HNCS? Three yardsticks, with the same freedom to match each photo:
-   "Adobe Standard" is Adobe's own plain profile for the camera. "Curve only" is HNCS without its colour table.
+1. How far off is a photo without OpenHNCS? Three yardsticks, with the same freedom to match each photo:
+   "Adobe Standard" is Adobe's own plain profile for the camera. "Curve only" is OpenHNCS without its colour table.
    "No look" is Adobe's calibration alone.
 2. How far off are the worst spots? The score is an average that counts rare colours more than their area. Here every
    usable spot counts the same, and we also give the 95th percentile and the share of spots that are off by more than 2.
@@ -24,7 +24,7 @@ import torch
 from calibration import benchmark, others
 from calibration.evaluate import KINDS, WORKERS, average, differences, match
 from calibration.fit import apply_conditions, fingerprint, lab, load_scenes, render
-from hncs import LOOKS
+from openhncs import LOOKS
 
 RESULTS = os.path.join(os.path.dirname(__file__), "details.json")
 YARDSTICKS = ("Adobe Standard", "Curve only", "No look")
@@ -59,7 +59,7 @@ def methods(scene):
     """{name: (method, photo)} for everything that is compared on this photo."""
     look = LOOKS[scene.look]
     table, curve = torch.tensor(look.table), torch.tensor(look.curve)
-    found = {"HNCS": (lambda prophoto: render(table, curve, prophoto), scene)}
+    found = {"OpenHNCS": (lambda prophoto: render(table, curve, prophoto), scene)}
     found.update({name: others.prepare(name, scene) for name in others.PROFILES})
     found.update({name: (yardstick(name, scene), scene) for name in YARDSTICKS})
     return {name: pair for name, pair in found.items() if pair}
@@ -128,7 +128,7 @@ def summary(shoots, photographers):
     total = mean_of(list(shoots.values()))
     for kind in KINDS:
         for family in FAMILIES:
-            having = [group for group, row in shoots.items() if family in row["HNCS"][kind]]
+            having = [group for group, row in shoots.items() if family in row["OpenHNCS"][kind]]
             for name in total:
                 if len(having) < FEWEST_SHOOTS:
                     total[name][kind].pop(family, None)
@@ -155,7 +155,7 @@ def main():
         recorded = json.load(file)["shoots"]
     found = list(benchmark.problems(scenes))
     for group, rows in shoots.items():
-        for name in ("HNCS", *others.PROFILES):
+        for name in ("OpenHNCS", *others.PROFILES):
             if name in rows[0] and average([row[name]["score"] for row in rows]) != recorded[group][name]:
                 found.append(f"{name} on {group} differs from benchmark.json")
     if found:

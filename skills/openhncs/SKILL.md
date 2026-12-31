@@ -1,9 +1,9 @@
 ---
-name: hncs
+name: openhncs
 description: Give Sony raw photos (.ARW) Hasselblad colour, also called HNCS or Hasselblad Natural Colour Solution. Use when someone wants to develop raw photos with a Hasselblad look, one or a whole folder, or wants the Hasselblad profiles in Lightroom or Photoshop.
 ---
 
-# HNCS
+# OpenHNCS
 
 Develops raw photos with Hasselblad's colour and contrast. The raw files are only read, never changed.
 
@@ -18,7 +18,7 @@ Develops raw photos with Hasselblad's colour and contrast. The raw files are onl
 ## Develop photos
 
 ```bash
-uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render -o OUTPUT_FOLDER PHOTO_OR_FOLDER [MORE ...]
+uvx --from https://github.com/CLRT19/open-hncs/archive/refs/heads/main.zip openhncs render -o OUTPUT_FOLDER PHOTO_OR_FOLDER [MORE ...]
 ```
 
 It prints the path of each finished photo, `PHOTO-hncs-x2d.jpg`, as soon as it is done. A full-size photo takes about 5 seconds and 4 GB of memory,
@@ -38,15 +38,15 @@ For a whole folder:
    continue with the photos that have no result yet.
 3. Look at the results. Develop photos that came out too dark or too bright again with `--ev`, and tell the user which ones. Change
    nothing else: the point of this look is that it needs no editing.
-4. Report how many worked. The exit code is 1 if any failed, and a line that starts with `hncs:` names each one and says why.
+4. Report how many worked. The exit code is 1 if any failed, and a line that starts with `openhncs:` names each one and says why.
 
 ## Add the look to Lightroom or Photoshop
 
 ```bash
-uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install PHOTO.ARW
+uvx --from https://github.com/CLRT19/open-hncs/archive/refs/heads/main.zip openhncs install PHOTO.ARW
 ```
 
-Any raw photo from the user's camera will do. Then the user restarts the app and picks **HNCS X2D II** in the profile browser. The cloud
+Any raw photo from the user's camera will do. Then the user restarts the app and picks **OpenHNCS X2D II** in the profile browser. The cloud
 version of Lightroom also needs **File > Import Profiles & Presets** once. Pixelmator Pro and Apple Photos cannot use these
 profiles: develop a TIFF instead. Never share or upload the `.dcp` files. They contain Adobe's data.
 

@@ -1,18 +1,18 @@
 # Contributing
 
-HNCS has one goal: the picture a Hasselblad would have made, from a Sony raw file. Everything that brings it closer is welcome.
+OpenHNCS has one goal: the picture a Hasselblad would have made, from a Sony raw file. Everything that brings it closer is welcome.
 
 ## Without writing code
 
 - **Photos.** One scene from a Sony and a Hasselblad is what we need most. [How to take and send it](docs/contribute.md) · [中文](docs/contribute-zh.md)
-- **Your eyes.** Tell us which colour looks wrong, and on which photo. [Report it](https://github.com/CLRT19/HNCS/issues/new?template=problem.yml)
+- **Your eyes.** Tell us which colour looks wrong, and on which photo. [Report it](https://github.com/CLRT19/open-hncs/issues/new?template=problem.yml)
 - **Other cameras and apps.** Only the A7R III has been tested closely, and only on Macs. Tell us what works.
-- **Ideas,** also about how we measure. [Write one down](https://github.com/CLRT19/HNCS/issues/new?template=idea.yml)
+- **Ideas,** also about how we measure. [Write one down](https://github.com/CLRT19/open-hncs/issues/new?template=idea.yml)
 
 ## With code
 
 ```bash
-git clone https://github.com/CLRT19/HNCS && cd HNCS
+git clone https://github.com/CLRT19/open-hncs && cd open-hncs
 uv run --extra calibration python -m unittest discover -s tests -t .
 ```
 

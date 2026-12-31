@@ -4,7 +4,7 @@ import re
 import shlex
 import unittest
 
-from hncs.cli import _parser
+from openhncs.cli import _parser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -27,8 +27,8 @@ class WebsiteTest(unittest.TestCase):
         for command in commands:
             with self.subTest(command):
                 self.assertIn(re.sub(r"\s*photo\.ARW$", "", command), read("guide.md"))
-                if " hncs " in command:
-                    _parser().parse_args(shlex.split(command.split(" hncs ", 1)[1]))
+                if " openhncs " in command:
+                    _parser().parse_args(shlex.split(command.split(" openhncs ", 1)[1]))
 
     def test_every_link_leads_somewhere(self):
         links = set(re.findall(r'(?:href|src|srcset)="([^"{]+)"', self.home + self.frame))

@@ -34,10 +34,10 @@ import numpy as np
 import rawpy
 from PIL import Image
 
-from hncs.camera import load_calibration
-from hncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, calibrate, srgb_decode
-from hncs.dcp import read_tags
-from hncs.raw import decode
+from openhncs.camera import load_calibration
+from openhncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ, calibrate, srgb_decode
+from openhncs.dcp import read_tags
+from openhncs.raw import decode
 
 DATA = "data"
 PAIRS = os.path.join(DATA, "pairs")

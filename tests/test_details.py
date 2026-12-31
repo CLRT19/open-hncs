@@ -43,8 +43,8 @@ class FamiliesTest(unittest.TestCase):
         self.assertAlmostEqual(same["mean"], 0, places=4)
 
     def test_a_missing_family_is_left_out(self):
-        rows = [{"HNCS": {"mean": 1.0, "sky": {"mean": 2.0}}}, {"HNCS": {"mean": 3.0}}]
-        self.assertEqual(details.mean_of(rows), {"HNCS": {"mean": 2.0, "sky": {"mean": 2.0}}})
+        rows = [{"OpenHNCS": {"mean": 1.0, "sky": {"mean": 2.0}}}, {"OpenHNCS": {"mean": 3.0}}]
+        self.assertEqual(details.mean_of(rows), {"OpenHNCS": {"mean": 2.0, "sky": {"mean": 2.0}}})
 
     def test_hue_angles_are_those_of_lab(self):
         yellow = lab(torch.tensor([[0.5, 0.5, 0.05]])).numpy()

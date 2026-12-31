@@ -1,6 +1,6 @@
 """Step 2: fit one look per Hasselblad generation.
 
-    python -m calibration.fit    # rewrites hncs/looks.npz and calibration/trained_on.json
+    python -m calibration.fit    # rewrites openhncs/looks.npz and calibration/trained_on.json
 
 Only the training photos in samples.csv are used. The test photos are for calibration/benchmark.py alone.
 
@@ -27,11 +27,11 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
-import hncs
+import openhncs
 from calibration import prepare
 from calibration.prepare import PAIRS
-from hncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ, hsv_to_rgb, rgb_to_hsv, srgb_decode, srgb_encode
-from hncs.look import LOOKS
+from openhncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ, hsv_to_rgb, rgb_to_hsv, srgb_decode, srgb_encode
+from openhncs.look import LOOKS
 
 HUES, SATURATIONS, VALUES, CURVE_STEPS = 24, 7, 7, 28
 BAKED = 72, 16, 16  # the table that people download
@@ -113,7 +113,7 @@ def delta_e_94(found, wanted):
                       + hue_squared / (1 + 0.015 * wanted_chroma) ** 2 + 1e-4)
 
 
-# --- Differentiable rendering, the twin of hncs.color.apply_look() -------------------------------
+# --- Differentiable rendering, the twin of openhncs.color.apply_look() -------------------------------
 
 def encode(x):
     return torch.where(x <= 0.0031308, 12.92 * x, 1.055 * x.clamp_min(1e-9) ** (1 / 2.4) - 0.055)
@@ -154,7 +154,7 @@ def apply_tone(prophoto, curve):
 
 
 def render(table, curve, prophoto, encoded=True):
-    """What hncs.color.apply_look() does."""
+    """What openhncs.color.apply_look() does."""
     return apply_tone(apply_table(table, prophoto, encoded), curve)
 
 
@@ -252,7 +252,7 @@ def _fit_screen(rgb):
 
 
 def bake(model):
-    """One table and curve that do what the model does, ready for hncs.color.apply_look().
+    """One table and curve that do what the model does, ready for openhncs.color.apply_look().
 
     For every colour in the table, take the model's result and undo the curve."""
     hues, saturations, values = BAKED
@@ -334,7 +334,7 @@ def fingerprint():
 def main():
     scenes = [scene for scene in load_scenes(samples=2500) if not scene.adaptive]
     looks = fit(scenes, steps=350)
-    path = os.path.join(os.path.dirname(hncs.__file__), "looks.npz")
+    path = os.path.join(os.path.dirname(openhncs.__file__), "looks.npz")
     np.savez_compressed(path, **{f"{look}_{part}": value for look, parts in looks.items()
                                  for part, value in zip(("table", "curve"), parts)})
     with open(TRAINED_ON, "w", encoding="utf-8") as file:

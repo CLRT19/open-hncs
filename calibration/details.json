@@ -1,7 +1,7 @@
 {
  "looks": "e81d9642d7ecec34",
  "x2d": {
-  "HNCS": {
+  "OpenHNCS": {
    "score": {
     "matched": 1.1815,
     "exposure": 2.1311
@@ -899,7 +899,7 @@
   }
  },
  "x1d": {
-  "HNCS": {
+  "OpenHNCS": {
    "score": {
     "matched": 1.3939,
     "exposure": 2.741
@@ -1573,7 +1573,7 @@
   }
  },
  "x2d without Thomas Hammoudi": {
-  "HNCS": {
+  "OpenHNCS": {
    "score": {
     "matched": 1.2551,
     "exposure": 1.8455
@@ -2360,7 +2360,7 @@
  },
  "shoots": {
   "x1d-artist-2022-07-21": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.5836,
      "exposure": 2.3919
@@ -2746,7 +2746,7 @@
    }
   },
   "x1d-artist-2022-07-22": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 2.3715,
      "exposure": 3.1879
@@ -3204,7 +3204,7 @@
    }
   },
   "x1d-artist-2022-07-25": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.9235,
      "exposure": 1.236
@@ -3662,7 +3662,7 @@
    }
   },
   "x1d-cooper-2020-08-18": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.0825,
      "exposure": 3.0731
@@ -4192,7 +4192,7 @@
    }
   },
   "x1d-cooper-2020-08-21": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.152,
      "exposure": 3.8499
@@ -4722,7 +4722,7 @@
    }
   },
   "x1d-cooper-2020-08-23": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.5659,
      "exposure": 4.1945
@@ -5180,7 +5180,7 @@
    }
   },
   "x1d-fotopolis-2017-01-11": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.0782,
      "exposure": 1.2534
@@ -5710,7 +5710,7 @@
    }
   },
   "x2d-2025-09-01": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 3.0547,
      "exposure": 3.4283
@@ -6412,7 +6412,7 @@
    }
   },
   "x2d-2025-09-02": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 2.3079,
      "exposure": 2.8837
@@ -6946,7 +6946,7 @@
    }
   },
   "x2d-B0000044": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.5738,
      "exposure": 2.6872
@@ -7480,7 +7480,7 @@
    }
   },
   "x2d-hammoudi-01": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.8132,
      "exposure": 3.1029
@@ -8014,7 +8014,7 @@
    }
   },
   "x2d-hammoudi-02": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.0882,
      "exposure": 2.0708
@@ -8464,7 +8464,7 @@
    }
   },
   "x2d-hammoudi-03": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.2291,
      "exposure": 1.9423
@@ -9082,7 +9082,7 @@
    }
   },
   "x2d-hammoudi-04": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 2.0583,
      "exposure": 2.5514
@@ -9364,7 +9364,7 @@
    }
   },
   "x2d-hammoudi-06": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.5344,
      "exposure": 3.2367
@@ -10066,7 +10066,7 @@
    }
   },
   "x2d-hammoudi-07": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.9009,
      "exposure": 2.5949
@@ -10768,7 +10768,7 @@
    }
   },
   "x2d-hammoudi-08": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.5615,
      "exposure": 1.2515
@@ -11134,7 +11134,7 @@
    }
   },
   "x2d-hammoudi-11": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.5501,
      "exposure": 1.7207
@@ -11500,7 +11500,7 @@
    }
   },
   "x2d-hammoudi-13": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.6103,
      "exposure": 2.5779
@@ -11866,7 +11866,7 @@
    }
   },
   "x2d-hammoudi-14": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.4211,
      "exposure": 2.4111
@@ -12148,7 +12148,7 @@
    }
   },
   "x2d-hammoudi-18": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 1.496,
      "exposure": 2.3465
@@ -12682,7 +12682,7 @@
    }
   },
   "x2d-hammoudi-19": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.7346,
      "exposure": 1.5527
@@ -13132,7 +13132,7 @@
    }
   },
   "x2d-hammoudi-21": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.8458,
      "exposure": 2.3444
@@ -13834,7 +13834,7 @@
    }
   },
   "x2d100c-artist-2023-08-11": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.5262,
      "exposure": 1.3955
@@ -14452,7 +14452,7 @@
    }
   },
   "x2d100c-koso-2023-03-31": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.5681,
      "exposure": 1.1528
@@ -15154,7 +15154,7 @@
    }
   },
   "x2d100c-milky-way": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.2712,
      "exposure": 0.4525
@@ -15436,7 +15436,7 @@
    }
   },
   "x2d100c-sandoval-2026-09-27": {
-   "HNCS": {
+   "OpenHNCS": {
     "score": {
      "matched": 0.484,
      "exposure": 0.9186

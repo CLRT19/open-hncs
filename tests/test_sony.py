@@ -5,7 +5,7 @@ import colour
 import numpy as np
 
 from calibration import sony
-from hncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ
+from openhncs.color import PROPHOTO_TO_XYZ, SRGB_TO_XYZ
 from tests import fakes
 
 

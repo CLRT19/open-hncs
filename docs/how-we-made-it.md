@@ -11,6 +11,8 @@ On GitHub I found [a project by songjiun10-collab](https://github.com/songjiun10
 I made a copy of it and began to change things. It soon turned out that I only cared about one of those looks, so we removed the rest and rewrote the code around a single question:
 if a Hasselblad had taken this photo, what would it look like?
 
+At first we simply called it HNCS, which is Hasselblad's own name for its colours. We changed that to OpenHNCS, so that nobody mistakes it for an official product.
+
 When I say "we", I mean myself ([CLRT19](https://github.com/CLRT19)) and two AI agents, Claude and Codex. They wrote most of the code and ran the measurements, and they often checked each other's work.
 I chose the direction, looked at the pictures, and complained when something looked wrong.
 
@@ -30,28 +32,28 @@ More than half of them were by one photographer, and we had used other photos by
 
 So we split the photos into two groups, one to learn from and one that is only for testing. The score got worse, but now we could believe it.
 
-Later we found the same problem in another place. We compare HNCS with a few other projects, and one of them, by ThomasHMD, had learned from 128 photos that its author shares online.
-Many of those photos were in our test, which gave that project a head start. Since then we have a rule: if a photo has taught any of the projects we compare, it can't be in the test. HNCS now learns from
+Later we found the same problem in another place. We compare OpenHNCS with a few other projects, and one of them, by ThomasHMD, had learned from 128 photos that its author shares online.
+Many of those photos were in our test, which gave that project a head start. Since then we have a rule: if a photo has taught any of the projects we compare, it can't be in the test. OpenHNCS now learns from
 those 128 photos too. Of ThomasHMD's photos, we only test on the 42 that they had set aside themselves.
 
 ## "Why is it adding noise?"
 
 That is what I asked when I opened one of my own sunrises at full size. The JPEG from the camera looked smooth, and ours had coloured blotches all over the sky.
 
-It turned out that HNCS wasn't adding anything. The noise is in the raw file, and a camera quietly removes most of it before it shows you a picture. Our version only removed
+It turned out that OpenHNCS wasn't adding anything. The noise is in the raw file, and a camera quietly removes most of it before it shows you a picture. Our version only removed
 the finest colour noise. It left the larger blotches and all of the grain, so you could suddenly see what is normally hidden.
 
 <p align="center">
   <img src="images/noise-moon-camera.jpg" width="32%" alt="The crescent moon at full size, the camera's JPEG: a little grain">
-  <img src="images/noise-moon-before.jpg" width="32%" alt="The crescent moon at full size, HNCS 1.5.0: coloured grain everywhere">
-  <img src="images/noise-moon-now.jpg" width="32%" alt="The crescent moon at full size, HNCS 1.6.0: smooth, with the edges intact">
+  <img src="images/noise-moon-before.jpg" width="32%" alt="The crescent moon at full size, OpenHNCS 1.5.0: coloured grain everywhere">
+  <img src="images/noise-moon-now.jpg" width="32%" alt="The crescent moon at full size, OpenHNCS 1.6.0: smooth, with the edges intact">
 </p>
 <p align="center">
   <img src="images/noise-trees-camera.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, the camera's JPEG: a little grain">
-  <img src="images/noise-trees-before.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, HNCS 1.5.0: coloured grain everywhere">
-  <img src="images/noise-trees-now.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, HNCS 1.6.0: smooth, with the edges intact">
+  <img src="images/noise-trees-before.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, OpenHNCS 1.5.0: coloured grain everywhere">
+  <img src="images/noise-trees-now.jpg" width="32%" alt="Bare trees in front of an orange sky, at full size, OpenHNCS 1.6.0: smooth, with the edges intact">
 </p>
-<p align="center"><sub>The camera's JPEG, HNCS 1.5.0, and HNCS 1.6.0. Two small parts of our sunrise at full size, taken at ISO 8000.</sub></p>
+<p align="center"><sub>The camera's JPEG, OpenHNCS 1.5.0, and OpenHNCS 1.6.0. Two small parts of our sunrise at full size, taken at ISO 8000.</sub></p>
 
 We tried two ways to fix it. One was a small neural network, trained on clean photos with noise added to them. The other was a more traditional filter that looks at the photo at five different sizes
 and uses the brightness, which is less noisy than the colour, to find the real edges.
