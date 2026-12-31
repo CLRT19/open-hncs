@@ -35,9 +35,13 @@ Adobe's published standard describes.
 - **Smooth everywhere.** Neighbouring colours are treated alike, so skies and skin don't show bands.
 - **One treatment for the whole photo.** Nothing is boosted locally, so there are no halos.
 
-The command line version also removes colour noise from high ISO photos. It measures the noise in
-each photo first, and barely touches clean ones. Lightroom does this by itself. The command line version does not
-sharpen, and does not correct lens distortion or the thin colour fringes a lens can leave along edges. Lightroom removes those fringes.
+The command line version also does two things that Lightroom does by itself:
+
+- **It removes colour noise from high ISO photos.** It measures the noise in each photo first, and barely touches clean ones.
+- **It removes the thin red and blue fringes that a lens can leave along edges.** Sony cameras note the right correction for
+  the lens in every raw file.
+
+It does not sharpen, and does not correct lens distortion or dark corners.
 
 ## In the code
 
@@ -47,5 +51,5 @@ sharpen, and does not correct lens distortion or the thin colour fringes a lens 
 | [`hncs/look.py`](../hncs/look.py) | the two looks, and how they become a Lightroom profile |
 | [`hncs/camera.py`](../hncs/camera.py) | finds Adobe's data for your camera |
 | [`hncs/dcp.py`](../hncs/dcp.py) | reads and writes Lightroom's profile format |
-| [`hncs/noise.py`](../hncs/noise.py), [`hncs/raw.py`](../hncs/raw.py) | develop a raw file without Lightroom |
+| [`hncs/raw.py`](../hncs/raw.py), [`hncs/lens.py`](../hncs/lens.py), [`hncs/noise.py`](../hncs/noise.py) | develop a raw file without Lightroom |
 | [`calibration/`](../calibration) | how the looks were measured ([more](accuracy.md)) |

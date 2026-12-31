@@ -33,8 +33,8 @@ TAGS = {  # name: (tag number, type to write)
     "DefaultBlackRender": (51110, _LONG),
 }
 _NAMES = {number: name for name, (number, _) in TAGS.items()}
-_SIZES = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8, 11: 4, 12: 8}
-_DTYPES = {1: "u1", 3: "u2", 4: "u4", 7: "u1", 9: "i4", 11: "f4", 12: "f8"}
+_SIZES = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8}
+_DTYPES = {1: "u1", 3: "u2", 4: "u4", 7: "u1", 8: "i2", 9: "i4", 11: "f4", 12: "f8"}
 
 
 def read_tags(data, directory=None):

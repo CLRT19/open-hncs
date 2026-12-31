@@ -12,6 +12,7 @@ from PIL import Image, ImageCms
 from hncs.camera import camera_name, load_calibration
 from hncs.color import apply_look, calibrate, srgb_encode
 from hncs.dcp import read_tags
+from hncs.lens import fringe_table, remove_fringes
 from hncs.look import LOOKS
 from hncs.noise import reduce_color_noise
 
@@ -51,6 +52,7 @@ def render(raw_path, look="x2d", ev=0.0, camera=None, half_size=False):
     look = LOOKS[look]
     calibration = load_calibration(camera or camera_name(raw_path))
     native, white_balance = decode(raw_path, half_size)
+    native = remove_fringes(native, fringe_table(raw_path))
     native = reduce_color_noise(native, white_balance)
     exposure = look.exposure_for(calibration["UniqueCameraModel"]) + ev
     return develop(native, white_balance, calibration, look, exposure)

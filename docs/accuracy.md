@@ -18,7 +18,19 @@ about 1 is the smallest difference an eye can notice.
 | Original repo | 4.60 | 5.20 | 3.66 (3.30 to 4.04) | 48 of 48 |
 | Original repo, hybrid engine | 4.95 | 6.06 | 4.01 (3.42 to 4.64) | 48 of 48 |
 
-The two LUTs are by other authors and are not part of this repository. "Original repo" is the project this one grew from.
+### Where the others come from
+
+| Name here | Made by | Exactly what we tested |
+|---|---|---|
+| X1D II `.cube` LUT | Roger Wang | `Hasselblad_X1DII_sRGB_33.cube`, dated 29 August 2026 |
+| Portrait `.cube` LUT | Roger Wang | `Hasselblad_Portrait_33_sRGB.cube`, dated 21 June 2026 |
+| Original repo | [songjiun10-collab](https://github.com/songjiun10-collab/Hncs) | version [`513567c`](https://github.com/songjiun10-collab/Hncs/tree/513567c), 7 November 2026: `apply_hncs`, and its hybrid engine |
+
+The author and dates of the LUTs are written inside the files. We found no public page for these two, so we cannot link to them, and we
+don't share them here. If you know where they are published, please [tell us](https://github.com/CLRT19/HNCS/issues).
+
+A LUT expects a finished photo, not a raw file. So each LUT got two starting points, a flat one and a contrasty one, and we
+counted the better score.
 
 **What "average difference" leaves out.** Before scoring, every method may match exposure, white balance and lens
 shading to the photo. These belong to the camera, the lens and the moment, not to the look. For example, the CFV 100C and
@@ -102,14 +114,16 @@ python -m calibration.exposure "*.ARW"     # match brightness to your own photos
 First, download the files marked `manual` in [`samples.csv`](../calibration/samples.csv) with a browser. The `body` column
 says which folder they belong in: `data/x1d/`, `data/x2d/`, `data/x2d100c/` or `data/cfv100c/`. Your own Hasselblad raw files can go there too.
 
-The scores for the original repo come from commit `ced5b38`, the last one that contains its code.
-
 ## Does Lightroom show the same colours?
 
-Yes, on the one photo tested so far. A flower taken with a Sony A7R III was exported from Lightroom 10.1 with **HNCS X2D II** and no
-other changes, and compared with our own command line version of the same raw file.
+Yes, except in very bright skies. Two photos from a Sony A7R III were exported from Lightroom 10.1 with **HNCS X2D II** and no
+other changes, and compared with our own command line version of the same raw files.
 
-- The average difference is **0.5**, about half of what an eye can notice. The brightness is the same.
-- 1.2% of the photo differs by more than 2. The largest differences are thin lines along the petals, where Lightroom removes
-  colour fringes caused by the lens and our command line version does not.
-- For comparison, the camera's own JPEG differs from ours by 2.3.
+- **A flower in daylight: 0.3 on average,** and no part of the photo differs by more than 2. For comparison, the camera's own JPEG
+  differs from ours by 2.3.
+- **A sunrise: 1.2 on average.** Most of it matches closely, but the brightest orange clouds do not. Lightroom rescues colours that
+  are brighter than white and keeps them soft. Our version cuts them off, which turns them yellow.
+
+We tried the softer way too, and kept ours, because it was closer to Hasselblad's own pictures wherever those have very bright
+spots. But nearly all of those spots are white skies and windows. We have almost no Hasselblad sunsets to compare with,
+so for a sunset, try both and trust your eyes.
