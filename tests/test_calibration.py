@@ -65,13 +65,16 @@ class PrepareTest(unittest.TestCase):
         self.assertEqual(output.getvalue().count("is skipped"), len(names))
 
     def test_the_test_photos_come_from_other_photographers(self):
-        parts = {"train": set(), "validation": set(), "test": set()}
-        shoots = {}
+        """Except for the photos that ThomasHMD kept aside. There, the photos that taught their profile teach ours too."""
+        parts, shoots = {"train": set(), "test": set()}, {}
         for row in prepare.samples():
-            parts[row["split"]].add(row["source"])
-            shoots.setdefault(row["group"] or prepare.pair_name(row), set()).add(row["split"])
-        self.assertFalse(parts["train"] & (parts["validation"] | parts["test"]))
+            if row["download"] != "measured":
+                parts[row["split"]].add(row["source"])
+                shoots.setdefault(row["group"] or prepare.pair_name(row), set()).add(row["split"])
+        self.assertFalse(parts["train"] & parts["test"])
         self.assertEqual([shoot for shoot, found in shoots.items() if len(found) > 1], [])
+        theirs = [row["split"] for row in prepare.samples() if row["download"] == "measured"]
+        self.assertEqual((theirs.count("train"), theirs.count("test"), len(theirs)), (128, 42, 170))
 
 
 class FitTest(unittest.TestCase):
@@ -110,26 +113,25 @@ class OthersTest(unittest.TestCase):
 
 
 class SplitTest(unittest.TestCase):
-    def test_only_training_photos_teach_a_look(self):
-        """And a training shoot is scored with a look that never saw it."""
+    def test_a_photographer_is_scored_with_a_look_that_never_saw_them(self):
         empty = torch.zeros(1, 3), torch.zeros(1, 3), torch.zeros(1)
-        scenes = [(split, fit.Scene(group, "x2d", "x2d", group, False, *empty))
-                  for split, group in (("train", "a"), ("train", "b"), ("train", "c"), ("validation", "d"))]
-        for shoot, teachers in (("b", ["a", "c"]), ("d", ["a", "b", "c"])):
-            with (self.subTest(shoot), mock.patch.object(evaluate, "_scenes", scenes),
+        scenes = [fit.Scene(group, "x2d", "x2d", group, False, *empty, photographer=person)
+                  for group, person in (("a", "Ann"), ("b", "Ann"), ("c", "Bo"), ("d", "Cy"))]
+        for person, teachers in (("Ann", ["c", "d"]), ("Bo", ["a", "b", "d"])):
+            with (self.subTest(person), mock.patch.object(evaluate, "_scenes", scenes),
                   mock.patch.object(evaluate, "score", return_value=dict.fromkeys(evaluate.KINDS, 0)),
                   mock.patch.object(evaluate, "fit", return_value={"x2d": (np.zeros(1), np.zeros(1))}) as fitted):
-                evaluate.score_held_out(shoot)
+                self.assertEqual(set(evaluate.score_held_out(person)), {"a", "b", "c", "d"} - set(teachers))
                 self.assertEqual([scene.group for scene in fitted.call_args.args[0]], teachers)
 
     def test_photos_are_loaded_from_one_part_only(self):
         """Neither photos of another part nor stray copies get in."""
         spots = np.random.default_rng(5).random((300, 3))
         rows = [{"body": "x2d", "file": split + ".3FR", "group": "", "split": split, "download": "", "source": split}
-                for split in ("train", "validation", "test")]
+                for split in ("train", "test")]
         with (tempfile.TemporaryDirectory() as folder, mock.patch.object(fit, "PAIRS", folder),
               mock.patch.object(prepare, "samples", return_value=rows)):
-            for name in ("x2d-train", "x2d-train 2", "x2d-validation", "x2d-test", "x2d-unknown"):
+            for name in ("x2d-train", "x2d-train 2", "x2d-test", "x2d-unknown"):
                 np.savez(os.path.join(folder, name + ".npz"), x=spots, y=spots, native=spots, edge=spots[:, 0],
                          white_balance=np.ones(3), adaptive=False)
             self.assertEqual([scene.name for scene in fit.load_scenes(100)], ["x2d-train"])

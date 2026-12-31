@@ -4,9 +4,13 @@
 
 Only the training photos in samples.csv are used. The test photos are for calibration/benchmark.py alone.
 
-A look is a hue/saturation/value table plus a tone curve, exactly what a camera profile can
-hold. The table is a few global terms plus smooth local corrections. A penalty ties the two
-generations together, so each leans on the other where it has little data.
+While it is fitted, a look works like Hasselblad's own steps might: a hue/saturation/value table, then a tone
+curve on red, green and blue apart, in a colour space that is fitted too. The table is a few global terms plus
+smooth local corrections. A penalty ties the two generations together, so each leans on the other where it has
+little data. In the end, bake() turns all of it into one finer table plus the curve, which a camera profile can hold.
+Baking costs nothing: on photographers the look never saw, both score the same.
+
+Every photographer counts the same, however many photos they took. Otherwise the look becomes one person's.
 
 Sample files also differ in ways that say nothing about the look: exposure, small white balance
 offsets, and lens shading that Hasselblad corrects. Every scene gets its own "conditions" to
@@ -17,6 +21,7 @@ import hashlib
 import json
 import os
 import zlib
+from collections import Counter
 from dataclasses import dataclass
 
 import numpy as np
@@ -25,14 +30,16 @@ import torch
 import hncs
 from calibration import prepare
 from calibration.prepare import PAIRS
-from hncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ
+from hncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ, hsv_to_rgb, rgb_to_hsv, srgb_decode, srgb_encode
 from hncs.look import LOOKS
 
 HUES, SATURATIONS, VALUES, CURVE_STEPS = 24, 7, 7, 28
+BAKED = 36, 16, 16  # the table that people download
 
 # Penalty strengths, chosen on held-out scenes.
 SMOOTH_TABLE, SMALL_TABLE, SMALL_GLOBALS, SMOOTH_CURVE = 1.0, 0.1, 0.02, 0.05
-TIE_TABLES, TIE_CURVES = 1.0, 0.3
+SMALL_MIXES = 0.5
+TIE_TABLES, TIE_CURVES, TIE_MIXES = 1.0, 0.3, 20
 PENALTY_SCALE, SMALL_CONDITIONS = 1 / 50, 0.02
 
 TRAINED_ON = os.path.join(os.path.dirname(__file__), "trained_on.json")
@@ -133,19 +140,25 @@ def apply_conditions(prophoto, edge, conditions):
     return prophoto * 2 ** torch.stack([stops + red, stops, stops + blue], 1)
 
 
+def _tone(x, curve):
+    (i, a), (j, b) = _nodes(encode(x) * (len(curve) - 1), len(curve))
+    return decode(curve[i] * a + curve[j] * b)
+
+
 def apply_tone(prophoto, curve):
     """Hue-preserving tone curve, then conversion to linear sRGB."""
-    def tone(x):
-        (i, a), (j, b) = _nodes(encode(x) * (len(curve) - 1), len(curve))
-        return decode(curve[i] * a + curve[j] * b)[:, None]
-
     high, low = prophoto.max(1)[0], prophoto.min(1)[0]
     position = (prophoto - low[:, None]) / (high - low).clamp_min(1e-9)[:, None]
-    toned = tone(low) + position * (tone(high) - tone(low))
-    return (toned @ _TO_SRGB.T).clamp(0, 1)
+    dark, bright = _tone(low, curve)[:, None], _tone(high, curve)[:, None]
+    return ((dark + position * (bright - dark)) @ _TO_SRGB.T).clamp(0, 1)
 
 
 def render(table, curve, prophoto, encoded=True):
+    """What hncs.color.apply_look() does."""
+    return apply_tone(apply_table(table, prophoto, encoded), curve)
+
+
+def apply_table(table, prophoto, encoded=True):
     """encoded: whether the table looks up and changes brightness on an sRGB scale, as ours do."""
     hues, saturations, values = table.shape[:3]
     to_table, from_table = (encode, decode) if encoded else (lambda x: x, lambda x: x)
@@ -168,9 +181,12 @@ def render(table, curve, prophoto, encoded=True):
     saturation = (saturation * change[:, 1]).clamp(0, 1)
     value = from_table((to_table(value) * change[:, 2]).clamp(0, 1))
     k = torch.stack([(5 + hue) % 6, (3 + hue) % 6, (1 + hue) % 6], 1)
-    rgb = value[:, None] * (1 - saturation[:, None] * torch.minimum(k, 4 - k).clamp(0, 1))
+    return value[:, None] * (1 - saturation[:, None] * torch.minimum(k, 4 - k).clamp(0, 1))
 
-    return apply_tone(rgb, curve)
+
+def _mix(prophoto, change):
+    """Mix red, green and blue. Every row adds up to 1, so greys stay grey."""
+    return prophoto @ (torch.eye(3) + change - torch.diag_embed(change.sum(1))).T
 
 
 # --- The model -----------------------------------------------------------------------------------
@@ -180,10 +196,8 @@ class LookModel:
         self.local = torch.zeros(HUES, SATURATIONS, VALUES, 3, requires_grad=True)
         self.globals = torch.zeros(6, requires_grad=True)
         self.steps = torch.zeros(CURVE_STEPS, requires_grad=True)
-
-    @property
-    def parameters(self):
-        return [self.local, self.globals, self.steps]
+        self.before = torch.zeros(3, 3, requires_grad=True)  # into the colour space of the tone curve
+        self.after = torch.zeros(3, 3, requires_grad=True)  # and out of it
 
     def table(self):
         s = torch.linspace(0, 1, SATURATIONS)[None, :, None]
@@ -200,6 +214,11 @@ class LookModel:
         rising = torch.cat([torch.zeros(1), torch.cumsum(torch.exp(self.steps[1:]), 0)])
         return rising / rising[-1]
 
+    def __call__(self, prophoto):
+        """Linear sRGB. Colours that a screen cannot show are below 0 or above 1."""
+        rgb = _mix(apply_table(self.table(), prophoto), self.before).clamp(1e-7, 1)
+        return _mix(_tone(rgb.ravel(), self.curve()).reshape(-1, 3), self.after) @ _TO_SRGB.T
+
     def penalty(self):
         around = torch.cat([self.local, self.local[:2]])  # hue wraps around
         roughness = ((torch.diff(around, 2, dim=0) ** 2).sum()
@@ -208,21 +227,51 @@ class LookModel:
         return (SMOOTH_TABLE * roughness
                 + SMALL_TABLE * (self.local ** 2).sum()
                 + SMALL_GLOBALS * (self.globals ** 2).sum()
+                + SMALL_MIXES * ((self.before ** 2).sum() + (self.after ** 2).sum())
                 + SMOOTH_CURVE * (torch.diff(self.steps[1:], 2) ** 2).sum())
 
 
 def _tie(a, b):
     tables = ((a.local - b.local) ** 2).sum() + ((a.globals - b.globals) ** 2).sum()
-    return TIE_TABLES * tables + TIE_CURVES * ((a.steps[1:] - b.steps[1:]) ** 2).sum()
+    mixes = ((a.before - b.before) ** 2).sum() + ((a.after - b.after) ** 2).sum()
+    return (TIE_TABLES * tables + TIE_CURVES * ((a.steps[1:] - b.steps[1:]) ** 2).sum()
+            + TIE_MIXES * mixes)
+
+
+def bake(model):
+    """One table and curve that do what the model does, ready for hncs.color.apply_look().
+
+    For every colour in the table, take the model's result and undo the curve."""
+    hues, saturations, values = BAKED
+    curve = model.curve().detach().numpy().astype(np.float64)
+    steps = np.linspace(0, 1, len(curve))
+    hue, saturation, value = (axis.ravel() for axis in np.meshgrid(
+        np.arange(hues) / hues * 6,
+        np.maximum(np.linspace(0, 1, saturations), 0.03),  # the first and last entries need some colour and light
+        np.maximum(np.linspace(0, 1, values), 0.5 / (values - 1)), indexing="ij"))
+    colors = hsv_to_rgb(hue, saturation, srgb_decode(value))
+    with torch.no_grad():
+        wanted = model(torch.tensor(colors, dtype=torch.float32)).numpy().astype(np.float64)
+    wanted = np.clip(wanted @ np.linalg.inv(PROPHOTO_TO_SRGB).T, 0, 1)
+
+    high, low = wanted.max(1, keepdims=True), wanted.min(1, keepdims=True)
+    position = (wanted - low) / np.maximum(high - low, 1e-9)
+    dark, bright = (srgb_decode(np.interp(srgb_encode(x), curve, steps)) for x in (low, high))
+    new_hue, new_saturation, new_value = rgb_to_hsv(dark + position * (bright - dark))
+    table = np.stack([((new_hue - hue + 3) % 6 - 3) * 60, new_saturation / saturation,
+                      srgb_encode(new_value) / value], -1).reshape(*BAKED, 3)
+    table[:, 0, :, 2] = 1  # greys keep their brightness
+    return table.astype(np.float32), curve.astype(np.float32)
 
 
 class _Batch:
-    """All scenes of one look. Every group counts equally, however many raws or spots it has."""
+    """All scenes of one look. Every photographer counts the same, and so does every shoot of theirs."""
 
     def __init__(self, scenes):
-        groups = [scene.group for scene in scenes]
-        weight = torch.cat([torch.full((len(scene.source),), 1 / len(scene.source) / groups.count(scene.group))
-                            for scene in scenes])
+        photos = Counter(scene.group for scene in scenes)
+        shoots = Counter(person for person, _ in {(scene.photographer, scene.group) for scene in scenes})
+        weight = torch.cat([torch.full((len(scene.source),), 1 / len(scene.source) / photos[scene.group]
+                                       / shoots[scene.photographer]) for scene in scenes])
         self.weight = weight / weight.sum()
         self.source = torch.cat([scene.source for scene in scenes])
         self.target = lab(torch.cat([scene.target for scene in scenes]))
@@ -233,7 +282,7 @@ class _Batch:
 
     def loss(self, model):
         source = apply_conditions(self.source, self.edge, self.conditions[self.scene])
-        rendered = render(model.table(), model.curve(), source)
+        rendered = model(source).clamp(0, 1)
         return ((self.weight * delta_e_94(lab(rendered), self.target)).sum()
                 + SMALL_CONDITIONS * (self.conditions ** 2).mean())
 
@@ -247,10 +296,11 @@ def fit(scenes, steps=160):
     models = {look: LookModel() for look in LOOKS}
     batches = {look: _Batch([scene for scene in scenes if scene.look == look]) for look in LOOKS}
     optimizer = torch.optim.Adam([
-        {"params": [p for model in models.values() for p in model.parameters], "lr": 0.03},
+        {"params": [p for model in models.values() for p in (model.local, model.globals, model.steps)], "lr": 0.03},
+        {"params": [p for model in models.values() for p in (model.before, model.after)], "lr": 0.01},
         {"params": [batch.conditions for batch in batches.values()], "lr": 0.05},
     ])
-    schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, [0.06, 0.08], total_steps=steps)
+    schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, [0.06, 0.02, 0.08], total_steps=steps)
     for _ in range(steps):
         optimizer.zero_grad()
         loss = PENALTY_SCALE * _tie(*models.values())
@@ -259,8 +309,7 @@ def fit(scenes, steps=160):
         loss.backward()
         optimizer.step()
         schedule.step()
-    return {look: (model.table().detach().numpy(), model.curve().detach().numpy())
-            for look, model in models.items()}
+    return {look: bake(model) for look, model in models.items()}
 
 
 def fingerprint():

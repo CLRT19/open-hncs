@@ -2,10 +2,9 @@
 
     python -m calibration.evaluate
 
-For every training shoot, the look is fitted again without it, then used to render it. Use these scores to choose
-between ideas, as often as you like. The validation shoots are scored with a look fitted on all training shoots.
-They only confirm a choice, because their photographer is also in the test. The numbers we publish come from
-calibration/benchmark.py and other photos.
+For every photographer, the look is fitted again without any of their photos, then used to render them. That is what
+happens to the people who download it: the look has never seen their photos. Use these scores to choose between ideas,
+as often as you like. The numbers we publish come from calibration/benchmark.py and other photos.
 
 The score is the mean CIEDE2000 between a render and Hasselblad's own. One shoot counts once, however many
 photos it has.
@@ -37,8 +36,7 @@ def _load():
     global _scenes
     if _scenes is None:  # once per worker process
         torch.set_num_threads(1)
-        _scenes = [(split, scene) for split in ("train", "validation")
-                   for scene in load_scenes(samples=1000, split=split) if not scene.adaptive]
+        _scenes = [scene for scene in load_scenes(samples=1000) if not scene.adaptive]
     return _scenes
 
 
@@ -85,12 +83,19 @@ def average(scores):
     return {kind: round(float(np.mean([result[kind] for result in scores])), 4) for kind in KINDS}
 
 
-def score_held_out(shoot):
-    """Fit without this shoot, then score the look on it."""
-    test = [scene for _, scene in _load() if scene.group == shoot][:PHOTOS_PER_SHOOT]
-    table, curve = fit([scene for split, scene in _load() if split == "train" and scene.group != shoot])[test[0].look]
-    table, curve = torch.tensor(table), torch.tensor(curve)
-    return average([score(lambda prophoto: render(table, curve, prophoto), scene) for scene in test])
+def score_held_out(person):
+    """Fit without this photographer, then score the look on their shoots: {shoot: scores}."""
+    looks = fit([scene for scene in _load() if scene.photographer != person])
+    shoots = {}
+    for scene in _load():
+        if scene.photographer == person:
+            shoots.setdefault(scene.group, []).append(scene)
+    results = {}
+    for shoot, scenes in shoots.items():
+        table, curve = (torch.tensor(part) for part in looks[scenes[0].look])
+        results[shoot] = average([score(lambda prophoto: render(table, curve, prophoto), scene)
+                                  for scene in scenes[:PHOTOS_PER_SHOOT]])
+    return results
 
 
 def margin(values, photographers):
@@ -137,13 +142,16 @@ def compare_people(ours, other, photographers):
 
 def main():
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
-    bodies = {scene.group: f"{split}, {scene.body}" for split, scene in _load()}
+    people = list(dict.fromkeys(scene.photographer for scene in _load()))
+    looks = {scene.group: scene.look for scene in _load()}
     with ProcessPoolExecutor(WORKERS) as pool:
-        results = dict(zip(bodies, pool.map(score_held_out, bodies)))
-    for body in [*dict.fromkeys(bodies.values()), None]:
-        rows = [row for shoot, row in results.items() if body in (None, bodies[shoot])]
-        scores = ", ".join(f"{kind} {np.mean([row[kind] for row in rows]):.3f}" for kind in KINDS)
-        print(f"{body or 'all':16s} {len(rows):3d} shoots: {scores}")
+        results = dict(zip(people, pool.map(score_held_out, people)))
+    for look in dict.fromkeys(looks.values()):
+        found = {person: [row for shoot, row in shoots.items() if looks[shoot] == look] for person, shoots in results.items()}
+        for person, rows in [*found.items(), ("all", sum(found.values(), []))]:
+            if rows:
+                scores = ", ".join(f"{kind} {np.mean([row[kind] for row in rows]):.3f}" for kind in KINDS)
+                print(f"{look:4s} {person[:36]:36s} {len(rows):3d} shoots: {scores}")
 
 
 if __name__ == "__main__":

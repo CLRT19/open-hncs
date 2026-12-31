@@ -14,7 +14,7 @@ from hncs.color import apply_look, calibrate, srgb_encode
 from hncs.dcp import read_tags
 from hncs.lens import FRINGE_TABLE, remove_fringes
 from hncs.look import LOOKS
-from hncs.noise import reduce_color_noise
+from hncs.noise import reduce_noise
 
 _SRGB_ICC = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 _ROWS = 128  # pixel rows per work item, to save memory
@@ -75,7 +75,7 @@ def render(raw_path, look="x2d", ev=0.0, camera=None, half_size=False):
         raise HNCSError("Part of this raw photo is missing. Copy it from the memory card again.")
     native, white_balance = decode(raw_path, half_size)
     native = remove_fringes(native, sensor.get(FRINGE_TABLE))
-    native = reduce_color_noise(native, white_balance)
+    native = reduce_noise(native, white_balance)
     exposure = look.exposure + hidden_exposure(calibration["UniqueCameraModel"]) + ev
     return develop(native, white_balance, calibration, look, exposure)
 

@@ -22,7 +22,7 @@ class Look:
 
     @property
     def table(self):
-        """[24 hues, 7 saturations, 7 values] -> (hue shift in degrees, saturation scale, value scale)"""
+        """[36 hues, 16 saturations, 16 values] -> (hue shift in degrees, saturation scale, value scale)"""
         return self._load("table")
 
     @property
