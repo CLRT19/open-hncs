@@ -6,6 +6,7 @@ From a Sony raw photo to Hasselblad colour. No experience needed. It takes about
 - [Lightroom and Photoshop](#lightroom-and-photoshop)
 - [Pixelmator Pro, Apple Photos, and other apps](#pixelmator-pro-apple-photos-and-other-apps)
 - [Which look should I pick?](#which-look-should-i-pick)
+- [Getting a newer version](#getting-a-newer-version)
 - [If something goes wrong](#if-something-goes-wrong)
 
 ## Before you start
@@ -93,6 +94,14 @@ Hasselblad's colour has changed a little over the years, so there are two looks.
 |---|---|---|
 | **HNCS X2D II** | today's Hasselblad: the X2D II, X2D 100C and CFV 100C | calm and natural |
 | **HNCS X1D** | the X1D and X1D II | slightly richer colour |
+
+## Getting a newer version
+
+HNCS stays the way it was when you first ran it. To update, paste this line into Terminal, then follow the steps above again:
+
+```bash
+uv cache clean hncs
+```
 
 ## If something goes wrong
 
