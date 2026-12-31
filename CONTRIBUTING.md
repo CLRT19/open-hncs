@@ -20,7 +20,7 @@ The tests need no photos and take a few seconds. [How it works](docs/how-it-work
 the maths and how to repeat every measurement.
 
 **A change to the colour** needs numbers. Run `python -m calibration.evaluate` before and after, and put both results in the pull request. It uses only
-training and validation photos, as often as you like. Please don't run the test to choose between ideas: a test that helps to choose is no longer a test.
+training photos, and scores each photographer with a look that never saw them. Run it as often as you like. Please don't run the test to choose between ideas: a test that helps to choose is no longer a test.
 
 **To compare another project,** add it to [`calibration/others.py`](calibration/others.py) with its author, link, version and licence. We publish the result also when it beats ours.
 

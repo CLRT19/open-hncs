@@ -35,7 +35,8 @@ def average(shoots, name):
 def groups():
     """[(heading, [(name, what it is, average difference, which colour)])].
 
-    ThomasHMD's profile learned from ThomasHMD's photos, so these stand apart from the photos that taught nobody.
+    HNCS and ThomasHMD both learned from other photos by Thomas Hammoudi, so the ones kept aside stand apart from
+    the photos by people nobody learned from.
     """
     with open(os.path.join(FOLDER, "benchmark.json"), encoding="utf-8") as file:
         shoots = list(json.load(file)["shoots"].values())
@@ -52,9 +53,9 @@ def groups():
     def projects(part):
         return [(*words, average(part, key), int(key != "HNCS")) for key, words in PROJECTS.items()]
     return [
-        (f"Photos that taught none of the projects: {size(fresh)}",
+        (f"By photographers none of the projects learned from: {size(fresh)}",
          projects(fresh) + [(*words, yardsticks[key]["score"]["matched"], 2) for key, words in YARDSTICKS.items()]),
-        (f"ThomasHMD’s own photos, most of which taught their profile: {size(theirs)}", projects(theirs)),
+        (f"Photos that ThomasHMD kept aside for testing: {size(theirs)}", projects(theirs)),
         (f"Photos on which the original repo could be tested: {size(both)}, old and new cameras",
          [("HNCS", "this project", average(both, "HNCS"), 0),
           (BEFORE, "by songjiun10-collab, where this project began", average(both, BEFORE), 1)]),
