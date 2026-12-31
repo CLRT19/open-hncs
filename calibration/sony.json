@@ -1,0 +1,1737 @@
+{
+ "looks": "1f39385923f43486",
+ "light": {
+  "xy": [
+   0.3759,
+   0.3935
+  ],
+  "kelvin": 4232,
+  "how badly each lamp explains the Hasselblad raw": {
+   "LED-B2": 0.0748,
+   "LED-B3": 0.0779,
+   "FL2": 0.0829,
+   "FL11": 0.0834,
+   "LED-BH1": 0.0934,
+   "Blackbody": 0.0977,
+   "Daylight": 0.1041,
+   "LED-V2": 0.11
+  },
+  "identified": false
+ },
+ "main": {
+  "choice": [
+   "LED-B2",
+   "BabelColor, adjusted",
+   "same greys",
+   "every patch"
+  ],
+  "before the look": {
+   "mean": 1.315,
+   "median": 1.089,
+   "worst": 4.082
+  },
+  "after the look": {
+   "mean": 1.428,
+   "median": 1.285,
+   "worst": 3.126
+  },
+  "Sony to Hasselblad's picture": {
+   "mean": 1.763,
+   "median": 1.559,
+   "worst": 3.658
+  },
+  "Hasselblad to Hasselblad's picture": {
+   "mean": 1.094,
+   "median": 0.911,
+   "worst": 2.437
+  }
+ },
+ "range of the mean over all choices": {
+  "before the look": [
+   1.14,
+   2.659,
+   4.693
+  ],
+  "after the look": [
+   1.235,
+   3.105,
+   5.728
+  ],
+  "Sony to Hasselblad's picture": [
+   1.328,
+   3.401,
+   5.667
+  ],
+  "Hasselblad to Hasselblad's picture": [
+   1.094,
+   1.094,
+   1.094
+  ]
+ },
+ "every choice": [
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.188,
+   "after the look": 1.279,
+   "Sony to Hasselblad's picture": 2.001,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.673,
+   "after the look": 3.153,
+   "Sony to Hasselblad's picture": 3.701,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.274,
+   "after the look": 1.365,
+   "Sony to Hasselblad's picture": 2.082,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.687,
+   "after the look": 3.186,
+   "Sony to Hasselblad's picture": 3.748,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 3.643,
+   "after the look": 4.24,
+   "Sony to Hasselblad's picture": 4.799,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 4.212,
+   "after the look": 4.937,
+   "Sony to Hasselblad's picture": 5.466,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.366,
+   "after the look": 1.497,
+   "Sony to Hasselblad's picture": 2.21,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.33,
+   "after the look": 2.718,
+   "Sony to Hasselblad's picture": 3.36,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.14,
+   "after the look": 1.235,
+   "Sony to Hasselblad's picture": 1.974,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.717,
+   "after the look": 3.208,
+   "Sony to Hasselblad's picture": 3.76,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.224,
+   "after the look": 1.32,
+   "Sony to Hasselblad's picture": 2.065,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Blackbody",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.733,
+   "after the look": 3.242,
+   "Sony to Hasselblad's picture": 3.804,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.414,
+   "after the look": 1.547,
+   "Sony to Hasselblad's picture": 2.244,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.717,
+   "after the look": 3.193,
+   "Sony to Hasselblad's picture": 3.778,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.495,
+   "after the look": 1.619,
+   "Sony to Hasselblad's picture": 2.317,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.73,
+   "after the look": 3.215,
+   "Sony to Hasselblad's picture": 3.819,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 3.755,
+   "after the look": 4.346,
+   "Sony to Hasselblad's picture": 4.921,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 4.295,
+   "after the look": 5.023,
+   "Sony to Hasselblad's picture": 5.565,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.587,
+   "after the look": 1.746,
+   "Sony to Hasselblad's picture": 2.426,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.427,
+   "after the look": 2.823,
+   "Sony to Hasselblad's picture": 3.466,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.392,
+   "after the look": 1.533,
+   "Sony to Hasselblad's picture": 2.238,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.771,
+   "after the look": 3.266,
+   "Sony to Hasselblad's picture": 3.859,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.48,
+   "after the look": 1.616,
+   "Sony to Hasselblad's picture": 2.324,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "Daylight",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.789,
+   "after the look": 3.295,
+   "Sony to Hasselblad's picture": 3.899,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.315,
+   "after the look": 1.428,
+   "Sony to Hasselblad's picture": 1.763,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 3.035,
+   "after the look": 3.742,
+   "Sony to Hasselblad's picture": 3.992,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.959,
+   "after the look": 2.184,
+   "Sony to Hasselblad's picture": 2.529,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.473,
+   "after the look": 4.193,
+   "Sony to Hasselblad's picture": 4.415,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.362,
+   "after the look": 1.504,
+   "Sony to Hasselblad's picture": 1.932,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.61,
+   "after the look": 3.161,
+   "Sony to Hasselblad's picture": 3.471,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.056,
+   "after the look": 2.358,
+   "Sony to Hasselblad's picture": 2.725,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.147,
+   "after the look": 3.756,
+   "Sony to Hasselblad's picture": 4.049,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.405,
+   "after the look": 1.549,
+   "Sony to Hasselblad's picture": 1.883,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 3.101,
+   "after the look": 3.802,
+   "Sony to Hasselblad's picture": 4.05,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.063,
+   "after the look": 2.33,
+   "Sony to Hasselblad's picture": 2.725,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B2",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.553,
+   "after the look": 4.286,
+   "Sony to Hasselblad's picture": 4.541,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.164,
+   "after the look": 1.235,
+   "Sony to Hasselblad's picture": 1.54,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.93,
+   "after the look": 3.622,
+   "Sony to Hasselblad's picture": 3.852,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.907,
+   "after the look": 2.14,
+   "Sony to Hasselblad's picture": 2.432,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.437,
+   "after the look": 4.153,
+   "Sony to Hasselblad's picture": 4.356,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.195,
+   "after the look": 1.305,
+   "Sony to Hasselblad's picture": 1.696,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.493,
+   "after the look": 3.023,
+   "Sony to Hasselblad's picture": 3.32,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.006,
+   "after the look": 2.318,
+   "Sony to Hasselblad's picture": 2.688,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.114,
+   "after the look": 3.714,
+   "Sony to Hasselblad's picture": 3.992,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.24,
+   "after the look": 1.347,
+   "Sony to Hasselblad's picture": 1.629,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.985,
+   "after the look": 3.667,
+   "Sony to Hasselblad's picture": 3.902,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.004,
+   "after the look": 2.271,
+   "Sony to Hasselblad's picture": 2.615,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-B3",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.51,
+   "after the look": 4.235,
+   "Sony to Hasselblad's picture": 4.461,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.38,
+   "after the look": 1.509,
+   "Sony to Hasselblad's picture": 1.415,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.88,
+   "after the look": 3.624,
+   "Sony to Hasselblad's picture": 3.619,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.394,
+   "after the look": 2.75,
+   "Sony to Hasselblad's picture": 2.716,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.806,
+   "after the look": 4.604,
+   "Sony to Hasselblad's picture": 4.557,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.163,
+   "after the look": 1.314,
+   "Sony to Hasselblad's picture": 1.328,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.364,
+   "after the look": 2.939,
+   "Sony to Hasselblad's picture": 3.004,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.478,
+   "after the look": 2.91,
+   "Sony to Hasselblad's picture": 2.956,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.509,
+   "after the look": 4.204,
+   "Sony to Hasselblad's picture": 4.235,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.341,
+   "after the look": 1.462,
+   "Sony to Hasselblad's picture": 1.352,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.867,
+   "after the look": 3.584,
+   "Sony to Hasselblad's picture": 3.604,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.403,
+   "after the look": 2.765,
+   "Sony to Hasselblad's picture": 2.789,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-BH1",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.792,
+   "after the look": 4.561,
+   "Sony to Hasselblad's picture": 4.549,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.552,
+   "after the look": 1.677,
+   "Sony to Hasselblad's picture": 2.337,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.909,
+   "after the look": 3.356,
+   "Sony to Hasselblad's picture": 3.922,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.723,
+   "after the look": 1.827,
+   "Sony to Hasselblad's picture": 2.346,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.925,
+   "after the look": 3.412,
+   "Sony to Hasselblad's picture": 3.858,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.727,
+   "after the look": 1.899,
+   "Sony to Hasselblad's picture": 2.541,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.689,
+   "after the look": 3.057,
+   "Sony to Hasselblad's picture": 3.652,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.807,
+   "after the look": 1.909,
+   "Sony to Hasselblad's picture": 2.447,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.589,
+   "after the look": 2.937,
+   "Sony to Hasselblad's picture": 3.449,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.452,
+   "after the look": 1.566,
+   "Sony to Hasselblad's picture": 2.244,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.921,
+   "after the look": 3.378,
+   "Sony to Hasselblad's picture": 3.946,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.665,
+   "after the look": 1.75,
+   "Sony to Hasselblad's picture": 2.256,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "LED-V2",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 2.953,
+   "after the look": 3.445,
+   "Sony to Hasselblad's picture": 3.876,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 2.646,
+   "after the look": 3.038,
+   "Sony to Hasselblad's picture": 2.956,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 4.192,
+   "after the look": 5.262,
+   "Sony to Hasselblad's picture": 5.2,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 3.044,
+   "after the look": 3.357,
+   "Sony to Hasselblad's picture": 3.332,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 4.647,
+   "after the look": 5.679,
+   "Sony to Hasselblad's picture": 5.585,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 2.53,
+   "after the look": 2.895,
+   "Sony to Hasselblad's picture": 2.905,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 3.76,
+   "after the look": 4.673,
+   "Sony to Hasselblad's picture": 4.641,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 3.065,
+   "after the look": 3.435,
+   "Sony to Hasselblad's picture": 3.442,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 4.35,
+   "after the look": 5.261,
+   "Sony to Hasselblad's picture": 5.182,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 2.78,
+   "after the look": 3.197,
+   "Sony to Hasselblad's picture": 3.175,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 4.29,
+   "after the look": 5.368,
+   "Sony to Hasselblad's picture": 5.344,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 3.123,
+   "after the look": 3.452,
+   "Sony to Hasselblad's picture": 3.471,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL2",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 4.693,
+   "after the look": 5.728,
+   "Sony to Hasselblad's picture": 5.667,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.85,
+   "after the look": 2.01,
+   "Sony to Hasselblad's picture": 1.846,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 3.239,
+   "after the look": 4.16,
+   "Sony to Hasselblad's picture": 4.004,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.052,
+   "after the look": 2.195,
+   "Sony to Hasselblad's picture": 2.104,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.539,
+   "after the look": 4.407,
+   "Sony to Hasselblad's picture": 4.303,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.514,
+   "after the look": 1.655,
+   "Sony to Hasselblad's picture": 1.619,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 2.681,
+   "after the look": 3.415,
+   "Sony to Hasselblad's picture": 3.307,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 1.952,
+   "after the look": 2.153,
+   "Sony to Hasselblad's picture": 2.199,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "BabelColor",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.113,
+   "after the look": 3.833,
+   "Sony to Hasselblad's picture": 3.792,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "Ohta, adjusted",
+    "same greys",
+    "every patch"
+   ],
+   "before the look": 1.702,
+   "after the look": 1.833,
+   "Sony to Hasselblad's picture": 1.809,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "Ohta, adjusted",
+    "same greys",
+    "whole chart"
+   ],
+   "before the look": 3.106,
+   "after the look": 3.913,
+   "Sony to Hasselblad's picture": 3.866,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "Ohta, adjusted",
+    "same setting",
+    "every patch"
+   ],
+   "before the look": 2.004,
+   "after the look": 2.128,
+   "Sony to Hasselblad's picture": 2.134,
+   "Hasselblad to Hasselblad's picture": 1.094
+  },
+  {
+   "choice": [
+    "FL11",
+    "Ohta, adjusted",
+    "same setting",
+    "whole chart"
+   ],
+   "before the look": 3.418,
+   "after the look": 4.175,
+   "Sony to Hasselblad's picture": 4.143,
+   "Hasselblad to Hasselblad's picture": 1.094
+  }
+ ],
+ "patches": [
+  {
+   "name": "dark skin",
+   "at the limit of sRGB": false,
+   "before the look": 1.226,
+   "after the look": 1.416,
+   "Sony to Hasselblad's picture": 1.381,
+   "Hasselblad's picture": [
+    35.76,
+    20.4,
+    24.69
+   ],
+   "from the Sony": [
+    35.71,
+    19.17,
+    25.99
+   ],
+   "from the Hasselblad": [
+    35.72,
+    20.6,
+    24.86
+   ]
+  },
+  {
+   "name": "light skin",
+   "at the limit of sRGB": false,
+   "before the look": 0.337,
+   "after the look": 0.374,
+   "Sony to Hasselblad's picture": 0.28,
+   "Hasselblad's picture": [
+    70.54,
+    22.74,
+    31.36
+   ],
+   "from the Sony": [
+    70.6,
+    22.58,
+    30.74
+   ],
+   "from the Hasselblad": [
+    70.58,
+    23.27,
+    30.97
+   ]
+  },
+  {
+   "name": "blue sky",
+   "at the limit of sRGB": false,
+   "before the look": 0.519,
+   "after the look": 0.663,
+   "Sony to Hasselblad's picture": 1.104,
+   "Hasselblad's picture": [
+    48.52,
+    -5.02,
+    -15.03
+   ],
+   "from the Sony": [
+    48.85,
+    -4.22,
+    -13.72
+   ],
+   "from the Hasselblad": [
+    48.79,
+    -4.58,
+    -14.71
+   ]
+  },
+  {
+   "name": "foliage",
+   "at the limit of sRGB": false,
+   "before the look": 0.383,
+   "after the look": 0.469,
+   "Sony to Hasselblad's picture": 0.881,
+   "Hasselblad's picture": [
+    40.78,
+    -12.32,
+    33.58
+   ],
+   "from the Sony": [
+    40.83,
+    -11.03,
+    33.72
+   ],
+   "from the Hasselblad": [
+    40.8,
+    -11.69,
+    33.56
+   ]
+  },
+  {
+   "name": "blue flower",
+   "at the limit of sRGB": false,
+   "before the look": 1.266,
+   "after the look": 1.488,
+   "Sony to Hasselblad's picture": 1.267,
+   "Hasselblad's picture": [
+    55.65,
+    10.92,
+    -15.53
+   ],
+   "from the Sony": [
+    55.95,
+    9.57,
+    -15.56
+   ],
+   "from the Hasselblad": [
+    56.04,
+    10.36,
+    -14.06
+   ]
+  },
+  {
+   "name": "bluish green",
+   "at the limit of sRGB": false,
+   "before the look": 1.041,
+   "after the look": 1.309,
+   "Sony to Hasselblad's picture": 3.214,
+   "Hasselblad's picture": [
+    71.81,
+    -34.78,
+    13.5
+   ],
+   "from the Sony": [
+    71.94,
+    -27.2,
+    12.47
+   ],
+   "from the Hasselblad": [
+    71.83,
+    -29.98,
+    12.36
+   ]
+  },
+  {
+   "name": "orange",
+   "at the limit of sRGB": false,
+   "before the look": 1.036,
+   "after the look": 1.148,
+   "Sony to Hasselblad's picture": 1.004,
+   "Hasselblad's picture": [
+    67.2,
+    39.08,
+    70.01
+   ],
+   "from the Sony": [
+    67.57,
+    36.59,
+    67.98
+   ],
+   "from the Hasselblad": [
+    67.41,
+    38.95,
+    68.37
+   ]
+  },
+  {
+   "name": "purplish blue",
+   "at the limit of sRGB": false,
+   "before the look": 1.659,
+   "after the look": 2.228,
+   "Sony to Hasselblad's picture": 2.58,
+   "Hasselblad's picture": [
+    39.45,
+    9.3,
+    -41.12
+   ],
+   "from the Sony": [
+    39.16,
+    9.02,
+    -46.25
+   ],
+   "from the Hasselblad": [
+    39.5,
+    8.64,
+    -40.95
+   ]
+  },
+  {
+   "name": "moderate red",
+   "at the limit of sRGB": false,
+   "before the look": 1.113,
+   "after the look": 1.261,
+   "Sony to Hasselblad's picture": 1.333,
+   "Hasselblad's picture": [
+    54.96,
+    59.81,
+    34.24
+   ],
+   "from the Sony": [
+    54.78,
+    55.2,
+    32.79
+   ],
+   "from the Hasselblad": [
+    54.52,
+    59.36,
+    35.44
+   ]
+  },
+  {
+   "name": "purple",
+   "at the limit of sRGB": false,
+   "before the look": 3.063,
+   "after the look": 3.126,
+   "Sony to Hasselblad's picture": 3.658,
+   "Hasselblad's picture": [
+    26.45,
+    26.66,
+    -15.74
+   ],
+   "from the Sony": [
+    26.42,
+    19.55,
+    -14.59
+   ],
+   "from the Hasselblad": [
+    26.53,
+    25.19,
+    -14.52
+   ]
+  },
+  {
+   "name": "yellow green",
+   "at the limit of sRGB": false,
+   "before the look": 0.704,
+   "after the look": 0.763,
+   "Sony to Hasselblad's picture": 0.41,
+   "Hasselblad's picture": [
+    78.42,
+    -18.51,
+    69.67
+   ],
+   "from the Sony": [
+    78.27,
+    -18.5,
+    71.17
+   ],
+   "from the Hasselblad": [
+    78.21,
+    -19.92,
+    70.92
+   ]
+  },
+  {
+   "name": "orange yellow",
+   "at the limit of sRGB": false,
+   "before the look": 1.627,
+   "after the look": 1.85,
+   "Sony to Hasselblad's picture": 0.123,
+   "Hasselblad's picture": [
+    75.05,
+    17.89,
+    75.24
+   ],
+   "from the Sony": [
+    75.14,
+    17.84,
+    74.81
+   ],
+   "from the Hasselblad": [
+    74.81,
+    20.97,
+    74.74
+   ]
+  },
+  {
+   "name": "blue",
+   "at the limit of sRGB": false,
+   "before the look": 0.558,
+   "after the look": 0.826,
+   "Sony to Hasselblad's picture": 1.854,
+   "Hasselblad's picture": [
+    22.15,
+    16.57,
+    -49.11
+   ],
+   "from the Sony": [
+    21.37,
+    16.41,
+    -52.6
+   ],
+   "from the Hasselblad": [
+    21.36,
+    13.91,
+    -49.82
+   ]
+  },
+  {
+   "name": "green",
+   "at the limit of sRGB": false,
+   "before the look": 1.064,
+   "after the look": 1.155,
+   "Sony to Hasselblad's picture": 2.612,
+   "Hasselblad's picture": [
+    59.07,
+    -43.01,
+    48.13
+   ],
+   "from the Sony": [
+    59.19,
+    -35.81,
+    46.66
+   ],
+   "from the Hasselblad": [
+    59.19,
+    -39.05,
+    47.95
+   ]
+  },
+  {
+   "name": "red",
+   "at the limit of sRGB": false,
+   "before the look": 1.615,
+   "after the look": 1.797,
+   "Sony to Hasselblad's picture": 2.745,
+   "Hasselblad's picture": [
+    43.18,
+    61.47,
+    40.67
+   ],
+   "from the Sony": [
+    43.26,
+    52.87,
+    38.89
+   ],
+   "from the Hasselblad": [
+    43.24,
+    57.41,
+    38.73
+   ]
+  },
+  {
+   "name": "yellow",
+   "at the limit of sRGB": true,
+   "before the look": 0.506,
+   "after the look": 0.655,
+   "Sony to Hasselblad's picture": 2.087,
+   "Hasselblad's picture": [
+    84.71,
+    1.22,
+    83.88
+   ],
+   "from the Sony": [
+    84.66,
+    4.56,
+    80.6
+   ],
+   "from the Hasselblad": [
+    84.55,
+    5.44,
+    82.83
+   ]
+  },
+  {
+   "name": "magenta",
+   "at the limit of sRGB": false,
+   "before the look": 1.864,
+   "after the look": 2.146,
+   "Sony to Hasselblad's picture": 1.736,
+   "Hasselblad's picture": [
+    52.59,
+    59.14,
+    -3.7
+   ],
+   "from the Sony": [
+    52.36,
+    53.23,
+    -4.29
+   ],
+   "from the Hasselblad": [
+    52.43,
+    57.14,
+    -0.51
+   ]
+  },
+  {
+   "name": "cyan",
+   "at the limit of sRGB": false,
+   "before the look": 4.082,
+   "after the look": 3.023,
+   "Sony to Hasselblad's picture": 3.47,
+   "Hasselblad's picture": [
+    55.84,
+    -26.82,
+    -16.46
+   ],
+   "from the Sony": [
+    56.91,
+    -27.9,
+    -22.96
+   ],
+   "from the Hasselblad": [
+    56.02,
+    -24.7,
+    -17.14
+   ]
+  },
+  {
+   "name": "white 9.5 (.05 D)",
+   "at the limit of sRGB": false,
+   "Hasselblad's picture": [
+    91.22,
+    0.24,
+    11.29
+   ],
+   "from the Sony": [
+    91.17,
+    0.83,
+    12.64
+   ],
+   "from the Hasselblad": [
+    91.16,
+    1.34,
+    11.07
+   ]
+  },
+  {
+   "name": "neutral 8 (.23 D)",
+   "at the limit of sRGB": false,
+   "Hasselblad's picture": [
+    81.87,
+    0.62,
+    13.64
+   ],
+   "from the Sony": [
+    81.85,
+    1.16,
+    13.55
+   ],
+   "from the Hasselblad": [
+    81.85,
+    0.99,
+    13.11
+   ]
+  },
+  {
+   "name": "neutral 6.5 (.44 D)",
+   "at the limit of sRGB": false,
+   "Hasselblad's picture": [
+    68.21,
+    1.22,
+    15.17
+   ],
+   "from the Sony": [
+    68.37,
+    1.12,
+    14.23
+   ],
+   "from the Hasselblad": [
+    68.37,
+    1.25,
+    14.59
+   ]
+  },
+  {
+   "name": "neutral 5 (.70 D)",
+   "at the limit of sRGB": false,
+   "Hasselblad's picture": [
+    48.87,
+    1.76,
+    13.19
+   ],
+   "from the Sony": [
+    49.02,
+    1.54,
+    12.4
+   ],
+   "from the Hasselblad": [
+    49.03,
+    1.86,
+    13.06
+   ]
+  },
+  {
+   "name": "neutral 3.5 (1.05 D)",
+   "at the limit of sRGB": false,
+   "Hasselblad's picture": [
+    29.67,
+    1.04,
+    8.75
+   ],
+   "from the Sony": [
+    29.72,
+    0.74,
+    8.49
+   ],
+   "from the Hasselblad": [
+    29.75,
+    1.11,
+    8.74
+   ]
+  },
+  {
+   "name": "black 2 (1.5 D)",
+   "at the limit of sRGB": false,
+   "Hasselblad's picture": [
+    9.75,
+    0.66,
+    4.13
+   ],
+   "from the Sony": [
+    9.57,
+    0.62,
+    4.13
+   ],
+   "from the Hasselblad": [
+    9.59,
+    0.81,
+    4.29
+   ]
+  }
+ ]
+}
