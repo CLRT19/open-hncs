@@ -1,25 +1,26 @@
 # Photos
 
-Thank you to everyone who shared a raw photo. Each name links to the original post on [discuss.pixls.us](https://discuss.pixls.us),
-where the photographer offers the raw file.
+Thank you to everyone who shared a raw photo. Their names link to the original posts on [discuss.pixls.us](https://discuss.pixls.us),
+where the photographers offer the raw files.
 
-| Photo | Photographer | Sony camera | Licence |
-|---|---|---|---|
-| [holly.jpg](images/holly.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | This project |
-| [chrysanthemum-hncs.jpg](images/chrysanthemum-hncs.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | This project |
-| [chrysanthemum-sony.jpg](images/chrysanthemum-sony.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | This project |
-| [sunrise-hncs.jpg](images/sunrise-hncs.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | This project |
-| [sunrise-sony.jpg](images/sunrise-sony.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | This project |
-| [holly-snowfall.jpg](images/holly-snowfall.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | This project |
-| [mountain-lake.jpg](images/mountain-lake.jpg) | [AdamFromCanada](https://discuss.pixls.us/t/had-to-share-this-because/46888) | a6300 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [misty-mountains.jpg](images/misty-mountains.jpg) | [AdamFromCanada](https://discuss.pixls.us/t/good-damn-morning/63477) | A7R | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [iguazu-falls.jpg](images/iguazu-falls.jpg) | [micharambou](https://discuss.pixls.us/t/playraw-cataratas-de-iguazu/39527) | A7 III | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [lake-district.jpg](images/lake-district.jpg) | [Pberg](https://discuss.pixls.us/t/lakeland-landscape-in-dry-summer/60058) | A7R IIIA | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [irish-waterfall.jpg](images/irish-waterfall.jpg) | [FinDale](https://discuss.pixls.us/t/waterfall-edit-on-a-cloudy-day/55822) | RX10 IV | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [fern.jpg](images/fern.jpg) | [bestman8](https://discuss.pixls.us/t/fern-focus-bracketed/57350) | A7 III | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Photo | Files | Photographer | Sony camera | Picture style | Licence |
+|---|---|---|---|---|---|
+| Chrysanthemum | [HNCS](images/chrysanthemum-hncs.jpg), [camera](images/chrysanthemum-sony.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | Standard | This project |
+| Sunrise | [HNCS](images/sunrise-hncs.jpg), [camera](images/sunrise-sony.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | Standard | This project |
+| Holly in snow | [HNCS](images/holly-hncs.jpg), [camera](images/holly-sony.jpg), [wide](images/holly.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | Standard | This project |
+| Mountain lake | [HNCS](images/mountain-lake-hncs.jpg), [camera](images/mountain-lake-sony.jpg) | [AdamFromCanada](https://discuss.pixls.us/t/had-to-share-this-because/46888) | a6300 | Standard | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Iguazú Falls | [HNCS](images/iguazu-falls-hncs.jpg), [camera](images/iguazu-falls-sony.jpg) | [micharambou](https://discuss.pixls.us/t/playraw-cataratas-de-iguazu/39527) | A7 III | Landscape | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Lake District | [HNCS](images/lake-district-hncs.jpg), [camera](images/lake-district-sony.jpg) | [Pberg](https://discuss.pixls.us/t/lakeland-landscape-in-dry-summer/60058) | A7R IIIA | Vivid | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Misty mountains | [HNCS](images/misty-mountains-hncs.jpg), [camera](images/misty-mountains-sony.jpg) | [AdamFromCanada](https://discuss.pixls.us/t/good-damn-morning/63477) | A7R | Neutral | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Waterfall in Ireland | [HNCS](images/irish-waterfall-hncs.jpg), [camera](images/irish-waterfall-sony.jpg) | [FinDale](https://discuss.pixls.us/t/waterfall-edit-on-a-cloudy-day/55822) | RX10 IV | Neutral | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Fern | [HNCS](images/fern-hncs.jpg), [camera](images/fern-sony.jpg) | [bestman8](https://discuss.pixls.us/t/fern-focus-bracketed/57350) | A7 III | Standard | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Holly in falling snow | [HNCS](images/holly-snowfall-hncs.jpg), [camera](images/holly-snowfall-sony.jpg) | [CLRT19](https://github.com/CLRT19) | A7R III | Standard | This project |
 
-**What we changed.** We developed each raw file with the HNCS X2D II look, then cropped and resized it. The two photos ending
-in `-sony` are the camera's own JPEG, cropped and resized.
+**Before and after.** "HNCS" is the raw file developed with the HNCS X2D II look. "Camera" is the JPEG the camera made at the same
+moment, in the picture style the photographer had chosen. *Landscape* and *Vivid* are stronger than Sony's standard colour, and
+*Neutral* is weaker, so part of the difference in those photos comes from the style.
+
+**What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else.
 
 **Using them.** The MIT licence covers the code, not the photos. Our versions of the CC BY-SA photos are shared under that same
 licence: you may use them if you credit the photographer and keep the licence.
