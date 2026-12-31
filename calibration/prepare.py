@@ -3,8 +3,8 @@
     python -m calibration.prepare --fetch    # download the official samples first, about 1.5 GB
     python -m calibration.prepare
 
-Put raws in data/x1d/, data/x2d/ (X2D II) or data/x2d100c/. The target is the preview embedded
-in each raw, because that is what the camera or Phocus rendered. The JPEGs published next to the
+Put raws in data/x1d/, data/x2d/ (X2D II), data/x2d100c/ or data/cfv100c/. The target is the preview
+embedded in each raw, because that is what the camera or Phocus rendered. The JPEGs published next to the
 official samples are not used: 9 of 13 were made in Photoshop or Lightroom and show Adobe's
 colour instead.
 """
@@ -38,6 +38,7 @@ BODIES = {
     "x1d": ("Hasselblad X1D-50", "x1d"),
     "x2d": ("Hasselblad 100-22-Coated6", "x2d"),
     "x2d100c": ("Hasselblad 100-20-Coated6", "x2d"),
+    "cfv100c": ("Hasselblad 100-20-Coated6", "x2d"),
 }
 LONG_SIDE, BLOCK = 1080, 6  # register at 1080 pixels, then average 6 x 6 blocks
 Image.MAX_IMAGE_PIXELS = None

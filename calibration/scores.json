@@ -1,151 +1,286 @@
 {
  "fixed tone": {
+  "cfv100c-2025-02-09": {
+   "body": "cfv100c",
+   "matched": 0.7951,
+   "exposure": 1.5791
+  },
+  "cfv100c-2025-02-16": {
+   "body": "cfv100c",
+   "matched": 0.5655,
+   "exposure": 2.2756
+  },
+  "cfv100c-2025-02-19": {
+   "body": "cfv100c",
+   "matched": 0.5807,
+   "exposure": 1.8817
+  },
+  "cfv100c-2025-03-03": {
+   "body": "cfv100c",
+   "matched": 0.9759,
+   "exposure": 1.6557
+  },
+  "cfv100c-2025-03-04": {
+   "body": "cfv100c",
+   "matched": 0.3907,
+   "exposure": 1.5179
+  },
+  "cfv100c-2025-03-14": {
+   "body": "cfv100c",
+   "matched": 0.5866,
+   "exposure": 1.851
+  },
+  "cfv100c-2025-03-17": {
+   "body": "cfv100c",
+   "matched": 0.4566,
+   "exposure": 1.0685
+  },
+  "cfv100c-2025-04-13": {
+   "body": "cfv100c",
+   "matched": 0.6562,
+   "exposure": 1.2999
+  },
+  "cfv100c-2025-04-14": {
+   "body": "cfv100c",
+   "matched": 0.9069,
+   "exposure": 2.2341
+  },
+  "cfv100c-2025-04-19": {
+   "body": "cfv100c",
+   "matched": 0.6106,
+   "exposure": 1.9467
+  },
+  "cfv100c-2025-06-14": {
+   "body": "cfv100c",
+   "matched": 0.5848,
+   "exposure": 1.6129
+  },
+  "cfv100c-2025-06-17": {
+   "body": "cfv100c",
+   "matched": 0.6187,
+   "exposure": 2.2707
+  },
+  "cfv100c-2025-06-19": {
+   "body": "cfv100c",
+   "matched": 0.4411,
+   "exposure": 1.5999
+  },
+  "cfv100c-2025-06-23": {
+   "body": "cfv100c",
+   "matched": 0.453,
+   "exposure": 1.7493
+  },
+  "cfv100c-2025-07-06": {
+   "body": "cfv100c",
+   "matched": 0.5775,
+   "exposure": 1.4828
+  },
+  "cfv100c-2025-07-12": {
+   "body": "cfv100c",
+   "matched": 0.6138,
+   "exposure": 1.8231
+  },
   "x1d-00378": {
    "body": "x1d",
-   "matched": 1.6583,
-   "exposure": 2.3896
+   "matched": 1.5404,
+   "exposure": 2.272
   },
   "x1d-B0000994": {
    "body": "x1d",
-   "matched": 0.5826,
-   "exposure": 1.6237
+   "matched": 0.6132,
+   "exposure": 1.73
   },
   "x1d-B0001395": {
    "body": "x1d",
-   "matched": 2.1454,
-   "exposure": 3.4982
+   "matched": 2.1279,
+   "exposure": 3.4219
   },
   "x1d-RawDB_X1DII_ISO100": {
    "body": "x1d",
-   "matched": 1.0265,
-   "exposure": 2.1691
+   "matched": 0.8832,
+   "exposure": 2.2557
   },
   "x1d-RawDB_X1D_ISO1600": {
    "body": "x1d",
-   "matched": 2.1934,
-   "exposure": 2.4567
+   "matched": 2.0033,
+   "exposure": 2.3361
+  },
+  "x1d-artist-2022-07-21": {
+   "body": "x1d",
+   "matched": 1.5633,
+   "exposure": 2.3878
+  },
+  "x1d-artist-2022-07-22": {
+   "body": "x1d",
+   "matched": 2.3726,
+   "exposure": 3.0406
+  },
+  "x1d-artist-2022-07-25": {
+   "body": "x1d",
+   "matched": 0.8626,
+   "exposure": 1.5368
+  },
+  "x1d-cooper-2020-08-18": {
+   "body": "x1d",
+   "matched": 0.9255,
+   "exposure": 3.2073
+  },
+  "x1d-cooper-2020-08-21": {
+   "body": "x1d",
+   "matched": 1.0968,
+   "exposure": 3.9293
+  },
+  "x1d-cooper-2020-08-23": {
+   "body": "x1d",
+   "matched": 1.6935,
+   "exposure": 4.1757
+  },
+  "x1d-fotopolis-2017-01-11": {
+   "body": "x1d",
+   "matched": 0.9066,
+   "exposure": 1.1936
   },
   "x1d-x1d-II-sample-01": {
    "body": "x1d",
-   "matched": 0.6354,
-   "exposure": 1.3357
+   "matched": 0.5907,
+   "exposure": 1.4483
   },
   "x1d-x1d-II-sample-02": {
    "body": "x1d",
-   "matched": 1.369,
-   "exposure": 3.32
+   "matched": 1.3899,
+   "exposure": 3.3844
   },
   "x1d-x1d-II-sample-06": {
    "body": "x1d",
-   "matched": 0.5237,
-   "exposure": 2.7544
+   "matched": 0.5455,
+   "exposure": 2.9294
   },
   "x1d-x1d-II-sample-09": {
    "body": "x1d",
-   "matched": 1.6704,
-   "exposure": 3.2073
+   "matched": 1.6551,
+   "exposure": 3.2798
   },
   "x1d-x1d-xcd45-01": {
    "body": "x1d",
-   "matched": 1.4777,
-   "exposure": 4.0953
+   "matched": 1.4614,
+   "exposure": 3.8525
   },
   "x1d-x1d-xcd45-03": {
    "body": "x1d",
-   "matched": 0.7401,
-   "exposure": 1.5464
+   "matched": 0.6862,
+   "exposure": 1.517
   },
   "x1d-x1d-xcd45-04": {
    "body": "x1d",
-   "matched": 0.6654,
-   "exposure": 1.7726
+   "matched": 0.5971,
+   "exposure": 1.8217
   },
   "x2d-B0005227": {
    "body": "x2d",
-   "matched": 2.1246,
-   "exposure": 3.1078
+   "matched": 1.9796,
+   "exposure": 3.017
   },
   "x2d-B0005493": {
    "body": "x2d",
-   "matched": 1.2217,
-   "exposure": 2.2683
+   "matched": 1.1409,
+   "exposure": 2.159
   },
   "x2d-B0005534": {
    "body": "x2d",
-   "matched": 1.0255,
-   "exposure": 1.61
+   "matched": 1.0606,
+   "exposure": 1.6545
   },
   "x2d-B0005784": {
    "body": "x2d",
-   "matched": 0.8577,
-   "exposure": 1.3668
+   "matched": 0.8731,
+   "exposure": 1.4303
   },
   "x2d-chart": {
    "body": "x2d",
-   "matched": 2.318,
-   "exposure": 2.5077
+   "matched": 2.2033,
+   "exposure": 2.4613
   },
   "x2d-sunset-portrait": {
    "body": "x2d",
-   "matched": 0.9044,
-   "exposure": 1.4166
+   "matched": 0.8941,
+   "exposure": 1.389
+  },
+  "x2d100c-artist-2023-08-11": {
+   "body": "x2d100c",
+   "matched": 0.5468,
+   "exposure": 1.336
   },
   "x2d100c-backyard": {
    "body": "x2d100c",
-   "matched": 0.931,
-   "exposure": 2.7684
+   "matched": 0.7692,
+   "exposure": 2.7141
+  },
+  "x2d100c-koso-2023-03-31": {
+   "body": "x2d100c",
+   "matched": 0.4931,
+   "exposure": 1.2888
+  },
+  "x2d100c-milky-way": {
+   "body": "x2d100c",
+   "matched": 0.2738,
+   "exposure": 0.4776
+  },
+  "x2d100c-sandoval-2026-09-27": {
+   "body": "x2d100c",
+   "matched": 0.4484,
+   "exposure": 1.1059
   },
   "x2d100c-studio-a": {
    "body": "x2d100c",
-   "matched": 0.521,
-   "exposure": 1.0372
+   "matched": 0.4916,
+   "exposure": 0.9983
   },
   "x2d100c-studio-b": {
    "body": "x2d100c",
-   "matched": 0.4928,
-   "exposure": 1.019
+   "matched": 0.4269,
+   "exposure": 1.0242
   }
  },
  "adaptive tone": {
   "x2d-B0000044": {
    "body": "x2d",
-   "matched": 1.5429,
-   "exposure": 2.8185
+   "matched": 1.5089,
+   "exposure": 2.7405
   },
   "x2d-B0000125": {
    "body": "x2d",
-   "matched": 3.2571,
-   "exposure": 3.6475
+   "matched": 3.2295,
+   "exposure": 3.714
   },
   "x2d-B0000239": {
    "body": "x2d",
-   "matched": 2.2196,
-   "exposure": 2.6331
+   "matched": 2.2012,
+   "exposure": 2.6773
   },
   "x2d-B0000241": {
    "body": "x2d",
-   "matched": 2.8669,
-   "exposure": 3.2407
+   "matched": 2.7618,
+   "exposure": 3.1863
   },
   "x2d-B0000251": {
    "body": "x2d",
-   "matched": 2.4206,
-   "exposure": 2.5268
+   "matched": 2.431,
+   "exposure": 2.5351
   },
   "x2d-burano": {
    "body": "x2d",
-   "matched": 3.0219,
-   "exposure": 3.4674
+   "matched": 3.0272,
+   "exposure": 3.4975
   },
   "x2d-grand-canal": {
    "body": "x2d",
-   "matched": 2.1018,
-   "exposure": 3.1532
+   "matched": 2.0012,
+   "exposure": 3.0601
   },
   "x2d-sunset-portrait": {
    "body": "x2d",
-   "matched": 2.5897,
-   "exposure": 2.9461
+   "matched": 2.5783,
+   "exposure": 2.9183
   }
  }
 }

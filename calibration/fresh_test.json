@@ -1,0 +1,415 @@
+{
+ "about": "Shoots found after every choice was made, scored once with the look of commit b8b5075, which had never seen them.",
+ "raws": 51,
+ "HNCS": {
+  "cfv100c-2025-02-09": {
+   "body": "cfv100c",
+   "matched": 0.8748,
+   "exposure": 1.5856
+  },
+  "cfv100c-2025-02-16": {
+   "body": "cfv100c",
+   "matched": 0.6388,
+   "exposure": 2.3862
+  },
+  "cfv100c-2025-02-19": {
+   "body": "cfv100c",
+   "matched": 0.7224,
+   "exposure": 2.0444
+  },
+  "cfv100c-2025-03-03": {
+   "body": "cfv100c",
+   "matched": 1.1573,
+   "exposure": 1.9431
+  },
+  "cfv100c-2025-03-04": {
+   "body": "cfv100c",
+   "matched": 0.4991,
+   "exposure": 1.64
+  },
+  "cfv100c-2025-03-14": {
+   "body": "cfv100c",
+   "matched": 0.6175,
+   "exposure": 1.9143
+  },
+  "cfv100c-2025-03-17": {
+   "body": "cfv100c",
+   "matched": 0.515,
+   "exposure": 1.1292
+  },
+  "cfv100c-2025-04-13": {
+   "body": "cfv100c",
+   "matched": 0.5714,
+   "exposure": 0.9222
+  },
+  "cfv100c-2025-04-14": {
+   "body": "cfv100c",
+   "matched": 0.9547,
+   "exposure": 2.3645
+  },
+  "cfv100c-2025-04-19": {
+   "body": "cfv100c",
+   "matched": 0.7029,
+   "exposure": 2.0394
+  },
+  "cfv100c-2025-06-14": {
+   "body": "cfv100c",
+   "matched": 0.6658,
+   "exposure": 1.6776
+  },
+  "cfv100c-2025-06-17": {
+   "body": "cfv100c",
+   "matched": 0.7475,
+   "exposure": 2.4067
+  },
+  "cfv100c-2025-06-19": {
+   "body": "cfv100c",
+   "matched": 0.5521,
+   "exposure": 1.7547
+  },
+  "cfv100c-2025-06-23": {
+   "body": "cfv100c",
+   "matched": 0.522,
+   "exposure": 1.892
+  },
+  "cfv100c-2025-07-06": {
+   "body": "cfv100c",
+   "matched": 0.6578,
+   "exposure": 1.5619
+  },
+  "cfv100c-2025-07-12": {
+   "body": "cfv100c",
+   "matched": 0.7306,
+   "exposure": 1.9124
+  },
+  "x1d-artist-2022-07-21": {
+   "body": "x1d",
+   "matched": 1.6505,
+   "exposure": 2.4483
+  },
+  "x1d-artist-2022-07-22": {
+   "body": "x1d",
+   "matched": 2.4894,
+   "exposure": 3.2172
+  },
+  "x1d-artist-2022-07-25": {
+   "body": "x1d",
+   "matched": 0.8746,
+   "exposure": 1.3596
+  },
+  "x1d-cooper-2020-08-18": {
+   "body": "x1d",
+   "matched": 0.9655,
+   "exposure": 3.1274
+  },
+  "x1d-cooper-2020-08-21": {
+   "body": "x1d",
+   "matched": 1.0949,
+   "exposure": 3.9895
+  },
+  "x1d-cooper-2020-08-23": {
+   "body": "x1d",
+   "matched": 1.5845,
+   "exposure": 4.2035
+  },
+  "x1d-fotopolis-2017-01-11": {
+   "body": "x1d",
+   "matched": 0.8737,
+   "exposure": 1.1591
+  },
+  "x2d100c-artist-2023-08-11": {
+   "body": "x2d100c",
+   "matched": 0.6275,
+   "exposure": 1.4054
+  },
+  "x2d100c-koso-2023-03-31": {
+   "body": "x2d100c",
+   "matched": 0.5459,
+   "exposure": 1.5226
+  },
+  "x2d100c-milky-way": {
+   "body": "x2d100c",
+   "matched": 0.2573,
+   "exposure": 0.4231
+  },
+  "x2d100c-sandoval-2026-09-27": {
+   "body": "x2d100c",
+   "matched": 0.5951,
+   "exposure": 1.1522
+  }
+ },
+ "X1D II LUT": {
+  "cfv100c-2025-02-09": {
+   "body": "cfv100c",
+   "matched": 1.6551,
+   "exposure": 2.1591
+  },
+  "cfv100c-2025-02-16": {
+   "body": "cfv100c",
+   "matched": 1.085,
+   "exposure": 2.6904
+  },
+  "cfv100c-2025-02-19": {
+   "body": "cfv100c",
+   "matched": 1.4222,
+   "exposure": 2.3628
+  },
+  "cfv100c-2025-03-03": {
+   "body": "cfv100c",
+   "matched": 2.0966,
+   "exposure": 2.4373
+  },
+  "cfv100c-2025-03-04": {
+   "body": "cfv100c",
+   "matched": 1.2752,
+   "exposure": 1.7772
+  },
+  "cfv100c-2025-03-14": {
+   "body": "cfv100c",
+   "matched": 1.0944,
+   "exposure": 2.1964
+  },
+  "cfv100c-2025-03-17": {
+   "body": "cfv100c",
+   "matched": 1.0993,
+   "exposure": 1.4122
+  },
+  "cfv100c-2025-04-13": {
+   "body": "cfv100c",
+   "matched": 1.041,
+   "exposure": 1.244
+  },
+  "cfv100c-2025-04-14": {
+   "body": "cfv100c",
+   "matched": 1.6156,
+   "exposure": 2.6835
+  },
+  "cfv100c-2025-04-19": {
+   "body": "cfv100c",
+   "matched": 1.1703,
+   "exposure": 2.2865
+  },
+  "cfv100c-2025-06-14": {
+   "body": "cfv100c",
+   "matched": 1.241,
+   "exposure": 2.0668
+  },
+  "cfv100c-2025-06-17": {
+   "body": "cfv100c",
+   "matched": 1.4336,
+   "exposure": 2.946
+  },
+  "cfv100c-2025-06-19": {
+   "body": "cfv100c",
+   "matched": 1.0471,
+   "exposure": 2.0075
+  },
+  "cfv100c-2025-06-23": {
+   "body": "cfv100c",
+   "matched": 1.309,
+   "exposure": 2.4142
+  },
+  "cfv100c-2025-07-06": {
+   "body": "cfv100c",
+   "matched": 1.3096,
+   "exposure": 1.9723
+  },
+  "cfv100c-2025-07-12": {
+   "body": "cfv100c",
+   "matched": 1.289,
+   "exposure": 2.2584
+  },
+  "x1d-artist-2022-07-21": {
+   "body": "x1d",
+   "matched": 2.3895,
+   "exposure": 2.8738
+  },
+  "x1d-artist-2022-07-22": {
+   "body": "x1d",
+   "matched": 3.3755,
+   "exposure": 3.851
+  },
+  "x1d-artist-2022-07-25": {
+   "body": "x1d",
+   "matched": 1.504,
+   "exposure": 2.0244
+  },
+  "x1d-cooper-2020-08-18": {
+   "body": "x1d",
+   "matched": 1.5682,
+   "exposure": 3.265
+  },
+  "x1d-cooper-2020-08-21": {
+   "body": "x1d",
+   "matched": 1.6608,
+   "exposure": 4.232
+  },
+  "x1d-cooper-2020-08-23": {
+   "body": "x1d",
+   "matched": 2.0769,
+   "exposure": 4.3366
+  },
+  "x1d-fotopolis-2017-01-11": {
+   "body": "x1d",
+   "matched": 1.3941,
+   "exposure": 1.6638
+  },
+  "x2d100c-artist-2023-08-11": {
+   "body": "x2d100c",
+   "matched": 1.1592,
+   "exposure": 2.0306
+  },
+  "x2d100c-koso-2023-03-31": {
+   "body": "x2d100c",
+   "matched": 1.0617,
+   "exposure": 1.7368
+  },
+  "x2d100c-milky-way": {
+   "body": "x2d100c",
+   "matched": 0.2461,
+   "exposure": 0.3912
+  },
+  "x2d100c-sandoval-2026-09-27": {
+   "body": "x2d100c",
+   "matched": 1.2197,
+   "exposure": 1.7409
+  }
+ },
+ "Portrait LUT": {
+  "cfv100c-2025-02-09": {
+   "body": "cfv100c",
+   "matched": 2.1412,
+   "exposure": 2.6226
+  },
+  "cfv100c-2025-02-16": {
+   "body": "cfv100c",
+   "matched": 1.5683,
+   "exposure": 3.2122
+  },
+  "cfv100c-2025-02-19": {
+   "body": "cfv100c",
+   "matched": 2.3559,
+   "exposure": 3.3243
+  },
+  "cfv100c-2025-03-03": {
+   "body": "cfv100c",
+   "matched": 3.0252,
+   "exposure": 3.8603
+  },
+  "cfv100c-2025-03-04": {
+   "body": "cfv100c",
+   "matched": 1.8335,
+   "exposure": 3.1267
+  },
+  "cfv100c-2025-03-14": {
+   "body": "cfv100c",
+   "matched": 1.7171,
+   "exposure": 2.2942
+  },
+  "cfv100c-2025-03-17": {
+   "body": "cfv100c",
+   "matched": 1.8689,
+   "exposure": 2.1342
+  },
+  "cfv100c-2025-04-13": {
+   "body": "cfv100c",
+   "matched": 1.4298,
+   "exposure": 1.9311
+  },
+  "cfv100c-2025-04-14": {
+   "body": "cfv100c",
+   "matched": 1.9904,
+   "exposure": 3.2915
+  },
+  "cfv100c-2025-04-19": {
+   "body": "cfv100c",
+   "matched": 1.8788,
+   "exposure": 2.7132
+  },
+  "cfv100c-2025-06-14": {
+   "body": "cfv100c",
+   "matched": 2.1232,
+   "exposure": 2.6401
+  },
+  "cfv100c-2025-06-17": {
+   "body": "cfv100c",
+   "matched": 2.1544,
+   "exposure": 3.5441
+  },
+  "cfv100c-2025-06-19": {
+   "body": "cfv100c",
+   "matched": 1.8298,
+   "exposure": 2.9378
+  },
+  "cfv100c-2025-06-23": {
+   "body": "cfv100c",
+   "matched": 2.4795,
+   "exposure": 3.5141
+  },
+  "cfv100c-2025-07-06": {
+   "body": "cfv100c",
+   "matched": 2.2081,
+   "exposure": 2.7685
+  },
+  "cfv100c-2025-07-12": {
+   "body": "cfv100c",
+   "matched": 1.9266,
+   "exposure": 2.8553
+  },
+  "x1d-artist-2022-07-21": {
+   "body": "x1d",
+   "matched": 2.8609,
+   "exposure": 3.5385
+  },
+  "x1d-artist-2022-07-22": {
+   "body": "x1d",
+   "matched": 3.9316,
+   "exposure": 4.4681
+  },
+  "x1d-artist-2022-07-25": {
+   "body": "x1d",
+   "matched": 2.0325,
+   "exposure": 2.3341
+  },
+  "x1d-cooper-2020-08-18": {
+   "body": "x1d",
+   "matched": 2.0515,
+   "exposure": 3.4508
+  },
+  "x1d-cooper-2020-08-21": {
+   "body": "x1d",
+   "matched": 1.925,
+   "exposure": 4.387
+  },
+  "x1d-cooper-2020-08-23": {
+   "body": "x1d",
+   "matched": 2.5404,
+   "exposure": 4.859
+  },
+  "x1d-fotopolis-2017-01-11": {
+   "body": "x1d",
+   "matched": 2.1062,
+   "exposure": 2.6292
+  },
+  "x2d100c-artist-2023-08-11": {
+   "body": "x2d100c",
+   "matched": 1.9349,
+   "exposure": 2.6405
+  },
+  "x2d100c-koso-2023-03-31": {
+   "body": "x2d100c",
+   "matched": 1.6897,
+   "exposure": 2.3596
+  },
+  "x2d100c-milky-way": {
+   "body": "x2d100c",
+   "matched": 0.4351,
+   "exposure": 0.6128
+  },
+  "x2d100c-sandoval-2026-09-27": {
+   "body": "x2d100c",
+   "matched": 2.1979,
+   "exposure": 2.4786
+  }
+ }
+}

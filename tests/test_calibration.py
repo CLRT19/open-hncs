@@ -102,6 +102,18 @@ class ScoresTest(unittest.TestCase):
         table = re.findall(r"^\|[^|]+\| (\d+) \| (\d+\.\d+) \|", text, re.M)
         self.assertEqual(sorted(table), sorted((str(len(values)), f"{np.mean(values):.2f}") for values in expected))
 
+    def test_documentation_quotes_the_fresh_test(self):
+        with open(os.path.join(os.path.dirname(evaluate.SCORES), "fresh_test.json"), encoding="utf-8") as file:
+            fresh = json.load(file)
+        ours, *luts = ([row["matched"] for row in fresh[name].values()] for name in ("HNCS", "X1D II LUT", "Portrait LUT"))
+        wins = sum(own < min(others) for own, *others in zip(ours, *luts))
+        with open(os.path.join(ROOT, "docs", "accuracy.md"), encoding="utf-8") as file:
+            text = " ".join(file.read().split())
+        for quote in (f"{fresh['raws']} more raw files from {len(ours)} new shoots", f"It scored {np.mean(ours):.2f}",
+                      f"{np.mean(luts[0]):.2f} for the X1D II LUT", f"{np.mean(luts[1]):.2f} for the Portrait LUT",
+                      f"{wins} of {len(ours)} shoots"):
+            self.assertIn(quote, text)
+
     def test_comparison_can_be_inconclusive(self):
         result = evaluate.compare([1, 2, 3, 4], [2, 1, 4, 3])
         self.assertTrue(result["low"] <= 0 <= result["high"])

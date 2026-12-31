@@ -87,12 +87,12 @@ Add any of these to the end of the line:
 
 ## Which look should I pick?
 
-Hasselblad's own colour has changed over the years, so there are two looks. If you're not sure, start with X2D II.
+Hasselblad's colour has changed a little over the years, so there are two looks. They are close. If you're not sure, use X2D II.
 
 | Look | Modelled on | Character |
 |---|---|---|
-| **HNCS X2D II** | today's Hasselblad, the X2D II | calm and natural, with soft contrast |
-| **HNCS X1D** | the X1D and X1D II | stronger contrast, with deeper blue skies |
+| **HNCS X2D II** | today's Hasselblad: the X2D II, X2D 100C and CFV 100C | calm and natural |
+| **HNCS X1D** | the X1D and X1D II | slightly richer colour |
 
 ## If something goes wrong
 

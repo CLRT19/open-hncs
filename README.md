@@ -68,10 +68,10 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: this project 1.2, X1D II LUT 1.6, Portrait LUT 2.3, original HNCS repo 4.5">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: this project 0.9, X1D II LUT 1.5, Portrait LUT 2.2, original HNCS repo 4.6">
 </picture>
 
-We rendered Hasselblad raw photos from 21 different shoots, and compared each one with Hasselblad's own version of it.
+We rendered Hasselblad raw photos from 48 different shoots, and compared each one with Hasselblad's own version of it.
 Every shoot was one the look had never seen. A difference of 1 is about the smallest an eye can notice.
 
 This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
