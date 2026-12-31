@@ -103,3 +103,13 @@ First, download the files marked `manual` in [`samples.csv`](../calibration/samp
 says which folder they belong in: `data/x1d/`, `data/x2d/`, `data/x2d100c/` or `data/cfv100c/`. Your own Hasselblad raw files can go there too.
 
 The scores for the original repo come from commit `ced5b38`, the last one that contains its code.
+
+## Does Lightroom show the same colours?
+
+Yes, on the one photo tested so far. A flower taken with a Sony A7R III was exported from Lightroom 10.1 with **HNCS X2D II** and no
+other changes, and compared with our own command line version of the same raw file.
+
+- The average difference is **0.5**, about half of what an eye can notice. The brightness is the same.
+- 1.2% of the photo differs by more than 2. The largest differences are thin lines along the petals, where Lightroom removes
+  colour fringes caused by the lens and our command line version does not.
+- For comparison, the camera's own JPEG differs from ours by 2.3.

@@ -109,6 +109,9 @@ then restart the app.
 **The profiles don't show up.** Restart the app first. They only appear for raw photos from the camera they were made for,
 not for JPEGs. In Lightroom Classic, right-click a group in the Profile Browser, choose **Manage Profiles**, and tick **Profiles**.
 
+**Lightroom has no permission to open your photo.** This can happen with photos on an external drive. Copy the photo to your Mac
+first, or allow Lightroom under **System Settings > Privacy & Security > Files and Folders**.
+
 **I have a different camera.** HNCS works out which camera took your photo, and most cameras that Adobe supports will
 run. Only the Sony A7R III has been tested, so brightness may be a little off on others.
 

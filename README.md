@@ -147,8 +147,8 @@ This compares colour and contrast. Exposure, white balance and lens shading were
 
 - **It is very close, not identical.** Nobody has yet photographed the same scene with both cameras
   for us, so the last step from Hasselblad to Sony relies on Adobe's measurements of each camera.
-- **The profiles are new.** They follow Adobe's format and pass our tests, but nobody has tried them inside
-  Lightroom or Photoshop yet. If something looks off, [tell us](https://github.com/CLRT19/HNCS/issues).
+- **The profiles are new.** In Lightroom they [match our own renderer](docs/accuracy.md#does-lightroom-show-the-same-colours), tested on one
+  photo so far. Nobody has tried Lightroom Classic or Photoshop yet. If something looks off, [tell us](https://github.com/CLRT19/HNCS/issues).
 - **It changes colour and contrast.** Your lens and sensor stay what they are.
 - **Please don't share the profile files.** They include Adobe's calibration of your camera.
 

@@ -37,7 +37,7 @@ Adobe's published standard describes.
 
 The command line version also removes colour noise from high ISO photos. It measures the noise in
 each photo first, and barely touches clean ones. Lightroom does this by itself. The command line version does not
-correct lens distortion or sharpen.
+sharpen, and does not correct lens distortion or the thin colour fringes a lens can leave along edges. Lightroom removes those fringes.
 
 ## In the code
 
