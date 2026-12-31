@@ -74,6 +74,8 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 We rendered Hasselblad raw photos from 48 different shoots, and compared each one with Hasselblad's own version of it.
 Every shoot was one the look had never seen. A difference of 1 is about the smallest an eye can notice.
 
+It is closest to the X2D 100C and CFV 100C, at 0.5 to 0.6. The X1D cameras are at 1.2. The X2D II is at 1.4, from only six shoots so far.
+
 This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
 
 [See how it was measured](docs/accuracy.md)

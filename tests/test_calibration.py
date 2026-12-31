@@ -102,6 +102,16 @@ class ScoresTest(unittest.TestCase):
         table = re.findall(r"^\|[^|]+\| (\d+) \| (\d+\.\d+) \|", text, re.M)
         self.assertEqual(sorted(table), sorted((str(len(values)), f"{np.mean(values):.2f}") for values in expected))
 
+    def test_documentation_quotes_each_look(self):
+        with open(evaluate.SCORES, encoding="utf-8") as file:
+            shoots = json.load(file)["fixed tone"].values()
+        x1d = [shoot["matched"] for shoot in shoots if shoot["body"] == "x1d"]
+        x2d = [shoot["matched"] for shoot in shoots if shoot["body"] != "x1d"]
+        with open(os.path.join(ROOT, "docs", "accuracy.md"), encoding="utf-8") as file:
+            text = " ".join(file.read().split())
+        self.assertIn(f"The X2D II look averages {np.mean(x2d):.2f} over {len(x2d)} shoots. "
+                      f"The X1D look averages {np.mean(x1d):.2f} over {len(x1d)} shoots.", text)
+
     def test_documentation_quotes_the_fresh_test(self):
         with open(os.path.join(os.path.dirname(evaluate.SCORES), "fresh_test.json"), encoding="utf-8") as file:
             fresh = json.load(file)

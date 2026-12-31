@@ -54,12 +54,12 @@ def hsv_to_rgb(hue, saturation, value):
     return value[..., None] * (1 - saturation[..., None] * np.clip(np.minimum(k, 4 - k), 0, 1))
 
 
-def apply_hsv_table(rgb, table):
+def apply_hsv_table(rgb, table, encoded=True):
     """Adjust colours with table[hue, saturation, value] = (hue shift in degrees, saturation
     scale, value scale), interpolating between entries.
 
-    Following the DNG standard, a table with several value steps looks up and scales the
-    sRGB-encoded value. A table with a single step scales the linear value."""
+    `encoded` is the DNG "encoding" tag: whether the value axis is sRGB-encoded or linear.
+    As in the standard, a table with a single value step is always linear."""
     hues, saturations, values = table.shape[:3]
     h, s, v = rgb_to_hsv(rgb)
 
@@ -72,11 +72,12 @@ def apply_hsv_table(rgb, table):
     i = np.minimum(pos.astype(np.intp), saturations - 2)
     saturation_nodes = ((i, 1 - (pos - i)), (i + 1, pos - i))
 
-    encoded = values > 1
-    value_nodes = ((0, 1.0),)
+    encoded = encoded and values > 1
     if encoded:
         v = srgb_encode(np.clip(v, 0, 1))
-        pos = v * (values - 1)
+    value_nodes = ((0, 1.0),)
+    if values > 1:
+        pos = np.clip(v, 0, 1) * (values - 1)
         i = np.minimum(pos.astype(np.intp), values - 2)
         value_nodes = ((i, 1 - (pos - i)), (i + 1, pos - i))
 
@@ -145,7 +146,7 @@ def calibrate(native, white_balance, profile):
     if "HueSatMapData1" in profile:
         hues, saturations, values = (int(n) for n in profile["HueSatMapDims"])
         table = blend("HueSatMapData").reshape(values, hues, saturations, 3)
-        rgb = apply_hsv_table(rgb, table.transpose(1, 2, 0, 3).astype(native.dtype))
+        rgb = apply_hsv_table(rgb, table.transpose(1, 2, 0, 3).astype(native.dtype), encoded=False)
     return rgb.astype(native.dtype)
 
 

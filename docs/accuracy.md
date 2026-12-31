@@ -2,7 +2,8 @@
 
 **The question:** if you give HNCS a Hasselblad raw file, how close does it get to the picture Hasselblad makes from it?
 
-**The test:** 89 raw files from 48 separate shoots, taken with five Hasselblad models. For each shoot, the look was
+**The test:** 48 separate shoots, taken with five Hasselblad models. That is 89 raw files, of which we score
+at most three per shoot, 73 in all. For each shoot, the look was
 measured again *without* it, and then used to render it. So every score is for photos the look had never seen. A shoot counts
 once, however many files it has, because ten portraits of one person in one light are not ten independent tests.
 
@@ -24,7 +25,10 @@ shading to the photo. These belong to the camera, the lens and the moment, not t
 X2D 100C add the same slight blue to almost every photo, while the X2D II adds a little yellow. HNCS keeps greys grey instead.
 The second column matches exposure only, so it is the stricter number.
 
-## By camera
+## By look and by camera
+
+**The X2D II look averages 0.74 over 29 shoots. The X1D look averages 1.24 over 19 shoots.** The 0.94 above is a mix of the two,
+so it depends on how many shoots of each we happened to find.
 
 | Camera | Shoots | Average difference | 95% margin |
 |---|---|---|---|
@@ -37,17 +41,22 @@ The second column matches exposure only, so it is the stricter number.
 
 - **There are enough shoots to rank the methods.** Every interval in the first table stays far away from zero. The average
   itself is known to ± 0.15.
-- **It passed a fresh test.** After every choice was made, we collected 51 more raw files from 27 new shoots, and scored them once.
-  The look had never seen them, and nothing was adjusted afterwards. It scored 0.84, against 1.44 for the X1D II LUT and
-  2.08 for the Portrait LUT, and was closer than both on 26 of 27 shoots. These files were then added to the benchmark above.
-- **The X2D II row is still thin.** Read it as a first estimate.
+- **It passed a fresh test.** With the look finished, we collected 51 more raw files from 27 new shoots, and scored them before
+  using them for anything else. It scored 0.84, against 1.44 for the X1D II LUT and 2.08 for the Portrait LUT, and was closer
+  than both on 26 of 27 shoots. The X2D II look scored 0.66 and the X1D look 1.36. Only then did these files join the benchmark
+  above, and the look you download today was measured again with them included.
+- **The X2D II camera itself is thinly covered,** with six shoots. Most of the X2D II look was measured on the X2D 100C and CFV 100C,
+  which render alike. Read its row as a first estimate.
+- **All 16 CFV 100C shoots are by one photographer.** Other people's photos may score differently.
 
 ## When the X2D II adapts
 
-The X2D II can pick a separate tone curve for each photo, and it stores the values it picked in the file. A fixed look cannot
-follow that, in Lightroom or anywhere else. HNCS reproduces the camera's standard rendering, and is not trained on these photos.
+In eight of our 14 X2D II shoots, the camera seems to have picked a separate tone curve for each photo. Those files carry extra values
+in the camera's private notes, and their pictures only match if each one gets its own curve. Hasselblad does not document this, so it is our
+reading of the files. A fixed look cannot follow it, in Lightroom or anywhere else. HNCS reproduces the fixed rendering found
+in the other shoots, and is not trained on these photos.
 
-On ten such files, from eight shoots, the average difference is 2.47. The LUTs reach 2.80 and 3.20.
+On ten such files, from those eight shoots, the average difference is 2.47. The LUTs reach 2.80 and 3.20.
 
 ## On the Sony side
 
