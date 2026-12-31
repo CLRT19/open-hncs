@@ -1,5 +1,5 @@
 {
- "looks": "1f39385923f43486",
+ "looks": "e81d9642d7ecec34",
  "shoots": {
   "x1d-artist-2022-07-21": {
    "body": "x1d",
@@ -7,12 +7,16 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.6691,
-    "exposure": 2.4523
+    "matched": 1.5836,
+    "exposure": 2.3919
    },
    "baoraven": {
     "matched": 1.8419,
     "exposure": 2.7393
+   },
+   "fishvivfish": {
+    "matched": 2.2697,
+    "exposure": 2.9138
    },
    "Original repo": {
     "matched": 3.0108,
@@ -25,12 +29,16 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 2.4666,
-    "exposure": 3.1654
+    "matched": 2.3715,
+    "exposure": 3.1879
    },
    "baoraven": {
-    "matched": 2.0597,
+    "matched": 2.0596,
     "exposure": 3.3703
+   },
+   "fishvivfish": {
+    "matched": 2.4482,
+    "exposure": 3.0294
    },
    "Original repo": {
     "matched": 8.9165,
@@ -43,12 +51,16 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.8747,
-    "exposure": 1.1371
+    "matched": 0.9235,
+    "exposure": 1.236
    },
    "baoraven": {
     "matched": 1.2422,
     "exposure": 1.8693
+   },
+   "fishvivfish": {
+    "matched": 3.7075,
+    "exposure": 3.9542
    },
    "Original repo": {
     "matched": 4.8747,
@@ -61,12 +73,16 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.9537,
-    "exposure": 3.1185
+    "matched": 1.0825,
+    "exposure": 3.0731
    },
    "baoraven": {
     "matched": 1.4129,
     "exposure": 3.2126
+   },
+   "fishvivfish": {
+    "matched": 1.8679,
+    "exposure": 3.4976
    },
    "Original repo": {
     "matched": 5.1051,
@@ -79,12 +95,16 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.1107,
-    "exposure": 3.9488
+    "matched": 1.152,
+    "exposure": 3.8499
    },
    "baoraven": {
     "matched": 1.515,
     "exposure": 4.0041
+   },
+   "fishvivfish": {
+    "matched": 2.5873,
+    "exposure": 4.7473
    },
    "Original repo": {
     "matched": 4.606,
@@ -97,12 +117,16 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.6184,
-    "exposure": 4.2023
+    "matched": 1.5659,
+    "exposure": 4.1945
    },
    "baoraven": {
     "matched": 1.8726,
     "exposure": 4.3967
+   },
+   "fishvivfish": {
+    "matched": 3.2362,
+    "exposure": 5.1907
    },
    "Original repo": {
     "matched": 5.8968,
@@ -115,12 +139,16 @@
    "photos": 4,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.2472,
-    "exposure": 1.468
+    "matched": 1.0782,
+    "exposure": 1.2534
    },
    "baoraven": {
     "matched": 1.6532,
     "exposure": 2.3343
+   },
+   "fishvivfish": {
+    "matched": 2.1171,
+    "exposure": 2.8068
    }
   },
   "x2d-2025-09-01": {
@@ -129,8 +157,8 @@
    "photos": 3,
    "adaptive": 3,
    "HNCS": {
-    "matched": 3.0683,
-    "exposure": 3.4868
+    "matched": 3.0547,
+    "exposure": 3.4283
    },
    "ThomasHMD": {
     "matched": 3.3999,
@@ -139,6 +167,10 @@
    "baoraven": {
     "matched": 3.5696,
     "exposure": 3.9441
+   },
+   "fishvivfish": {
+    "matched": 3.1832,
+    "exposure": 3.5495
    },
    "Original repo": {
     "matched": 3.9649,
@@ -151,8 +183,8 @@
    "photos": 5,
    "adaptive": 5,
    "HNCS": {
-    "matched": 2.2872,
-    "exposure": 2.8766
+    "matched": 2.3079,
+    "exposure": 2.8837
    },
    "ThomasHMD": {
     "matched": 2.517,
@@ -161,6 +193,10 @@
    "baoraven": {
     "matched": 2.5993,
     "exposure": 3.2129
+   },
+   "fishvivfish": {
+    "matched": 2.6331,
+    "exposure": 3.0981
    },
    "Original repo": {
     "matched": 4.3561,
@@ -173,8 +209,8 @@
    "photos": 1,
    "adaptive": 1,
    "HNCS": {
-    "matched": 1.5286,
-    "exposure": 2.7662
+    "matched": 1.5738,
+    "exposure": 2.6872
    },
    "ThomasHMD": {
     "matched": 1.6636,
@@ -184,81 +220,145 @@
     "matched": 1.8085,
     "exposure": 2.4578
    },
+   "fishvivfish": {
+    "matched": 2.0046,
+    "exposure": 2.6215
+   },
    "Original repo": {
     "matched": 3.9657,
     "exposure": 5.3904
    }
   },
+  "x2d-hammoudi-01": {
+   "body": "x2d",
+   "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
+   "photos": 2,
+   "adaptive": 0,
+   "HNCS": {
+    "matched": 1.8132,
+    "exposure": 3.1029
+   },
+   "ThomasHMD": {
+    "matched": 1.7637,
+    "exposure": 3.2319
+   },
+   "baoraven": {
+    "matched": 1.7854,
+    "exposure": 2.8307
+   },
+   "fishvivfish": {
+    "matched": 1.814,
+    "exposure": 3.0611
+   }
+  },
   "x2d-hammoudi-02": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
-   "photos": 7,
+   "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.8916,
-    "exposure": 1.8579
+    "matched": 1.0882,
+    "exposure": 2.0708
    },
    "ThomasHMD": {
-    "matched": 0.6794,
-    "exposure": 1.7837
+    "matched": 0.6359,
+    "exposure": 1.6773
    },
    "baoraven": {
-    "matched": 1.0061,
-    "exposure": 1.5951
+    "matched": 2.0542,
+    "exposure": 2.7487
+   },
+   "fishvivfish": {
+    "matched": 2.3224,
+    "exposure": 3.1208
    }
   },
-  "x2d-hammoudi-04": {
+  "x2d-hammoudi-03": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
    "photos": 5,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.2661,
-    "exposure": 2.2779
+    "matched": 1.2291,
+    "exposure": 1.9423
    },
    "ThomasHMD": {
-    "matched": 1.2345,
-    "exposure": 1.8322
+    "matched": 1.2855,
+    "exposure": 1.7342
    },
    "baoraven": {
-    "matched": 1.4199,
-    "exposure": 2.5408
+    "matched": 1.633,
+    "exposure": 2.412
+   },
+   "fishvivfish": {
+    "matched": 1.7316,
+    "exposure": 3.5761
+   }
+  },
+  "x2d-hammoudi-04": {
+   "body": "x2d",
+   "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
+   "photos": 1,
+   "adaptive": 0,
+   "HNCS": {
+    "matched": 2.0583,
+    "exposure": 2.5514
+   },
+   "ThomasHMD": {
+    "matched": 2.1342,
+    "exposure": 2.6615
+   },
+   "baoraven": {
+    "matched": 2.1022,
+    "exposure": 2.3847
+   },
+   "fishvivfish": {
+    "matched": 3.0199,
+    "exposure": 3.4443
    }
   },
   "x2d-hammoudi-06": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
-   "photos": 50,
+   "photos": 12,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.4818,
-    "exposure": 3.0952
+    "matched": 1.5344,
+    "exposure": 3.2367
    },
    "ThomasHMD": {
-    "matched": 1.3326,
-    "exposure": 2.8925
+    "matched": 1.4109,
+    "exposure": 2.9881
    },
    "baoraven": {
-    "matched": 1.5173,
-    "exposure": 2.7802
+    "matched": 1.6075,
+    "exposure": 2.867
+   },
+   "fishvivfish": {
+    "matched": 2.1293,
+    "exposure": 3.9616
    }
   },
   "x2d-hammoudi-07": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
-   "photos": 38,
+   "photos": 9,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.855,
-    "exposure": 2.7035
+    "matched": 0.9009,
+    "exposure": 2.5949
    },
    "ThomasHMD": {
-    "matched": 0.6822,
-    "exposure": 2.3055
+    "matched": 0.7795,
+    "exposure": 2.313
    },
    "baoraven": {
-    "matched": 0.8794,
-    "exposure": 2.2215
+    "matched": 0.9159,
+    "exposure": 2.1205
+   },
+   "fishvivfish": {
+    "matched": 1.6977,
+    "exposure": 3.4232
    }
   },
   "x2d-hammoudi-08": {
@@ -267,8 +367,8 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.5772,
-    "exposure": 1.1758
+    "matched": 0.5615,
+    "exposure": 1.2515
    },
    "ThomasHMD": {
     "matched": 0.4287,
@@ -277,78 +377,76 @@
    "baoraven": {
     "matched": 0.4089,
     "exposure": 0.9731
+   },
+   "fishvivfish": {
+    "matched": 0.687,
+    "exposure": 1.2555
    }
   },
-  "x2d-hammoudi-10": {
+  "x2d-hammoudi-11": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.8422,
-    "exposure": 2.0128
+    "matched": 0.5501,
+    "exposure": 1.7207
    },
    "ThomasHMD": {
-    "matched": 0.7974,
-    "exposure": 1.5371
+    "matched": 0.4915,
+    "exposure": 1.7483
    },
    "baoraven": {
-    "matched": 1.1107,
-    "exposure": 1.443
+    "matched": 0.6185,
+    "exposure": 1.5621
+   },
+   "fishvivfish": {
+    "matched": 0.861,
+    "exposure": 2.1711
    }
   },
-  "x2d-hammoudi-12": {
+  "x2d-hammoudi-13": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
-   "photos": 2,
+   "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.9945,
-    "exposure": 2.426
+    "matched": 0.6103,
+    "exposure": 2.5779
    },
    "ThomasHMD": {
-    "matched": 0.8821,
-    "exposure": 2.2655
+    "matched": 0.4642,
+    "exposure": 1.9902
    },
    "baoraven": {
-    "matched": 0.9559,
-    "exposure": 2.2189
+    "matched": 0.7635,
+    "exposure": 1.6426
+   },
+   "fishvivfish": {
+    "matched": 1.2911,
+    "exposure": 4.4816
    }
   },
   "x2d-hammoudi-14": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
-   "photos": 4,
-   "adaptive": 0,
-   "HNCS": {
-    "matched": 1.3943,
-    "exposure": 2.5407
-   },
-   "ThomasHMD": {
-    "matched": 1.2874,
-    "exposure": 2.1487
-   },
-   "baoraven": {
-    "matched": 1.3638,
-    "exposure": 1.7453
-   }
-  },
-  "x2d-hammoudi-16": {
-   "body": "x2d",
-   "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.6606,
-    "exposure": 2.0461
+    "matched": 1.4211,
+    "exposure": 2.4111
    },
    "ThomasHMD": {
-    "matched": 0.4948,
-    "exposure": 1.612
+    "matched": 1.4242,
+    "exposure": 2.0742
    },
    "baoraven": {
-    "matched": 0.5549,
-    "exposure": 1.5048
+    "matched": 1.6102,
+    "exposure": 1.7676
+   },
+   "fishvivfish": {
+    "matched": 2.0035,
+    "exposure": 2.2095
    }
   },
   "x2d-hammoudi-18": {
@@ -357,8 +455,8 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 1.432,
-    "exposure": 2.1705
+    "matched": 1.496,
+    "exposure": 2.3465
    },
    "ThomasHMD": {
     "matched": 0.5229,
@@ -367,24 +465,54 @@
    "baoraven": {
     "matched": 1.0012,
     "exposure": 1.2274
+   },
+   "fishvivfish": {
+    "matched": 1.9512,
+    "exposure": 2.5439
    }
   },
-  "x2d-hammoudi-20": {
+  "x2d-hammoudi-19": {
    "body": "x2d",
    "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.8999,
-    "exposure": 2.0772
+    "matched": 0.7346,
+    "exposure": 1.5527
    },
    "ThomasHMD": {
-    "matched": 0.7133,
-    "exposure": 2.0742
+    "matched": 0.5763,
+    "exposure": 1.2462
    },
    "baoraven": {
-    "matched": 0.8142,
-    "exposure": 1.4022
+    "matched": 0.9261,
+    "exposure": 1.3062
+   },
+   "fishvivfish": {
+    "matched": 1.3728,
+    "exposure": 2.2663
+   }
+  },
+  "x2d-hammoudi-21": {
+   "body": "x2d",
+   "photographer": "Thomas Hammoudi (GitHub), CC BY 4.0",
+   "photos": 6,
+   "adaptive": 0,
+   "HNCS": {
+    "matched": 0.8458,
+    "exposure": 2.3444
+   },
+   "ThomasHMD": {
+    "matched": 0.7559,
+    "exposure": 1.927
+   },
+   "baoraven": {
+    "matched": 1.0993,
+    "exposure": 1.7409
+   },
+   "fishvivfish": {
+    "matched": 1.7748,
+    "exposure": 2.7838
    }
   },
   "x2d100c-artist-2023-08-11": {
@@ -393,8 +521,8 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.5405,
-    "exposure": 1.1936
+    "matched": 0.5262,
+    "exposure": 1.3955
    },
    "ThomasHMD": {
     "matched": 0.7551,
@@ -403,6 +531,10 @@
    "baoraven": {
     "matched": 0.9792,
     "exposure": 2.0992
+   },
+   "fishvivfish": {
+    "matched": 1.9499,
+    "exposure": 2.6257
    },
    "Original repo": {
     "matched": 6.6877,
@@ -415,8 +547,8 @@
    "photos": 8,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.6699,
-    "exposure": 1.2163
+    "matched": 0.5681,
+    "exposure": 1.1528
    },
    "ThomasHMD": {
     "matched": 0.783,
@@ -425,6 +557,10 @@
    "baoraven": {
     "matched": 1.4417,
     "exposure": 1.9696
+   },
+   "fishvivfish": {
+    "matched": 2.5935,
+    "exposure": 3.0423
    }
   },
   "x2d100c-milky-way": {
@@ -433,8 +569,8 @@
    "photos": 2,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.2614,
-    "exposure": 0.4248
+    "matched": 0.2712,
+    "exposure": 0.4525
    },
    "ThomasHMD": {
     "matched": 0.3276,
@@ -443,6 +579,10 @@
    "baoraven": {
     "matched": 0.3025,
     "exposure": 0.5147
+   },
+   "fishvivfish": {
+    "matched": 0.3042,
+    "exposure": 0.4566
    },
    "Original repo": {
     "matched": 0.6922,
@@ -455,8 +595,8 @@
    "photos": 1,
    "adaptive": 0,
    "HNCS": {
-    "matched": 0.447,
-    "exposure": 0.9092
+    "matched": 0.484,
+    "exposure": 0.9186
    },
    "ThomasHMD": {
     "matched": 0.8074,
@@ -466,6 +606,10 @@
     "matched": 1.1541,
     "exposure": 1.5033
    },
+   "fishvivfish": {
+    "matched": 2.0273,
+    "exposure": 2.3141
+   },
    "Original repo": {
     "matched": 3.8462,
     "exposure": 4.35
@@ -473,37 +617,45 @@
   }
  },
  "two Hasselblad renderings": {
-  "photos": 33,
+  "photos": 8,
   "compared with Phocus": {
    "the camera's JPEG": {
-    "matched": 1.4314,
-    "exposure": 1.5638
+    "matched": 1.5297,
+    "exposure": 1.6294
    },
    "HNCS": {
-    "matched": 1.7626,
-    "exposure": 3.5798
+    "matched": 2.0878,
+    "exposure": 3.7899
    },
    "ThomasHMD": {
-    "matched": 1.578,
-    "exposure": 3.2642
+    "matched": 1.9507,
+    "exposure": 3.5143
    },
    "baoraven": {
-    "matched": 1.8142,
-    "exposure": 3.4253
+    "matched": 2.1775,
+    "exposure": 3.6009
+   },
+   "fishvivfish": {
+    "matched": 2.7702,
+    "exposure": 4.7594
    }
   },
   "compared with the camera's JPEG": {
    "HNCS": {
-    "matched": 1.8784,
-    "exposure": 3.5116
+    "matched": 2.3038,
+    "exposure": 3.8016
    },
    "ThomasHMD": {
-    "matched": 1.9089,
-    "exposure": 3.3079
+    "matched": 2.3527,
+    "exposure": 3.6094
    },
    "baoraven": {
-    "matched": 2.2261,
-    "exposure": 3.5275
+    "matched": 2.6379,
+    "exposure": 3.7758
+   },
+   "fishvivfish": {
+    "matched": 2.8523,
+    "exposure": 4.7177
    }
   }
  }
