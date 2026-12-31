@@ -65,8 +65,9 @@ This is the published [DNG standard](https://helpx.adobe.com/camera-raw/using/di
 
 The look has two parts, the same two that a Lightroom profile can hold.
 
-**A table.** It lists 24 hues × 7 saturations × 7 levels of brightness. Each of the 1,176 entries says how far to turn the hue, and by how much to multiply saturation and brightness.
-Colours in between are blended from the nearest eight. In HNCS X2D II, hues turn by −6.5 to +3.1 degrees, and saturation changes by a factor of 0.78 to 1.27.
+**A table.** It lists 72 hues × 16 saturations × 16 levels of brightness. Each of the 18,432 entries says how far to turn the hue, and by how much to multiply saturation and brightness.
+Colours in between are blended from the nearest eight. Among the colours that a screen can show, nine of ten entries of HNCS X2D II turn the hue by −5.4 to +4.7 degrees, and change
+saturation by a factor of 0.84 to 1.18.
 Greys have no saturation to change, so they stay grey.
 
 ![A colour wheel, with lines that show where the table of HNCS X2D II moves each colour](images/science-table.svg)
@@ -94,12 +95,12 @@ This keeps the hue exactly, in the sense of the DNG standard. To the eye it stil
 | | Red | Green | Blue |
 |---|---|---|---|
 | Neutral colour, in ProPhoto RGB | 0.0600 | 0.0900 | 0.0300 |
-| After the table: hue 90° → 92°, saturation 0.67 → 0.61 | 0.0589 | 0.0871 | 0.0341 |
-| After the curve | 0.0586 | 0.0973 | 0.0247 |
-| **For your screen, in sRGB** | **57** | **92** | **30** |
-| Without the table it would be | 59 | 94 | 21 |
+| After the table: hue 90° → 95°, saturation 0.67 → 0.61 | 0.0565 | 0.0874 | 0.0338 |
+| After the curve | 0.0599 | 0.1056 | 0.0263 |
+| **For your screen, in sRGB** | **54** | **96** | **31** |
+| Without the table it would be | 62 | 97 | 22 |
 
-The table makes the leaf a little calmer. That is the whole trick: many small moves like this one, for all colours at once.
+The table makes the leaf a little calmer and less yellow. That is the whole trick: many small moves like this one, for all colours at once.
 
 ## How the look was measured
 
@@ -109,7 +110,8 @@ looks like a wrong colour. The corners, and everything at the limit of the senso
 **2. Give every photo some freedom.** Some differences say nothing about the look: how bright the photo was made, a slightly different white balance, dark corners that Hasselblad corrected.
 Each photo gets five numbers of its own to absorb them. Without these, they would leak into the look.
 
-**3. Fit.** The table and the curve are adjusted together, step by step, until the result is as close as possible to Hasselblad's pictures:
+**3. Fit.** While it learns, the look has four parts: it mixes red, green and blue, applies a small table and a curve, and mixes once more. All of them are adjusted together, step by step,
+until the result is as close as possible to Hasselblad's pictures:
 
 ```
   average colour difference
@@ -118,13 +120,17 @@ Each photo gets five numbers of its own to absorb them. Without these, they woul
 + penalty for two different looks
 ```
 
-Every shoot counts the same. The last penalty ties the two looks together, so that each leans on the other where it has little data.
+Every photographer counts the same, and so does every shoot of theirs. Otherwise the look would mostly learn from the one person who shared the most. The last penalty ties the two looks together,
+so that each leans on the other where it has little data.
 
-The penalties matter. A table with 1,176 entries could learn the photos by heart, noise included. The penalties make it
+The penalties matter. Without them, a table could learn the photos by heart, noise included. They make it
 prefer [smooth changes](https://www.cs.jhu.edu/~raman/Publications_files/Lattice.Regression.TIP.2012.pdf) and stay close to doing nothing where there is little evidence. The code is in [`fit.py`](../calibration/fit.py): about 350 steps
-with [Adam](https://arxiv.org/abs/1412.6980), in PyTorch, in under a minute.
+with [Adam](https://arxiv.org/abs/1412.6980), in PyTorch, in a few minutes.
 
-**4. Check on photos it has not seen.** We leave out one shoot, fit again, and score the shoot that was left out. This is repeated for every shoot. An idea stays only if it helps there.
+**4. Turn it into one table.** The four parts are then worked out once for every entry of the large table above. On photos, this scores the same as the four parts, and it fits into a Lightroom profile.
+Colours too bright for a screen are made a little paler here. If they were only cut off, a blue lamp would get darker when its light gets stronger.
+
+**5. Check on people it has not seen.** We leave out one photographer, fit again, and score the photos of the person who was left out. This is repeated for every photographer. An idea stays only if it helps there.
 
 ## How we keep score
 
@@ -141,13 +147,20 @@ and count how often the lead is at least as large as the real one. With five pho
 
 | | Photos | Shoots | Sources | Used for |
 |---|---|---|---|---|
-| Training | 67 | 34 | 6 | measuring the look |
-| Validation | 59 | 10 | 1 | checking an idea before it is used |
-| Test | 142 | 25 | 8 | the published scores, and nothing else |
+| Training | 195 | 52 | 7 | teaching the look, and trying ideas |
+| Test | 73 | 27 | 8 | the published scores, and nothing else |
 
-A test that helps you choose [is no longer a test](https://arxiv.org/abs/1506.02629). So the test photos are never used to try an idea, and nobody whose photos taught the look is in the test, as far as we know. The list is in
-[`samples.csv`](../calibration/samples.csv). The rules were [published](https://github.com/CLRT19/HNCS/tree/benchmark-frozen) before the first run, and stand at the top of
-[`benchmark.py`](../calibration/benchmark.py). The program refuses to run if the look has seen a test photo. What the test found, good and bad, is on [the accuracy page](accuracy.md).
+A test that helps you choose [is no longer a test](https://arxiv.org/abs/1506.02629). So the test photos are never used to try an idea, and the program refuses to run if the look has learned from one of them.
+The list is in [`samples.csv`](../calibration/samples.csv), and the rules stand at the top of [`benchmark.py`](../calibration/benchmark.py).
+
+**A photo that taught any project in the comparison is a training photo, for us too.** Thomas Hammoudi shared measurements of 170 photos. 128 of them taught Hammoudi's own profile, ThomasHMD, which we compare with.
+So the same 128 now teach HNCS, and the 42 that were kept aside are in the test. That is fair between the two projects, but it is an easy test for both, because 39 of the 42 come from
+the same shoots as photos that taught them. This is why these 42 are always shown apart.
+
+**The other 31 test photos decide.** They come from seven people and archives whose photos taught neither HNCS nor, as far as we know, any other project here.
+
+Two things a careful reader should know. Up to version 1.5.0, the division was different: 85 of the photos that teach the look today were in the test then, and 16 of the 42 helped us check ideas.
+And we have seen earlier results on most of today's test photos. A test on new photos, by new people, would be better. [You can help with that](contribute.md).
 
 These traps would have spoiled the look without anyone noticing:
 
@@ -195,7 +208,7 @@ uv run --extra calibration python -m calibration.sony
 ```bash
 # Measure the looks again
 uv run --extra calibration python -m calibration.fit
-# Try an idea: scores on training and validation photos
+# Try an idea: scores on photographers that the look has not seen
 uv run --extra calibration python -m calibration.evaluate
 # Match brightness to your own photos
 uv run --extra calibration python -m calibration.exposure "*.ARW"
@@ -213,7 +226,7 @@ uv run --extra calibration python -m calibration.same_scene sony.ARW hasselblad.
 ## Standing on shoulders
 
 - **The A7R III's sensitivity** was measured with Weta Digital's "lightsaber" system, and is published in [rawtoaces-data](https://github.com/AcademySoftwareFoundation/rawtoaces-data) (Apache 2.0).
-- **Thomas Hammoudi** published [measurements of 170 of their own photos](https://github.com/ThomasHMD/hncs-lightroom-profile/tree/main/data) (CC BY 4.0). They are the larger part of our validation and test.
+- **Thomas Hammoudi** published [measurements of 170 of their own photos](https://github.com/ThomasHMD/hncs-lightroom-profile/tree/main/data) (CC BY 4.0). They are the larger part of what taught the look, and of the test.
 - **Konrad Michels** wrote about [what a Lightroom profile can and cannot copy from Phocus](https://blog.tonalphoto.com/lightroom-camera-profile-phocus-color/), a careful look at the same question.
 - **The paints of the ColorChecker** come from [BabelColor](https://babelcolor.com/colorchecker-2.htm) and [X-Rite](https://www.xrite.com/service-support/new_color_specifications_for_colorchecker_sg_and_classic_charts), by way of the [colour](https://github.com/colour-science/colour) package.
 - **The formula for CIEDE2000** follows [Sharma, Wu and Dalal, 2005](https://hajim.rochester.edu/ece/sites/gsharma/papers/CIEDE2000CRNAFeb05.pdf).

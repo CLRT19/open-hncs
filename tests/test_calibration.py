@@ -14,7 +14,7 @@ import torch
 
 from calibration import benchmark, chart, details, evaluate, figures, fit, others, prepare
 from hncs import LOOKS
-from hncs.color import apply_hsv_table, apply_look, apply_tone_curve, srgb_encode
+from hncs.color import PROPHOTO_TO_SRGB, apply_hsv_table, apply_look, apply_tone_curve, hsv_to_rgb, srgb_decode, srgb_encode
 from hncs.dcp import read_dcp, write_dcp
 from tests import fakes
 
@@ -346,10 +346,17 @@ class ResultsTest(unittest.TestCase):
     def test_accuracy_page_quotes_how_the_photos_were_divided(self):
         trained = json.loads(read("calibration", "trained_on.json"))["photos"]
         rows = {prepare.pair_name(row): row for row in prepare.samples()}
-        validation = [row for row in rows.values() if row["split"] == "validation"]
-        for name, part in (("Training", [rows[photo] for photo in trained]), ("Validation", validation)):
-            shoots = {row["group"] or prepare.pair_name(row) for row in part}
-            self.assert_quoted(self.science, f"| {name} | {len(part)} | {len(shoots)} | {len({row['source'] for row in part})} |")
+        teachers = [rows[photo] for photo in trained]
+        tested = [row for row in rows.values() if row["split"] == "test" and not row["note"]]
+        shoots = {name: {row["group"] or prepare.pair_name(row) for row in part} for name, part in (("Training", teachers), ("Test", tested))}
+        for name, part in (("Training", teachers), ("Test", tested)):
+            self.assert_quoted(self.science, f"| {name} | {len(part)} | {len(shoots[name])} | {len({row['source'] for row in part})} |")
+        aside, new = ([row for row in tested if (row["download"] == "measured") == same] for same in (True, False))
+        near = sum(row["group"] in shoots["Training"] for row in aside)
+        self.assert_quoted(self.science, f"{sum(row['download'] == 'measured' for row in teachers)} of them taught",
+                           f"because {near} of the {len(aside)} come from", f"The other {len(new)} test photos decide.")
+        self.assertEqual(len({row["source"] for row in new}), 7)
+        self.assertFalse({row["source"] for row in new} & {row["source"] for row in teachers})
 
     def test_pages_quote_hasselblad_against_itself(self):
         both = self.recorded["two Hasselblad renderings"]
@@ -401,10 +408,15 @@ class ResultsTest(unittest.TestCase):
 
     def test_science_page_quotes_the_size_of_the_look(self):
         table = LOOKS["x2d"].table
-        hue, saturation = table[..., 0], table[..., 1]
-        self.assert_quoted(self.science, f"{table[..., 0].size:,} entries",
-                           f"hues turn by \N{MINUS SIGN}{-hue.min():.1f} to +{hue.max():.1f} degrees, "
-                           f"and saturation changes by a factor of {saturation.min():.2f} to {saturation.max():.2f}.")
+        hue, saturation, value = np.meshgrid(*(np.arange(n) / each for n, each in zip(table.shape, (table.shape[0] / 6, 15, 15))),
+                                             indexing="ij")
+        rgb = hsv_to_rgb(hue, saturation, srgb_decode(value)) @ PROPHOTO_TO_SRGB.T
+        on_screen = table[(rgb.min(-1) > -1e-6) & (rgb.max(-1) <= 1) & (saturation > 0) & (value > 0)]
+        (low, high), (pale, rich) = (np.percentile(on_screen[:, i], [5, 95]) for i in (0, 1))
+        self.assert_quoted(self.science, f"{table[..., 0].size:,} entries", " × ".join(
+            f"{n} {words}" for n, words in zip(table.shape, ("hues", "saturations", "levels of brightness"))),
+                           f"turn the hue by \N{MINUS SIGN}{-low:.1f} to +{high:.1f} degrees, "
+                           f"and change saturation by a factor of {pale:.2f} to {rich:.2f}.")
 
     def test_figures_show_the_look_on_offer(self):
         number = r"-?\d+\.\d+"
