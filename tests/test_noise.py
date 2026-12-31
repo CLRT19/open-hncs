@@ -73,6 +73,23 @@ class NoiseTest(unittest.TestCase):
                 clean = reduce_noise(photo, np.ones(3))
                 self.assertGreater(clean[32:-32, 32:-32].std(), 0.95 * photo[32:-32, 32:-32].std())
 
+    def test_keeps_faint_texture_that_is_weaker_than_the_noise(self):
+        wave = np.cos(2 * np.pi * np.arange(256) / 7) * np.ones((256, 1))
+        photo = np.repeat((0.20 + 0.018 * wave)[..., None], 3, axis=2)
+        photo += 0.05 * np.sqrt(photo) * np.random.default_rng(5).standard_normal(photo.shape)
+        clean = reduce_noise(photo.astype(np.float32), np.ones(3)).mean(-1)
+        kept = (clean * wave).sum() / (0.018 * (wave ** 2).sum())
+        self.assertGreater(kept, 0.7)
+
+    def test_leaves_no_stripes_in_a_smooth_area(self):
+        """In plain grain no direction stands out. Filters that work on small blocks can leave a woven pattern."""
+        light = reduce_noise(self.noisy, WHITE_BALANCE).mean(-1)
+        tiles = light.reshape(8, 32, 8, 32).swapaxes(1, 2).reshape(-1, 32, 32)
+        tiles = (tiles - tiles.mean((1, 2), keepdims=True)) * np.outer(np.hanning(32), np.hanning(32))
+        power = np.abs(np.fft.rfft2(tiles)) ** 2
+        power /= power.mean(0)
+        self.assertLess(power.max((1, 2)).mean(), 7.5)
+
     def test_paints_no_colored_line_next_to_an_edge(self):
         photo = np.full((768, 512, 3), 0.01, np.float32)
         photo[:, 256:] = 0.36, 0.24, 0.12
