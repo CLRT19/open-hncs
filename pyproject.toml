@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hncs"
+description = "Hasselblad Natural Colour Solution, recreated for Sony raw files."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pillow>=10.3", "rawpy>=0.24", "scipy>=1.13", "tifffile>=2024.1"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+calibration = ["colour-science>=0.4.6", "opencv-python-headless>=4.10", "torch>=2.4"]
+
+[project.scripts]
+hncs = "hncs.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/CLRT19/HNCS"
+
+[tool.setuptools]
+packages = ["hncs"]
+
+[tool.setuptools.package-data]
+hncs = ["looks.npz"]
+
+[tool.setuptools.dynamic]
+version = { attr = "hncs.__version__" }

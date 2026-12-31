@@ -1,1 +1,0 @@
-../../.claude/hooks/protect_decision_record_bypass.py

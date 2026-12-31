@@ -1,1 +1,0 @@
-../../.claude/hooks/deliver_caution.py

@@ -1,1 +1,0 @@
-../../.claude/hooks/protect_hook_integrity.py

@@ -1,0 +1,49 @@
+# How it works
+
+Two cameras photograph the same flower and produce two different colours. There are two reasons,
+and HNCS handles them one at a time.
+
+```
+Sony raw  ──▶  1. remove the camera  ──▶  2. add the look  ──▶  Hasselblad colour
+```
+
+## 1. Remove the camera
+
+Every sensor sees colour in its own way. Adobe has measured this for each camera, and installs the
+result with Lightroom. With that data, a raw photo from a Sony and one from a Hasselblad end up in
+the same neutral colour space. HNCS reads it from your computer. None of it is in this repository.
+
+## 2. Add the look
+
+What remains is taste: how deep a blue sky gets, how skin glows, how highlights fade to white. This
+is what people mean by Hasselblad colour, and it is what this project measures.
+
+A Hasselblad raw file also contains a small preview, rendered by Hasselblad. So each file holds both
+the question (what the sensor saw) and the answer (what Hasselblad made of it). Comparing the two,
+over many photos, reveals the look. It is stored in two parts:
+
+- **A colour table.** For 24 hues, 7 levels of saturation and 7 levels of brightness, it says how far
+  to shift the hue, and how much to change saturation and brightness.
+- **A tone curve.** It sets contrast. It is applied in a way that never shifts the hue.
+
+Lightroom's profile format holds exactly these two parts, so the look works there without any loss.
+
+## Three rules that keep it natural
+
+- **Greys stay grey.** The look never tints a neutral colour.
+- **Smooth everywhere.** Neighbouring colours are treated alike, so skies and skin don't show bands.
+- **One treatment for the whole photo.** Nothing is boosted locally, so there are no halos.
+
+The command line version also removes colour noise from high ISO photos. It measures the noise in
+each photo first, and leaves clean photos alone. Lightroom does this by itself.
+
+## In the code
+
+| | |
+|---|---|
+| [`hncs/color.py`](../hncs/color.py) | the colour maths, steps 1 and 2 |
+| [`hncs/look.py`](../hncs/look.py) | the two looks, and how they become a Lightroom profile |
+| [`hncs/camera.py`](../hncs/camera.py) | finds Adobe's data for your camera |
+| [`hncs/dcp.py`](../hncs/dcp.py) | reads and writes Lightroom's profile format |
+| [`hncs/noise.py`](../hncs/noise.py), [`hncs/raw.py`](../hncs/raw.py) | develop a raw file without Lightroom |
+| [`calibration/`](../calibration) | how the looks were measured ([more](accuracy.md)) |

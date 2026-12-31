@@ -1,0 +1,109 @@
+# Step-by-step guide
+
+From a Sony raw photo to Hasselblad colour. No experience needed. It takes about ten minutes the first time.
+
+- [Before you start](#before-you-start)
+- [Lightroom and Photoshop](#lightroom-and-photoshop)
+- [Pixelmator Pro, Apple Photos, and other apps](#pixelmator-pro-apple-photos-and-other-apps)
+- [Which look should I pick?](#which-look-should-i-pick)
+- [If something goes wrong](#if-something-goes-wrong)
+
+## Before you start
+
+**Shoot raw.** A raw photo holds everything the sensor saw. A JPEG already has Sony's colour baked in,
+so HNCS cannot use it. On the camera, set the file format to **RAW** or **RAW & JPEG**. Raw files end in `.ARW`.
+
+**Install Adobe's camera data.** HNCS needs to know how your camera sees colour, and Adobe has measured that.
+If you have Lightroom or Photoshop, you already have it. If not, install the free
+[Adobe DNG Converter](https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html). You never have to open it.
+
+**Install uv.** This small free tool downloads and runs HNCS for you.
+
+1. Open the **Terminal** app. On a Mac, press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Terminal`, and press <kbd>Return</kbd>.
+2. Paste this line and press <kbd>Return</kbd>:
+
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+3. Close the Terminal window and open a new one.
+
+On Windows, follow [uv's own instructions](https://docs.astral.sh/uv/getting-started/installation/). HNCS has only been tested on a Mac so far.
+
+## Lightroom and Photoshop
+
+You do this once. After that, HNCS is one click away on every photo.
+
+1. In Terminal, type or paste this, **with a space at the end**, but don't press Return yet:
+
+   ```bash
+   uvx --from git+https://github.com/CLRT19/HNCS hncs install 
+   ```
+
+2. Drag any `.ARW` photo from Finder into the Terminal window. Its location fills itself in. Now press <kbd>Return</kbd>.
+3. Continue with your app:
+
+**Lightroom Classic.** Restart it. Open a raw photo in the **Develop** module, open the Profile Browser, and
+look for a group called **Profiles**. Pick **HNCS X2D II**.
+*To use it on every new photo,* save a preset that contains only this profile. Then go to **Preferences > Presets**
+and choose that preset as the default for raw files.
+
+**Photoshop.** Restart it and open a raw photo. It opens in Camera Raw first. Open the profile browser there and pick
+**HNCS X2D II**, then continue to Photoshop as usual.
+
+**Lightroom** (the version that keeps your photos in the cloud). It needs one more step: choose
+**File > Import Profiles & Presets**. Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>, paste the folder below, and select the two files that start with your
+camera's name. Sony calls the A7R III `ILCE-7RM3`.
+
+```
+~/Library/Application Support/Adobe/CameraRaw/CameraProfiles
+```
+
+## Pixelmator Pro, Apple Photos, and other apps
+
+These apps develop raw photos in their own way, with their own colour. So HNCS develops the photo first,
+and you open the finished picture in your app.
+
+1. In Terminal, type or paste this, **with a space at the end**:
+
+   ```bash
+   uvx --from git+https://github.com/CLRT19/HNCS hncs render --tiff 
+   ```
+
+2. Drag one or more `.ARW` photos into the Terminal window and press <kbd>Return</kbd>.
+3. Each finished photo appears next to the original, with `-hncs-x2d.tif` at the end of its name.
+   Your raw files are never changed.
+4. Open the TIFF in Pixelmator Pro, or drag it into Photos. It holds 16 bits per colour, so you can keep editing without losing quality.
+
+If you only want to share the photo, leave out `--tiff` and you get a JPEG.
+
+Add any of these to the end of the line:
+
+| Add | To get |
+|---|---|
+| `--look x1d` | the other look |
+| `--ev 0.5` | a brighter photo (`--ev -0.5` for darker) |
+| `-o ~/Desktop` | the results in another folder |
+
+## Which look should I pick?
+
+Hasselblad's own colour has changed over the years, so there are two looks. If you're not sure, start with X2D II.
+
+| Look | Modelled on | Character |
+|---|---|---|
+| **HNCS X2D II** | today's Hasselblad, the X2D II | calm and natural, with soft contrast |
+| **HNCS X1D** | the X1D and X1D II | stronger contrast, with deeper blue skies |
+
+## If something goes wrong
+
+**"command not found: uvx"** Close the Terminal window and open a new one. If that doesn't help, install uv again.
+
+**"Adobe's camera calibration is not installed"** Install Lightroom or the Adobe DNG Converter, then try again.
+
+**The profiles don't show up.** Restart the app first. They only appear for raw photos from the camera they were made for,
+not for JPEGs. In Lightroom Classic, right-click a group in the Profile Browser, choose **Manage Profiles**, and tick **Profiles**.
+
+**I have a different camera.** HNCS works out which camera took your photo, and most cameras that Adobe supports will
+run. Only the Sony A7R III has been tested, so brightness may be a little off on others.
+
+Still stuck? [Open an issue](https://github.com/CLRT19/HNCS/issues) and paste what Terminal said.
