@@ -262,6 +262,8 @@ footer nav { margin-bottom: 1rem; color: #fff; }
 }
 
 /* On phones and in low windows the title sits on brighter snow, so it needs a darker shade. */
+@media (max-width: 24rem) { .bar nav { font-size: 0.6875rem; letter-spacing: 0.04em; } }  /* small phones */
+
 @media (max-width: 45rem), (max-height: 46rem) {
   .headline { background: linear-gradient(transparent, rgb(0 0 0 / 0.67) 30%); }
 }
