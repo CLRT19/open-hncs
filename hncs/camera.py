@@ -6,6 +6,7 @@ and the free DNG Converter. We read it from there; none of it is part of this pr
 
 import os
 import re
+import struct
 import sys
 
 from hncs.dcp import read_dcp, read_tags
@@ -37,14 +38,14 @@ def camera_name(raw_path):
         with open(raw_path, "rb") as file:
             _, tags = read_tags(file.read(1 << 20))
         return f"{tags[_MAKE].split()[0]} {tags[_MODEL]}"
-    except (ValueError, KeyError, IndexError, AttributeError):
-        raise CameraError(f"Cannot tell which camera took {os.path.basename(raw_path)}. "
-                          'Name it with --camera, for example --camera "Sony ILCE-7RM3".') from None
+    except (ValueError, KeyError, IndexError, AttributeError, struct.error):
+        raise CameraError(f"Cannot tell which camera took {os.path.basename(raw_path)}. If it is a raw file, name the "
+                          'camera: hncs install "Sony ILCE-7RM3", or hncs render --camera "Sony ILCE-7RM3".') from None
 
 
 def _key(name):
     """Compare names loosely, and accept makers that repeat their name ("Canon Canon EOS R5")."""
-    words = re.sub(r"[^a-z0-9]+", " ", name.lower()).split()
+    words = re.sub(r"[^a-z0-9+]+", " ", name.lower()).split()
     return tuple(words[1:] if words[:1] == words[1:2] else words)
 
 

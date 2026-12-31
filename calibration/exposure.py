@@ -25,6 +25,7 @@ from hncs.camera import PROFILE_FOLDERS, camera_name, load_calibration
 from hncs.color import apply_look, calibrate, srgb_decode, srgb_encode
 from hncs.dcp import read_dcp
 from hncs.look import LOOKS
+from hncs.raw import decode
 
 STEPS = np.arange(-1.5, 2.6, 0.1)
 WIDTH = 180
@@ -49,12 +50,10 @@ def _profile_look(profile):
 def _matching_spots(path):
     """Small, aligned samples of the raw and its JPEG, away from edges, corners and clipping."""
     with rawpy.imread(path) as raw:
-        native = raw.postprocess(output_color=rawpy.ColorSpace.raw, user_wb=[1, 1, 1, 1], gamma=(1, 1),
-                                 no_auto_bright=True, output_bps=16, half_size=True, user_flip=0)
-        white_balance = np.array(raw.camera_whitebalance[:3])
         jpeg = Image.open(io.BytesIO(raw.extract_thumb().data)).convert("RGB")
+    native, white_balance = decode(path, half_size=True, upright=False)
     size = (WIDTH, round(WIDTH * native.shape[0] / native.shape[1]))
-    native = cv2.resize(native.astype(np.float32) / 65535, size, interpolation=cv2.INTER_AREA)
+    native = cv2.resize(native, size, interpolation=cv2.INTER_AREA)
     target = srgb_decode(np.array(jpeg) / 255).astype(np.float32)
     target = cv2.resize(target, size, interpolation=cv2.INTER_AREA)
     detail = np.log(target.mean(-1) + 1e-3)

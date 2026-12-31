@@ -40,10 +40,35 @@ class FitTest(unittest.TestCase):
         x = np.random.default_rng(1).random((3000, 3)).astype(np.float32) * 0.9
         for look in LOOKS.values():
             with self.subTest(look.name):
-                ours = apply_look(x, look.table, look.curve, 0.3)
-                twin = fit.render(torch.tensor(look.table), torch.tensor(look.curve), torch.tensor(x),
-                                  torch.full((len(x),), 0.3))
+                ours = apply_look(x, look.table, look.curve)
+                twin = fit.render(torch.tensor(look.table), torch.tensor(look.curve), torch.tensor(x))
                 np.testing.assert_allclose(ours, twin.numpy(), atol=2e-3)
+
+    def test_scoring_ignores_exposure_white_balance_and_shading(self):
+        """A sample that differs only in these is a perfect match."""
+        rng = np.random.default_rng(3)
+        source = torch.tensor(rng.random((1500, 3)).astype(np.float32) * 0.5)
+        edge = torch.tensor(rng.random(1500).astype(np.float32))
+        look = LOOKS["x2d"]
+        table, curve = torch.tensor(look.table), torch.tensor(look.curve)
+        conditions = torch.tensor([0.30, -0.06, 0.08, -0.20, -0.10])
+        target = fit.render(table, curve, fit.apply_conditions(source, edge, conditions))
+        scene = fit.Scene("test", "x2d", "x2d", "test", False, source, target, edge)
+        result = evaluate.score(lambda prophoto: fit.render(table, curve, prophoto), scene)
+        self.assertLess(result["matched"], 0.15)
+        self.assertGreater(result["exposure"], 1)
+
+
+class LutTest(unittest.TestCase):
+    def test_a_neutral_lut_changes_nothing(self):
+        steps = np.linspace(0, 1, 5)
+        with tempfile.NamedTemporaryFile("w", suffix=".cube") as file:
+            file.write("LUT_3D_SIZE 5\n")
+            file.writelines(f"{r} {g} {b}\n" for b in steps for g in steps for r in steps)
+            file.flush()
+            cube = evaluate.read_cube(file.name)
+        rgb = torch.rand(500, 3, generator=torch.Generator().manual_seed(0))
+        np.testing.assert_allclose(evaluate._look_up(cube, rgb).numpy(), rgb.numpy(), atol=1e-6)
 
 
 class ScoresTest(unittest.TestCase):
@@ -53,23 +78,29 @@ class ScoresTest(unittest.TestCase):
         with open(evaluate.SCORES, encoding="utf-8") as file:
             self.scores = json.load(file)
         with open(evaluate.BASELINES, encoding="utf-8") as file:
-            self.baselines = json.load(file)["scores"]
-        self.assertEqual(self.scores.keys(), self.baselines.keys())
+            self.baselines = json.load(file)
 
     def test_closer_than_every_alternative(self):
-        ours = list(self.scores.values())
-        for name in next(iter(self.baselines.values())):
-            with self.subTest(name):
-                other = [self.baselines[group][name] for group in self.scores]
-                self.assertGreater(evaluate.compare(ours, other)["low"], 0)
+        for part, ours in self.scores.items():
+            for name, scores in self.baselines[part].items():
+                for kind in evaluate.KINDS:
+                    with self.subTest(name, part=part, kind=kind):
+                        self.assertEqual(scores.keys(), ours.keys())
+                        pairs = [(ours[shoot][kind], scores[shoot][kind]) for shoot in ours]
+                        self.assertGreater(evaluate.compare(*zip(*pairs))["low"], 0)
 
     def test_documentation_quotes_the_recorded_scores(self):
-        means = [np.mean(list(self.scores.values()))]
-        for name in next(iter(self.baselines.values())):
-            means.append(np.mean([row[name] for row in self.baselines.values()]))
+        expected = [[f"{np.mean([row[kind] for row in scores.values()]):.2f}" for kind in evaluate.KINDS]
+                    for scores in (self.scores["fixed tone"], *self.baselines["fixed tone"].values())]
         with open(os.path.join(ROOT, "docs", "accuracy.md"), encoding="utf-8") as file:
-            table = re.findall(r"^\|[^|]+\| \**(\d+\.\d+)\** \|", file.read(), re.M)
-        self.assertEqual(sorted(table), sorted(f"{mean:.2f}" for mean in means))
+            text = file.read()
+        table = re.findall(r"^\|[^|]+\| \**(\d+\.\d+)\** \| (\d+\.\d+) \|", text, re.M)
+        self.assertEqual(sorted(map(list, table)), sorted(expected))
+
+        rows = list(self.scores["fixed tone"].values())
+        expected = [[row["matched"] for row in rows if row["body"] == body] for body in {row["body"] for row in rows}]
+        table = re.findall(r"^\|[^|]+\| (\d+) \| (\d+\.\d+) \|", text, re.M)
+        self.assertEqual(sorted(table), sorted((str(len(values)), f"{np.mean(values):.2f}") for values in expected))
 
     def test_comparison_can_be_inconclusive(self):
         result = evaluate.compare([1, 2, 3, 4], [2, 1, 4, 3])

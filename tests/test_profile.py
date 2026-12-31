@@ -92,6 +92,29 @@ class CameraTest(FolderTest):
         with self.assertRaisesRegex(camera.CameraError, "--camera"):
             camera.camera_name(unknown)
 
+    def test_a_plus_in_a_name_counts(self):
+        fakes.install(self.folder, "Phase One P45")
+        with self.assertRaises(camera.CameraError):
+            camera.load_calibration("Phase One P45+", [self.folder])
+
+    def test_render_reports_bad_files_and_carries_on(self):
+        broken = os.path.join(self.folder, "broken.ARW")
+        with open(broken, "wb") as file:
+            file.write(b"II*\0" + struct.pack("<I", 8))  # cut short
+        output, errors = io.StringIO(), io.StringIO()
+        image = np.zeros((4, 6, 3), np.float32)
+        good = [os.path.join(self.folder, folder, "photo.ARW") for folder in ("a", "b")]
+        for path in good:
+            os.mkdir(os.path.dirname(path))
+            with open(path, "wb") as file:
+                file.write(b"any raw format")
+        with (mock.patch.object(cli, "render", side_effect=[camera.CameraError("broken"), image, image]),
+              contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors)):
+            self.assertEqual(cli.main(["render", broken, *good, "-o", os.path.join(self.folder, "out")]), 1)
+        self.assertIn("broken", errors.getvalue())
+        self.assertEqual(sorted(os.listdir(os.path.join(self.folder, "out"))),
+                         ["photo-hncs-x2d-2.jpg", "photo-hncs-x2d.jpg"])  # same name, but nothing is overwritten
+
     def test_install_command(self):
         fakes.install(self.folder)
         output, errors = io.StringIO(), io.StringIO()
@@ -100,10 +123,12 @@ class CameraTest(FolderTest):
             folder = os.path.join(self.folder, "out")
             self.assertEqual(cli.main(["install", fakes.CAMERA, "-o", folder]), 0)
             self.assertEqual(cli.main(["install", "Foo Bar", "-o", folder]), 1)
+            self.assertEqual(cli.main(["install", "missing.ARW", "-o", folder]), 1)
         names = [read_dcp(os.path.join(folder, name))["ProfileName"] for name in sorted(os.listdir(folder))]
         self.assertEqual(names, ["HNCS X1D", "HNCS X2D II"])
         self.assertIn(folder, output.getvalue())
         self.assertIn("Foo Bar", errors.getvalue())
+        self.assertIn("no file missing.ARW", errors.getvalue())
 
 
 if __name__ == "__main__":

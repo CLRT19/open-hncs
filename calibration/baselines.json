@@ -1,165 +1,602 @@
 {
- "note": "Per-scene CIEDE2000 of the alternatives, measured at commit ced5b38, the last one that contains their code. The .cube files are third-party and not included.",
- "scores": {
-  "00378": {
-   "apply_hncs, as shipped": 5.5514,
-   "apply_hncs + best exposure": 5.0505,
-   "hybrid_engine, as shipped": 8.065,
-   "hybrid_engine + best exposure": 8.065,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 2.6023,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.9493
+ "fixed tone": {
+  "X1D II LUT": {
+   "x1d-00378": {
+    "body": "x1d",
+    "matched": 2.1959,
+    "exposure": 2.5828
+   },
+   "x1d-B0000994": {
+    "body": "x1d",
+    "matched": 1.2492,
+    "exposure": 1.8171
+   },
+   "x1d-B0001395": {
+    "body": "x1d",
+    "matched": 2.4936,
+    "exposure": 3.7093
+   },
+   "x1d-RawDB_X1DII_ISO100": {
+    "body": "x1d",
+    "matched": 1.5124,
+    "exposure": 2.2747
+   },
+   "x1d-RawDB_X1D_ISO1600": {
+    "body": "x1d",
+    "matched": 1.8442,
+    "exposure": 2.0763
+   },
+   "x1d-x1d-II-sample-01": {
+    "body": "x1d",
+    "matched": 1.0789,
+    "exposure": 1.7924
+   },
+   "x1d-x1d-II-sample-02": {
+    "body": "x1d",
+    "matched": 1.8815,
+    "exposure": 3.8014
+   },
+   "x1d-x1d-II-sample-06": {
+    "body": "x1d",
+    "matched": 0.7286,
+    "exposure": 3.6005
+   },
+   "x1d-x1d-II-sample-09": {
+    "body": "x1d",
+    "matched": 1.831,
+    "exposure": 3.4461
+   },
+   "x1d-x1d-xcd45-01": {
+    "body": "x1d",
+    "matched": 1.8049,
+    "exposure": 4.2302
+   },
+   "x1d-x1d-xcd45-03": {
+    "body": "x1d",
+    "matched": 1.4558,
+    "exposure": 1.6027
+   },
+   "x1d-x1d-xcd45-04": {
+    "body": "x1d",
+    "matched": 1.5111,
+    "exposure": 2.3642
+   },
+   "x2d-B0005227": {
+    "body": "x2d",
+    "matched": 2.7224,
+    "exposure": 3.7484
+   },
+   "x2d-B0005493": {
+    "body": "x2d",
+    "matched": 1.7974,
+    "exposure": 2.5343
+   },
+   "x2d-B0005534": {
+    "body": "x2d",
+    "matched": 1.7367,
+    "exposure": 2.0276
+   },
+   "x2d-B0005784": {
+    "body": "x2d",
+    "matched": 1.2608,
+    "exposure": 1.4599
+   },
+   "x2d-chart": {
+    "body": "x2d",
+    "matched": 2.5257,
+    "exposure": 2.7588
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 1.5559,
+    "exposure": 1.7778
+   },
+   "x2d100c-backyard": {
+    "body": "x2d100c",
+    "matched": 1.4266,
+    "exposure": 3.0926
+   },
+   "x2d100c-studio-a": {
+    "body": "x2d100c",
+    "matched": 1.1359,
+    "exposure": 1.4352
+   },
+   "x2d100c-studio-b": {
+    "body": "x2d100c",
+    "matched": 0.8881,
+    "exposure": 1.3064
+   }
   },
-  "B0000994": {
-   "apply_hncs, as shipped": 3.3215,
-   "apply_hncs + best exposure": 2.5621,
-   "hybrid_engine, as shipped": 4.7841,
-   "hybrid_engine + best exposure": 3.872,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 1.7604,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 2.7325
+  "Portrait LUT": {
+   "x1d-00378": {
+    "body": "x1d",
+    "matched": 2.7375,
+    "exposure": 3.9174
+   },
+   "x1d-B0000994": {
+    "body": "x1d",
+    "matched": 2.2687,
+    "exposure": 2.6889
+   },
+   "x1d-B0001395": {
+    "body": "x1d",
+    "matched": 3.0374,
+    "exposure": 4.2853
+   },
+   "x1d-RawDB_X1DII_ISO100": {
+    "body": "x1d",
+    "matched": 1.8895,
+    "exposure": 2.8144
+   },
+   "x1d-RawDB_X1D_ISO1600": {
+    "body": "x1d",
+    "matched": 2.0922,
+    "exposure": 2.299
+   },
+   "x1d-x1d-II-sample-01": {
+    "body": "x1d",
+    "matched": 1.6048,
+    "exposure": 2.2906
+   },
+   "x1d-x1d-II-sample-02": {
+    "body": "x1d",
+    "matched": 2.3956,
+    "exposure": 4.1795
+   },
+   "x1d-x1d-II-sample-06": {
+    "body": "x1d",
+    "matched": 1.0684,
+    "exposure": 2.7571
+   },
+   "x1d-x1d-II-sample-09": {
+    "body": "x1d",
+    "matched": 1.9841,
+    "exposure": 3.6125
+   },
+   "x1d-x1d-xcd45-01": {
+    "body": "x1d",
+    "matched": 1.5547,
+    "exposure": 3.5352
+   },
+   "x1d-x1d-xcd45-03": {
+    "body": "x1d",
+    "matched": 2.4681,
+    "exposure": 2.9014
+   },
+   "x1d-x1d-xcd45-04": {
+    "body": "x1d",
+    "matched": 2.5766,
+    "exposure": 3.5717
+   },
+   "x2d-B0005227": {
+    "body": "x2d",
+    "matched": 3.6281,
+    "exposure": 4.2902
+   },
+   "x2d-B0005493": {
+    "body": "x2d",
+    "matched": 2.4642,
+    "exposure": 3.2157
+   },
+   "x2d-B0005534": {
+    "body": "x2d",
+    "matched": 2.4207,
+    "exposure": 2.7166
+   },
+   "x2d-B0005784": {
+    "body": "x2d",
+    "matched": 2.0265,
+    "exposure": 2.5323
+   },
+   "x2d-chart": {
+    "body": "x2d",
+    "matched": 3.1754,
+    "exposure": 3.4732
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 2.5794,
+    "exposure": 3.0909
+   },
+   "x2d100c-backyard": {
+    "body": "x2d100c",
+    "matched": 2.3457,
+    "exposure": 3.7259
+   },
+   "x2d100c-studio-a": {
+    "body": "x2d100c",
+    "matched": 2.0606,
+    "exposure": 2.2834
+   },
+   "x2d100c-studio-b": {
+    "body": "x2d100c",
+    "matched": 1.4416,
+    "exposure": 1.8359
+   }
   },
-  "B0001395": {
-   "apply_hncs, as shipped": 9.0269,
-   "apply_hncs + best exposure": 5.6964,
-   "hybrid_engine, as shipped": 13.2641,
-   "hybrid_engine + best exposure": 13.2641,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.6874,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.3615
+  "Original repo": {
+   "x1d-00378": {
+    "body": "x1d",
+    "matched": 4.0619,
+    "exposure": 4.9923
+   },
+   "x1d-B0000994": {
+    "body": "x1d",
+    "matched": 2.4373,
+    "exposure": 2.5752
+   },
+   "x1d-B0001395": {
+    "body": "x1d",
+    "matched": 4.9338,
+    "exposure": 5.715
+   },
+   "x1d-RawDB_X1DII_ISO100": {
+    "body": "x1d",
+    "matched": 5.0361,
+    "exposure": 5.9172
+   },
+   "x1d-RawDB_X1D_ISO1600": {
+    "body": "x1d",
+    "matched": 4.9704,
+    "exposure": 5.1661
+   },
+   "x1d-x1d-II-sample-01": {
+    "body": "x1d",
+    "matched": 4.3853,
+    "exposure": 4.7527
+   },
+   "x1d-x1d-II-sample-02": {
+    "body": "x1d",
+    "matched": 8.6068,
+    "exposure": 9.5684
+   },
+   "x1d-x1d-II-sample-06": {
+    "body": "x1d",
+    "matched": 4.3798,
+    "exposure": 5.3303
+   },
+   "x1d-x1d-II-sample-09": {
+    "body": "x1d",
+    "matched": 5.5469,
+    "exposure": 6.5776
+   },
+   "x1d-x1d-xcd45-01": {
+    "body": "x1d",
+    "matched": 3.6869,
+    "exposure": 4.6654
+   },
+   "x1d-x1d-xcd45-03": {
+    "body": "x1d",
+    "matched": 3.5058,
+    "exposure": 3.9966
+   },
+   "x1d-x1d-xcd45-04": {
+    "body": "x1d",
+    "matched": 3.1074,
+    "exposure": 3.3974
+   },
+   "x2d-B0005227": {
+    "body": "x2d",
+    "matched": 5.2382,
+    "exposure": 5.3667
+   },
+   "x2d-B0005493": {
+    "body": "x2d",
+    "matched": 5.2858,
+    "exposure": 5.766
+   },
+   "x2d-B0005534": {
+    "body": "x2d",
+    "matched": 5.9359,
+    "exposure": 6.6318
+   },
+   "x2d-B0005784": {
+    "body": "x2d",
+    "matched": 3.5971,
+    "exposure": 4.2088
+   },
+   "x2d-chart": {
+    "body": "x2d",
+    "matched": 4.9208,
+    "exposure": 5.1962
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 4.631,
+    "exposure": 5.1368
+   },
+   "x2d100c-backyard": {
+    "body": "x2d100c",
+    "matched": 4.3237,
+    "exposure": 4.9142
+   },
+   "x2d100c-studio-a": {
+    "body": "x2d100c",
+    "matched": 2.6568,
+    "exposure": 3.4017
+   },
+   "x2d100c-studio-b": {
+    "body": "x2d100c",
+    "matched": 3.0943,
+    "exposure": 3.5638
+   }
   },
-  "X2DII_B0000044": {
-   "apply_hncs, as shipped": 15.3055,
-   "apply_hncs + best exposure": 5.4847,
-   "hybrid_engine, as shipped": 12.2546,
-   "hybrid_engine + best exposure": 10.579,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.0475,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.7592
+  "Original repo, hybrid engine": {
+   "x1d-00378": {
+    "body": "x1d",
+    "matched": 5.6111,
+    "exposure": 7.9484
+   },
+   "x1d-B0000994": {
+    "body": "x1d",
+    "matched": 3.5602,
+    "exposure": 3.8549
+   },
+   "x1d-B0001395": {
+    "body": "x1d",
+    "matched": 12.3986,
+    "exposure": 13.7119
+   },
+   "x1d-RawDB_X1DII_ISO100": {
+    "body": "x1d",
+    "matched": 4.3221,
+    "exposure": 4.8589
+   },
+   "x1d-RawDB_X1D_ISO1600": {
+    "body": "x1d",
+    "matched": 6.7967,
+    "exposure": 7.5139
+   },
+   "x1d-x1d-II-sample-01": {
+    "body": "x1d",
+    "matched": 2.3258,
+    "exposure": 3.8483
+   },
+   "x1d-x1d-II-sample-02": {
+    "body": "x1d",
+    "matched": 3.7062,
+    "exposure": 5.709
+   },
+   "x1d-x1d-II-sample-06": {
+    "body": "x1d",
+    "matched": 1.9359,
+    "exposure": 3.0623
+   },
+   "x1d-x1d-II-sample-09": {
+    "body": "x1d",
+    "matched": 1.988,
+    "exposure": 3.177
+   },
+   "x1d-x1d-xcd45-01": {
+    "body": "x1d",
+    "matched": 2.8017,
+    "exposure": 3.5801
+   },
+   "x1d-x1d-xcd45-03": {
+    "body": "x1d",
+    "matched": 6.5021,
+    "exposure": 8.6876
+   },
+   "x1d-x1d-xcd45-04": {
+    "body": "x1d",
+    "matched": 3.5332,
+    "exposure": 4.0301
+   },
+   "x2d-B0005227": {
+    "body": "x2d",
+    "matched": 5.284,
+    "exposure": 5.9898
+   },
+   "x2d-B0005493": {
+    "body": "x2d",
+    "matched": 3.1527,
+    "exposure": 3.8573
+   },
+   "x2d-B0005534": {
+    "body": "x2d",
+    "matched": 3.7201,
+    "exposure": 4.1329
+   },
+   "x2d-B0005784": {
+    "body": "x2d",
+    "matched": 9.8429,
+    "exposure": 13.6306
+   },
+   "x2d-chart": {
+    "body": "x2d",
+    "matched": 9.006,
+    "exposure": 9.2018
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 8.9805,
+    "exposure": 11.0109
+   },
+   "x2d100c-backyard": {
+    "body": "x2d100c",
+    "matched": 5.2825,
+    "exposure": 6.0446
+   },
+   "x2d100c-studio-a": {
+    "body": "x2d100c",
+    "matched": 5.6628,
+    "exposure": 7.8916
+   },
+   "x2d100c-studio-b": {
+    "body": "x2d100c",
+    "matched": 3.735,
+    "exposure": 4.7909
+   }
+  }
+ },
+ "adaptive tone": {
+  "X1D II LUT": {
+   "x2d-B0000044": {
+    "body": "x2d",
+    "matched": 1.7936,
+    "exposure": 3.0082
+   },
+   "x2d-B0000125": {
+    "body": "x2d",
+    "matched": 3.9208,
+    "exposure": 4.3333
+   },
+   "x2d-B0000239": {
+    "body": "x2d",
+    "matched": 2.2332,
+    "exposure": 2.5994
+   },
+   "x2d-B0000241": {
+    "body": "x2d",
+    "matched": 3.7919,
+    "exposure": 4.291
+   },
+   "x2d-B0000251": {
+    "body": "x2d",
+    "matched": 2.4148,
+    "exposure": 2.6338
+   },
+   "x2d-burano": {
+    "body": "x2d",
+    "matched": 2.7789,
+    "exposure": 3.1478
+   },
+   "x2d-grand-canal": {
+    "body": "x2d",
+    "matched": 2.5404,
+    "exposure": 3.7155
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 2.9182,
+    "exposure": 3.3096
+   }
   },
-  "X2DII_B0000125": {
-   "apply_hncs, as shipped": 7.8018,
-   "apply_hncs + best exposure": 3.8156,
-   "hybrid_engine, as shipped": 6.4068,
-   "hybrid_engine + best exposure": 6.1892,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 4.1018,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.444
+  "Portrait LUT": {
+   "x2d-B0000044": {
+    "body": "x2d",
+    "matched": 2.5358,
+    "exposure": 3.7216
+   },
+   "x2d-B0000125": {
+    "body": "x2d",
+    "matched": 4.1319,
+    "exposure": 4.633
+   },
+   "x2d-B0000239": {
+    "body": "x2d",
+    "matched": 2.6906,
+    "exposure": 3.2984
+   },
+   "x2d-B0000241": {
+    "body": "x2d",
+    "matched": 4.232,
+    "exposure": 4.8169
+   },
+   "x2d-B0000251": {
+    "body": "x2d",
+    "matched": 2.2933,
+    "exposure": 2.5356
+   },
+   "x2d-burano": {
+    "body": "x2d",
+    "matched": 3.4692,
+    "exposure": 3.8324
+   },
+   "x2d-grand-canal": {
+    "body": "x2d",
+    "matched": 2.9881,
+    "exposure": 4.3321
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 3.2261,
+    "exposure": 3.8632
+   }
   },
-  "X2DII_B0000203": {
-   "apply_hncs, as shipped": 5.792,
-   "apply_hncs + best exposure": 5.0646,
-   "hybrid_engine, as shipped": 7.7957,
-   "hybrid_engine + best exposure": 6.4808,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.9496,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.5465
+  "Original repo": {
+   "x2d-B0000044": {
+    "body": "x2d",
+    "matched": 3.9657,
+    "exposure": 5.3904
+   },
+   "x2d-B0000125": {
+    "body": "x2d",
+    "matched": 3.3198,
+    "exposure": 3.8041
+   },
+   "x2d-B0000239": {
+    "body": "x2d",
+    "matched": 3.5851,
+    "exposure": 3.9254
+   },
+   "x2d-B0000241": {
+    "body": "x2d",
+    "matched": 4.8352,
+    "exposure": 5.3713
+   },
+   "x2d-B0000251": {
+    "body": "x2d",
+    "matched": 2.2659,
+    "exposure": 2.3731
+   },
+   "x2d-burano": {
+    "body": "x2d",
+    "matched": 4.2874,
+    "exposure": 4.5245
+   },
+   "x2d-grand-canal": {
+    "body": "x2d",
+    "matched": 5.5473,
+    "exposure": 6.0906
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 4.3981,
+    "exposure": 4.8703
+   }
   },
-  "X2DII_B0000204": {
-   "apply_hncs, as shipped": 4.4008,
-   "apply_hncs + best exposure": 4.0241,
-   "hybrid_engine, as shipped": 5.7757,
-   "hybrid_engine + best exposure": 5.7757,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 2.4657,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.2814
-  },
-  "X2DII_B00002333FR1756808191": {
-   "apply_hncs, as shipped": 14.2967,
-   "apply_hncs + best exposure": 5.9634,
-   "hybrid_engine, as shipped": 8.7231,
-   "hybrid_engine + best exposure": 5.6956,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 4.099,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.5534
-  },
-  "X2DII_B0000239": {
-   "apply_hncs, as shipped": 9.0408,
-   "apply_hncs + best exposure": 3.948,
-   "hybrid_engine, as shipped": 9.1504,
-   "hybrid_engine + best exposure": 5.1899,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 2.8286,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.3028
-  },
-  "X2DII_B0000241": {
-   "apply_hncs, as shipped": 10.3491,
-   "apply_hncs + best exposure": 5.307,
-   "hybrid_engine, as shipped": 7.6421,
-   "hybrid_engine + best exposure": 5.6214,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 4.238,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.8973
-  },
-  "X2DII_B0000246": {
-   "apply_hncs, as shipped": 7.5476,
-   "apply_hncs + best exposure": 6.3942,
-   "hybrid_engine, as shipped": 8.4493,
-   "hybrid_engine + best exposure": 5.0836,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.4173,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.3152
-  },
-  "X2DII_B0000251": {
-   "apply_hncs, as shipped": 6.5245,
-   "apply_hncs + best exposure": 2.4743,
-   "hybrid_engine, as shipped": 6.1859,
-   "hybrid_engine + best exposure": 3.3189,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 2.7323,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 2.6395
-  },
-  "X2DII_chart": {
-   "apply_hncs, as shipped": 5.1215,
-   "apply_hncs + best exposure": 5.1215,
-   "hybrid_engine, as shipped": 12.0864,
-   "hybrid_engine + best exposure": 9.3002,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.0068,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.6391
-  },
-  "x1d-II-sample-01": {
-   "apply_hncs, as shipped": 10.3328,
-   "apply_hncs + best exposure": 4.8293,
-   "hybrid_engine, as shipped": 3.8376,
-   "hybrid_engine + best exposure": 3.8376,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 1.7084,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 2.2396
-  },
-  "x1d-II-sample-02": {
-   "apply_hncs, as shipped": 12.9421,
-   "apply_hncs + best exposure": 9.5267,
-   "hybrid_engine, as shipped": 5.1904,
-   "hybrid_engine + best exposure": 5.1904,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.7294,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 4.1667
-  },
-  "x1d-II-sample-06": {
-   "apply_hncs, as shipped": 10.6794,
-   "apply_hncs + best exposure": 5.2693,
-   "hybrid_engine, as shipped": 7.2343,
-   "hybrid_engine + best exposure": 3.0755,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.4063,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 2.7102
-  },
-  "x1d-II-sample-09": {
-   "apply_hncs, as shipped": 19.1976,
-   "apply_hncs + best exposure": 6.4667,
-   "hybrid_engine, as shipped": 3.1815,
-   "hybrid_engine + best exposure": 3.1815,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 3.3922,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.6861
-  },
-  "x1d-xcd45-01": {
-   "apply_hncs, as shipped": 14.208,
-   "apply_hncs + best exposure": 4.6185,
-   "hybrid_engine, as shipped": 3.6423,
-   "hybrid_engine + best exposure": 3.6423,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 4.1626,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.4597
-  },
-  "x1d-xcd45-03": {
-   "apply_hncs, as shipped": 3.7713,
-   "apply_hncs + best exposure": 3.7713,
-   "hybrid_engine, as shipped": 8.6001,
-   "hybrid_engine + best exposure": 8.6001,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 1.644,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 2.8044
-  },
-  "x1d-xcd45-04": {
-   "apply_hncs, as shipped": 3.2006,
-   "apply_hncs + best exposure": 3.2006,
-   "hybrid_engine, as shipped": 3.9362,
-   "hybrid_engine + best exposure": 3.9362,
-   "Hasselblad_X1DII_sRGB_33 + best exposure and curve": 2.4351,
-   "Hasselblad_Portrait_33_sRGB + best exposure and curve": 3.5437
+  "Original repo, hybrid engine": {
+   "x2d-B0000044": {
+    "body": "x2d",
+    "matched": 3.8277,
+    "exposure": 10.6487
+   },
+   "x2d-B0000125": {
+    "body": "x2d",
+    "matched": 5.4392,
+    "exposure": 6.2814
+   },
+   "x2d-B0000239": {
+    "body": "x2d",
+    "matched": 4.5697,
+    "exposure": 5.1558
+   },
+   "x2d-B0000241": {
+    "body": "x2d",
+    "matched": 5.1036,
+    "exposure": 5.615
+   },
+   "x2d-B0000251": {
+    "body": "x2d",
+    "matched": 2.9272,
+    "exposure": 3.1619
+   },
+   "x2d-burano": {
+    "body": "x2d",
+    "matched": 5.4039,
+    "exposure": 6.0857
+   },
+   "x2d-grand-canal": {
+    "body": "x2d",
+    "matched": 4.3755,
+    "exposure": 5.2954
+   },
+   "x2d-sunset-portrait": {
+    "body": "x2d",
+    "matched": 8.8903,
+    "exposure": 9.7882
+   }
   }
  }
 }

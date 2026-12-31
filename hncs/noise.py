@@ -4,28 +4,39 @@ Brightness is left alone, so fine detail and natural grain stay. This is also wh
 does by default.
 """
 
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 from scipy.ndimage import uniform_filter
 
 WINDOW = 17  # pixels; wide enough to average out blotches, narrow enough to follow edges
+_ROWS = 512  # work through the photo in strips, to save memory
+_THREADS = 4
 
 
-def _smooth(channel):
-    """Average flat areas and keep real colour detail, judged by the photo's own noise level."""
+def _color(native, gain):
+    """Brightness, red minus green and blue minus green, all as square roots.
+
+    On square roots, noise is about equally strong in dark and bright areas."""
+    r, g, b = np.moveaxis(np.sqrt(native * gain), -1, 0)
+    return (r + 2 * g + b) / 4, r - g, b - g
+
+
+def _statistics(channel):
     mean = uniform_filter(channel, WINDOW)
-    variance = np.maximum(uniform_filter(channel * channel, WINDOW) - mean * mean, 0)
-    noise = np.percentile(variance[::8, ::8], 25)  # the flattest quarter of the photo shows only noise
+    return mean, np.maximum(uniform_filter(channel * channel, WINDOW) - mean * mean, 0)
+
+
+def _smooth(channel, noise):
+    """Average flat areas and keep real colour detail, judged by the photo's own noise level."""
+    mean, variance = _statistics(channel)
     keep = np.maximum(variance - 2 * noise, 0) / np.maximum(variance, 1e-12)
     return mean + keep * (channel - mean)
 
 
-def reduce_color_noise(native, white_balance):
-    """Clean linear camera RGB. Works on square roots, where noise is about equally strong everywhere."""
-    gain = np.asarray(white_balance[:3], dtype=np.float32)
-    gain = gain / gain[1]
-    r, g, b = np.moveaxis(np.sqrt(native * gain), -1, 0)
-    brightness = (r + 2 * g + b) / 4
-    red, blue = _smooth(r - g), _smooth(b - g)
+def _clean(native, gain, noise):
+    brightness, red, blue = _color(native, gain)
+    red, blue = _smooth(red, noise[0]), _smooth(blue, noise[1])
     green = brightness - (red + blue) / 4
     clean = np.maximum(np.stack([green + red, green, green + blue], -1), 0) ** 2 / gain
 
@@ -33,3 +44,24 @@ def reduce_color_noise(native, white_balance):
     # Give every area back the average colour it had.
     area = (WINDOW, WINDOW, 1)
     return clean * (uniform_filter(native, area) + 1e-6) / (uniform_filter(clean, area) + 1e-6)
+
+
+def reduce_color_noise(native, white_balance):
+    """Return a cleaned copy of linear camera RGB."""
+    gain = np.asarray(white_balance[:3], dtype=np.float32)
+    gain = gain / gain[1]
+    tops = range(0, len(native), _ROWS)
+
+    def variances(top):
+        channels = _color(native[top:top + _ROWS], gain)[1:]
+        return np.stack([_statistics(channel)[1][::8, ::8].ravel() for channel in channels])
+
+    def strip(top):
+        start = max(top - 2 * WINDOW, 0)  # look beyond the strip, so that no seams appear
+        cleaned = _clean(native[start:top + _ROWS + 2 * WINDOW], gain, noise)
+        return cleaned[top - start:top - start + _ROWS]
+
+    with ThreadPoolExecutor(_THREADS) as pool:
+        # The flattest quarter of the photo shows only noise.
+        noise = np.percentile(np.concatenate(list(pool.map(variances, tops)), 1), 25, axis=1)
+        return np.concatenate(list(pool.map(strip, tops)))

@@ -43,17 +43,19 @@ You need a raw photo from your camera, a file ending in `.ARW`. Install these tw
 Run this once, with any raw photo from your camera:
 
 ```bash
-uvx --from git+https://github.com/CLRT19/HNCS hncs install photo.ARW
+uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install photo.ARW
 ```
 
 Restart the app and open a raw photo. Choose **HNCS X2D II** from the profiles. That's it, for every photo from now on.
+
+In the cloud version of Lightroom, also choose **File > Import Profiles & Presets** once. The [guide](docs/guide.md#lightroom-and-photoshop) shows how.
 
 ### Pixelmator Pro, Apple Photos, and other apps
 
 Let HNCS develop the photo, then open the result in your app:
 
 ```bash
-uvx --from git+https://github.com/CLRT19/HNCS hncs render --tiff photo.ARW
+uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render --tiff photo.ARW
 ```
 
 You get a 16-bit TIFF, with plenty of room for more editing. Leave out `--tiff` for a JPEG that is ready to share.
@@ -66,11 +68,13 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/accuracy-dark.svg">
-  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: this project 2.5, X1D II LUT 3.1, Portrait LUT 3.7, original HNCS repo 4.9">
+  <img src="docs/images/accuracy-light.svg" alt="Average colour difference from Hasselblad: this project 1.2, X1D II LUT 1.6, Portrait LUT 2.3, original HNCS repo 4.5">
 </picture>
 
-We rendered 20 Hasselblad raw photos and compared each one with Hasselblad's own version of it.
-Every photo was one the look had never seen. A difference of 1 is about the smallest an eye can notice.
+We rendered Hasselblad raw photos from 21 different shoots, and compared each one with Hasselblad's own version of it.
+Every shoot was one the look had never seen. A difference of 1 is about the smallest an eye can notice.
+
+This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
 
 [See how it was measured](docs/accuracy.md)
 

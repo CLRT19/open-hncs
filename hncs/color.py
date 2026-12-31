@@ -56,7 +56,10 @@ def hsv_to_rgb(hue, saturation, value):
 
 def apply_hsv_table(rgb, table):
     """Adjust colours with table[hue, saturation, value] = (hue shift in degrees, saturation
-    scale, value scale), interpolating between entries. The value axis is sRGB-encoded."""
+    scale, value scale), interpolating between entries.
+
+    Following the DNG standard, a table with several value steps looks up and scales the
+    sRGB-encoded value. A table with a single step scales the linear value."""
     hues, saturations, values = table.shape[:3]
     h, s, v = rgb_to_hsv(rgb)
 
@@ -69,9 +72,11 @@ def apply_hsv_table(rgb, table):
     i = np.minimum(pos.astype(np.intp), saturations - 2)
     saturation_nodes = ((i, 1 - (pos - i)), (i + 1, pos - i))
 
+    encoded = values > 1
     value_nodes = ((0, 1.0),)
-    if values > 1:
-        pos = srgb_encode(np.clip(v, 0, 1)) * (values - 1)
+    if encoded:
+        v = srgb_encode(np.clip(v, 0, 1))
+        pos = v * (values - 1)
         i = np.minimum(pos.astype(np.intp), values - 2)
         value_nodes = ((i, 1 - (pos - i)), (i + 1, pos - i))
 
@@ -82,9 +87,10 @@ def apply_hsv_table(rgb, table):
                 change = change + (a * b * c)[..., None] * table[i, j, k]
 
     # Limit the value here. Clipping each channel afterwards would shift the hue.
+    v = np.clip(v * change[..., 2], 0, 1)
     return hsv_to_rgb((h + change[..., 0] / 60) % 6,
                       np.clip(s * change[..., 1], 0, 1),
-                      np.clip(v * change[..., 2], 0, 1))
+                      srgb_decode(v) if encoded else v)
 
 
 def apply_tone_curve(rgb, curve):
@@ -130,7 +136,8 @@ def calibrate(native, white_balance, profile):
     weight = warm_weight(profile, neutral)
 
     def blend(name):
-        return weight * profile[name + "1"] + (1 - weight) * profile[name + "2"]
+        warm = profile[name + "1"]
+        return weight * warm + (1 - weight) * profile.get(name + "2", warm)
 
     matrix = (XYZ_TO_PROPHOTO @ blend("ForwardMatrix").reshape(3, 3)).astype(native.dtype)
     balanced = np.clip(native / neutral.astype(native.dtype), 0, 1)

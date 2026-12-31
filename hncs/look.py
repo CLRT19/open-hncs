@@ -11,7 +11,7 @@ _DATA = os.path.join(os.path.dirname(__file__), "looks.npz")
 
 # Lightroom gives each camera a hidden exposure lift. It is not stored in any profile, so it was
 # measured, by matching Adobe's "Camera Standard" to the camera's own JPEGs (calibration/exposure.py).
-ADOBE_BASELINE_EV = {"Sony ILCE-7RM3": 0.10}
+ADOBE_BASELINE_EV = {"Sony ILCE-7RM3": 0.15, "Sony ILCE-7RM3A": 0.15}
 
 
 @dataclass(frozen=True)
@@ -41,7 +41,8 @@ class Look:
     def profile(self, calibration):
         """Combine a camera's calibration with this look, ready for write_dcp()."""
         camera = {tag: value for tag, value in calibration.items()
-                  if tag.startswith(("ColorMatrix", "ForwardMatrix", "HueSatMap", "CalibrationIlluminant"))}
+                  if tag.startswith(("ColorMatrix", "ForwardMatrix", "HueSatMap", "CalibrationIlluminant",
+                                     "ProfileCalibrationSignature"))}
         x = np.linspace(0, 1, 256)
         y = np.interp(x, np.linspace(0, 1, len(self.curve)), self.curve)
         return {
@@ -60,6 +61,6 @@ class Look:
 
 
 LOOKS = {look.key: look for look in (
-    Look("x2d", "HNCS X2D II", exposure=0.20),
-    Look("x1d", "HNCS X1D", exposure=0.50),
+    Look("x2d", "HNCS X2D II", exposure=0.50),
+    Look("x1d", "HNCS X1D", exposure=0.35),
 )}

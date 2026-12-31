@@ -4,10 +4,15 @@ import argparse
 import os
 import sys
 
+import rawpy
+
 from hncs.camera import YOUR_PROFILES, CameraError, camera_name, load_calibration
 from hncs.dcp import write_dcp
 from hncs.look import LOOKS
-from hncs.raw import render, save
+from hncs.raw import render, save, shot_details
+
+
+RAW_EXTENSIONS = (".arw", ".cr2", ".cr3", ".nef", ".raf", ".rw2", ".orf", ".dng", ".3fr", ".fff", ".jpg", ".jpeg")
 
 
 def _parser():
@@ -34,7 +39,11 @@ def _parser():
 def _install(args):
     if not args.output:
         raise CameraError("Adobe has no apps for this system. Choose a folder with -o.")
-    camera = camera_name(args.camera) if os.path.isfile(args.camera) else args.camera
+    camera = os.path.expanduser(args.camera)
+    if os.path.isfile(camera):
+        camera = camera_name(camera)
+    elif os.path.dirname(camera) or os.path.splitext(camera)[1].lower() in RAW_EXTENSIONS:
+        raise CameraError(f"There is no file {camera}")
     calibration = load_calibration(camera)
     os.makedirs(args.output, exist_ok=True)
     for look in LOOKS.values():
@@ -50,19 +59,38 @@ def _install(args):
 def _render(args):
     if args.output:
         os.makedirs(args.output, exist_ok=True)
+    extension = "tif" if args.tiff else "jpg"
+    written, failed = set(), 0
     for raw in args.raws:
+        raw = os.path.expanduser(raw)
         folder, name = os.path.split(raw)
-        extension = "tif" if args.tiff else "jpg"
-        path = os.path.join(args.output or folder, f"{os.path.splitext(name)[0]}-hncs-{args.look}.{extension}")
-        save(render(raw, args.look, args.ev, args.camera, args.half), path)
-        print(path)
+        stem = path = os.path.join(args.output or folder, f"{os.path.splitext(name)[0]}-hncs-{args.look}")
+        copy = 1
+        while path in written:  # two folders can hold photos with the same name
+            copy += 1
+            path = f"{stem}-{copy}"
+        try:
+            save(render(raw, args.look, args.ev, args.camera, args.half), f"{path}.{extension}", shot_details(raw))
+        except rawpy.LibRawError:
+            failed += _report(f"{raw} is damaged, or not a raw file")
+        except (CameraError, OSError) as error:
+            failed += _report(error)
+        else:
+            written.add(path)
+            print(f"{path}.{extension}")
+    return 1 if failed else 0
+
+
+def _report(problem):
+    print(f"hncs: {problem}", file=sys.stderr)
+    return 1
 
 
 def main(argv=None):
     args = _parser().parse_args(argv)
+    if args.output:
+        args.output = os.path.expanduser(args.output)
     try:
-        args.run(args)
+        return args.run(args) or 0
     except (CameraError, OSError) as error:
-        print(f"hncs: {error}", file=sys.stderr)
-        return 1
-    return 0
+        return _report(error)

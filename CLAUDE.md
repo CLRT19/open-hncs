@@ -15,6 +15,8 @@ python -m calibration.evaluate
 
 - **Measure before changing colour.** A new look must score better on held-out scenes, compared per scene with `calibration.evaluate.compare`.
 - **Train only on unedited Hasselblad renderings.** Published JPEGs are often Adobe's colour. See `docs/accuracy.md`.
+- **One shoot is one test.** Raws from the same session share a `group` in `calibration/samples.csv` and are held out together.
+- **Follow the DNG standard.** `hncs/color.py` must render like Adobe does, or the profile and the command line drift apart.
 - **Published numbers follow from `calibration/scores.json`.** Tests check this.
 - **Never commit** raw files, `.dcp` files, Adobe's data, other people's LUTs, or photos without permission from the photographer.
 - **Say what is unproven.** No test has compared the Sony and a Hasselblad on the same scene yet.

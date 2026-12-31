@@ -16,6 +16,7 @@ TAGS = {  # name: (tag number, type to write)
     "ColorMatrix2": (50722, _SRATIONAL),
     "CalibrationIlluminant1": (50778, _SHORT),
     "CalibrationIlluminant2": (50779, _SHORT),
+    "ProfileCalibrationSignature": (50932, _ASCII),
     "ProfileName": (50936, _ASCII),
     "HueSatMapDims": (50937, _LONG),
     "HueSatMapData1": (50938, _FLOAT),
@@ -36,12 +37,15 @@ _SIZES = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8, 11: 4, 12: 8}
 _DTYPES = {1: "u1", 3: "u2", 4: "u4", 7: "u1", 9: "i4", 11: "f4", 12: "f8"}
 
 
-def read_tags(data):
-    """Return (magic number, {tag number: value}) for the first directory of TIFF-like bytes."""
+def read_tags(data, directory=None):
+    """Return (magic number, {tag number: value}) for one directory of TIFF-like bytes.
+
+    The directory is given by its position in the file. The default is the first one."""
     order = {b"II": "<", b"MM": ">"}.get(data[:2])
     if order is None:
         raise ValueError("not a TIFF-like file")
-    magic, directory = struct.unpack_from(order + "HI", data, 2)
+    magic, first = struct.unpack_from(order + "HI", data, 2)
+    directory = first if directory is None else directory
     count, = struct.unpack_from(order + "H", data, directory)
     tags = {}
     for entry in range(directory + 2, directory + 2 + 12 * count, 12):

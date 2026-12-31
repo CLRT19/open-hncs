@@ -3,9 +3,10 @@
     python -m calibration.prepare --fetch    # download the official samples first, about 1.5 GB
     python -m calibration.prepare
 
-Put raws in data/x1d/ and data/x2d/. The target is the preview embedded in each raw, because
-that is what the camera or Phocus rendered. The JPEGs published next to the official samples
-are not used: 9 of 13 were made in Photoshop or Lightroom and show Adobe's colour instead.
+Put raws in data/x1d/, data/x2d/ (X2D II) or data/x2d100c/. The target is the preview embedded
+in each raw, because that is what the camera or Phocus rendered. The JPEGs published next to the
+official samples are not used: 9 of 13 were made in Photoshop or Lightroom and show Adobe's
+colour instead.
 """
 
 import argparse
@@ -15,6 +16,7 @@ import io
 import os
 import plistlib
 import re
+import struct
 import subprocess
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
@@ -25,14 +27,26 @@ from PIL import Image
 
 from hncs.camera import load_calibration
 from hncs.color import PROPHOTO_TO_XYZ, calibrate, srgb_decode
+from hncs.dcp import read_tags
+from hncs.raw import decode
 
 DATA = "data"
 PAIRS = os.path.join(DATA, "pairs")
 SAMPLES = os.path.join(os.path.dirname(__file__), "samples.csv")
-# Adobe's name for the sensor and filter generation of each body.
-BODIES = {"x1d": "Hasselblad X1D-50", "x2d": "Hasselblad 100-22-Coated6"}
+# For each folder: Adobe's name for that sensor and filter generation, and the look it teaches.
+BODIES = {
+    "x1d": ("Hasselblad X1D-50", "x1d"),
+    "x2d": ("Hasselblad 100-22-Coated6", "x2d"),
+    "x2d100c": ("Hasselblad 100-20-Coated6", "x2d"),
+}
 LONG_SIDE, BLOCK = 1080, 6  # register at 1080 pixels, then average 6 x 6 blocks
 Image.MAX_IMAGE_PIXELS = None
+
+
+def samples():
+    """Every known sample file. Files that show the same subject share a group."""
+    with open(SAMPLES, encoding="utf-8", newline="") as file:
+        return list(csv.DictReader(file))
 
 
 def fetch():
@@ -45,8 +59,7 @@ def fetch():
 
     for body in BODIES:
         os.makedirs(os.path.join(DATA, body), exist_ok=True)
-    with open(SAMPLES, encoding="utf-8", newline="") as file:
-        rows = [row for row in csv.DictReader(file) if row["download"] == "direct"]
+    rows = [row for row in samples() if row["download"] == "direct"]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(download, rows))
 
@@ -80,15 +93,36 @@ def phocus_edited(path):
     return False
 
 
+_EXIF, _MAKER_NOTE, _TONE_VALUES = 0x8769, 0x927C, 0x7A
+
+
+def has_adaptive_tone(path):
+    """True if the camera chose a tone curve for this one photo, as the X2D II often does.
+
+    The X2D II then stores the values it chose in its maker note, and zeros otherwise. No fixed
+    look can follow such a photo, so these are scored on their own and never used for fitting."""
+    with open(path, "rb") as file:
+        data = file.read(1 << 22)
+    exif = read_tags(data, int(read_tags(data)[1][_EXIF][0]))[1]
+    if _MAKER_NOTE not in exif:
+        return False
+    try:
+        maker_note = read_tags(data, data.index(exif[_MAKER_NOTE].tobytes()[:256]))[1]
+    except (struct.error, ValueError):  # some Phocus files keep the note in another form
+        return False
+    return bool(np.any(maker_note.get(_TONE_VALUES, 0)))
+
+
 def find_raws():
-    """Every raw that shows an unedited Hasselblad rendering, as (path, scene name, body)."""
+    """Every raw that shows an unedited Hasselblad rendering, as (path, body, scene name, group)."""
+    groups = {(row["body"], row["file"]): row["group"] for row in samples()}
     raws = []
     for body in BODIES:
         for path in sorted(glob.glob(os.path.join(DATA, body, "*"))):
             if not path.lower().endswith((".3fr", ".fff")) or phocus_edited(path):
                 continue
-            name = os.path.basename(path).split(".")[0]
-            raws.append((path, name if body == "x1d" else "X2DII_" + name, body))
+            name = f"{body}-{os.path.basename(path).split('.')[0]}"
+            raws.append((path, body, name, groups.get((body, os.path.basename(path))) or name))
     return raws
 
 
@@ -99,24 +133,18 @@ def _log_blur(x):
 
 def register(job):
     """Align the two images, then keep blocks that are flat, unclipped and away from the corners."""
-    path, name, body = job
+    path, body, name, group = job
+    camera, look = BODIES[body]
     cv2.setNumThreads(1)
     with rawpy.imread(path) as raw:
-        native = raw.postprocess(half_size=True, user_wb=[1, 1, 1, 1], no_auto_bright=True, output_bps=16,
-                                 output_color=rawpy.ColorSpace.raw, gamma=(1, 1), user_flip=0)
-        wb = np.array(raw.camera_whitebalance[:3])
-        thumb = raw.extract_thumb()
-    camera_jpeg = os.path.splitext(path)[0] + ".JPG"
-    if os.path.exists(camera_jpeg):
-        target = np.array(Image.open(camera_jpeg).convert("RGB"))
-    elif thumb.format == rawpy.ThumbFormat.JPEG:
-        target = np.array(Image.open(io.BytesIO(thumb.data)).convert("RGB"))
-    else:
-        target = thumb.data
+        preview = raw.extract_thumb()
+    is_jpeg = preview.format == rawpy.ThumbFormat.JPEG
+    target = np.array(Image.open(io.BytesIO(preview.data)).convert("RGB")) if is_jpeg else preview.data
+    native, wb = decode(path, half_size=True, upright=False)
     scale = LONG_SIDE / max(native.shape)
     size = (round(native.shape[1] * scale), round(native.shape[0] * scale))
-    native = cv2.resize(native.astype(np.float32) / 65535, size, interpolation=cv2.INTER_AREA)
-    pp = calibrate(native, wb, load_calibration(BODIES[body]))
+    native = cv2.resize(native, size, interpolation=cv2.INTER_AREA)
+    pp = calibrate(native, wb, load_calibration(camera))
     lum = pp @ PROPHOTO_TO_XYZ[1].astype(np.float32)
 
     best = None
@@ -144,8 +172,9 @@ def register(job):
     radius = 2 * np.hypot((yy + 0.5) * BLOCK - size[1] / 2, (xx + 0.5) * BLOCK - size[0] / 2) / np.hypot(*size)
     ok = ~blocks(bad)[..., 0].any((1, 3)) & flat & (radius < 0.85)  # skip corners: vignetting differs
     np.savez_compressed(os.path.join(PAIRS, name + ".npz"), x=blocks(pp).mean((1, 3)),
-                        y=np.maximum(blocks(lin).mean((1, 3)), 0), ok=ok, body=body, path=path)
-    return f"{name:30s} {body} corr {corr:.3f} usable {ok.mean():.2f}"
+                        y=np.maximum(blocks(lin).mean((1, 3)), 0), ok=ok, body=body, look=look, group=group,
+                        adaptive=has_adaptive_tone(path))
+    return f"{name:32s} aligned {corr:.3f}, {ok.mean():.0%} usable"
 
 
 def main():

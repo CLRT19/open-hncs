@@ -37,7 +37,7 @@ You do this once. After that, HNCS is one click away on every photo.
 1. In Terminal, type or paste this, **with a space at the end**, but don't press Return yet:
 
    ```bash
-   uvx --from git+https://github.com/CLRT19/HNCS hncs install 
+   uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install 
    ```
 
 2. Drag any `.ARW` photo from Finder into the Terminal window. Its location fills itself in. Now press <kbd>Return</kbd>.
@@ -67,7 +67,7 @@ and you open the finished picture in your app.
 1. In Terminal, type or paste this, **with a space at the end**:
 
    ```bash
-   uvx --from git+https://github.com/CLRT19/HNCS hncs render --tiff 
+   uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render --tiff 
    ```
 
 2. Drag one or more `.ARW` photos into the Terminal window and press <kbd>Return</kbd>.

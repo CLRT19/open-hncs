@@ -5,6 +5,10 @@
 A look is a hue/saturation/value table plus a tone curve, exactly what a camera profile can
 hold. The table is a few global terms plus smooth local corrections. A penalty ties the two
 generations together, so each leans on the other where it has little data.
+
+Sample files also differ in ways that say nothing about the look: exposure, small white balance
+offsets, and lens shading that Hasselblad corrects. Every scene gets its own "conditions" to
+absorb these. Without them they leak into the look and make it worse on new photos.
 """
 
 import glob
@@ -16,15 +20,18 @@ import numpy as np
 import torch
 
 import hncs
-from calibration.prepare import BODIES, PAIRS
+from calibration.prepare import PAIRS
 from hncs.color import PROPHOTO_TO_SRGB, SRGB_TO_XYZ
+from hncs.look import LOOKS
 
 HUES, SATURATIONS, VALUES, CURVE_STEPS = 24, 7, 7, 28
 
 # Penalty strengths, chosen on held-out scenes.
 SMOOTH_TABLE, SMALL_TABLE, SMALL_GLOBALS, SMOOTH_CURVE = 1.0, 0.1, 0.02, 0.05
 TIE_TABLES, TIE_CURVES = 1.0, 0.3
-PENALTY_SCALE, SMALL_EXPOSURE = 1 / 50, 0.02
+PENALTY_SCALE, SMALL_CONDITIONS = 1 / 50, 0.02
+
+CONDITIONS = 5  # exposure, red, blue, shading, shading near the corners; all in stops
 
 _TO_SRGB = torch.tensor(PROPHOTO_TO_SRGB, dtype=torch.float32)
 _TO_XYZ = torch.tensor(SRGB_TO_XYZ, dtype=torch.float32)
@@ -33,10 +40,13 @@ _TO_XYZ = torch.tensor(SRGB_TO_XYZ, dtype=torch.float32)
 @dataclass
 class Scene:
     name: str
-    body: str
-    group: str  # scenes that show the same subject share a group, and are held out together
+    body: str  # the camera
+    look: str  # the look it teaches
+    group: str  # raws from the same shoot share a group, and are held out together
+    adaptive: bool  # the camera chose a tone curve for this photo alone; see prepare.py
     source: torch.Tensor  # calibrated raw, linear ProPhoto
     target: torch.Tensor  # Hasselblad's rendering of the same spots, linear sRGB
+    edge: torch.Tensor  # squared distance from the centre: 0 in the middle, 1 in the corners
 
 
 def load_scenes(samples):
@@ -45,15 +55,19 @@ def load_scenes(samples):
     for path in sorted(glob.glob(os.path.join(PAIRS, "*.npz"))):
         name = os.path.basename(path)[:-4]
         with np.load(path) as pair:
-            usable, body = pair["ok"], str(pair["body"])
+            usable = pair["ok"]
+            body, look, group = (str(pair[key]) for key in ("body", "look", "group"))
+            adaptive = bool(pair["adaptive"])
             source, target = pair["x"][usable].astype(np.float32), pair["y"][usable].astype(np.float32)
+        half = np.array(usable.shape) / 2
+        edge = (((np.argwhere(usable) + 0.5 - half) ** 2).sum(1) / (half ** 2).sum()).astype(np.float32)
         cells = np.round(lab(torch.tensor(target)).numpy() / [8, 6, 6]).astype(int)
         _, cell, count = np.unique(cells, axis=0, return_inverse=True, return_counts=True)
         weight = count[cell.ravel()] ** -0.5
         pick = np.random.default_rng(zlib.crc32(name.encode())).choice(
             len(source), min(samples, len(source)), replace=False, p=weight / weight.sum())
-        group = "X2DII_chart" if name.startswith("X2DII_B_313") else name  # a burst of one colour chart
-        scenes.append(Scene(name, body, group, torch.tensor(source[pick]), torch.tensor(target[pick])))
+        parts = (torch.tensor(part[pick]) for part in (source, target, edge))
+        scenes.append(Scene(name, body, look, group, adaptive, *parts))
     return scenes
 
 
@@ -65,7 +79,7 @@ def lab(linear_srgb):
     return torch.stack([116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], 1)
 
 
-def _delta_e_94(found, wanted):
+def delta_e_94(found, wanted):
     """CIE94: close to CIEDE2000, which does the judging, but with well-behaved gradients."""
     lightness = found[:, 0] - wanted[:, 0]
     wanted_chroma = wanted[:, 1:].norm(dim=1)
@@ -77,11 +91,11 @@ def _delta_e_94(found, wanted):
 
 # --- Differentiable rendering, the twin of hncs.color.apply_look() -------------------------------
 
-def _encode(x):
+def encode(x):
     return torch.where(x <= 0.0031308, 12.92 * x, 1.055 * x.clamp_min(1e-9) ** (1 / 2.4) - 0.055)
 
 
-def _decode(x):
+def decode(x):
     return torch.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 
 
@@ -95,8 +109,27 @@ def _nodes(position, size, wrap=False):
     return ((low, 1 - (position - low)), (low + 1, position - low))
 
 
-def render(table, curve, prophoto, ev):
-    rgb = (prophoto * 2 ** ev[:, None]).clamp(0, 1)
+def apply_conditions(prophoto, edge, conditions):
+    """conditions: one row per spot, or a single row for all of them."""
+    exposure, red, blue, shading, corners = conditions.unbind(-1)
+    stops = exposure + shading * edge + corners * edge ** 2
+    return prophoto * 2 ** torch.stack([stops + red, stops, stops + blue], 1)
+
+
+def apply_tone(prophoto, curve):
+    """Hue-preserving tone curve, then conversion to linear sRGB."""
+    def tone(x):
+        (i, a), (j, b) = _nodes(encode(x) * (len(curve) - 1), len(curve))
+        return decode(curve[i] * a + curve[j] * b)[:, None]
+
+    high, low = prophoto.max(1)[0], prophoto.min(1)[0]
+    position = (prophoto - low[:, None]) / (high - low).clamp_min(1e-9)[:, None]
+    toned = tone(low) + position * (tone(high) - tone(low))
+    return (toned @ _TO_SRGB.T).clamp(0, 1)
+
+
+def render(table, curve, prophoto):
+    rgb = prophoto.clamp(0, 1)
     value, low = rgb.max(1)[0], rgb.min(1)[0]
     chroma = value - low
     safe = chroma.clamp_min(1e-9)
@@ -109,22 +142,15 @@ def render(table, curve, prophoto, ev):
     change = 0
     for i, a in _nodes(hue / 6 * HUES, HUES, wrap=True):
         for j, b in _nodes(saturation.clamp(0, 1) * (SATURATIONS - 1), SATURATIONS):
-            for k, c in _nodes(_encode(value) * (VALUES - 1), VALUES):
+            for k, c in _nodes(encode(value) * (VALUES - 1), VALUES):
                 change = change + (a * b * c)[:, None] * table[i, j, k]
     hue = (hue + change[:, 0] / 60) % 6
     saturation = (saturation * change[:, 1]).clamp(0, 1)
-    value = (value * change[:, 2]).clamp(0, 1)
+    value = decode((encode(value) * change[:, 2]).clamp(0, 1))
     k = torch.stack([(5 + hue) % 6, (3 + hue) % 6, (1 + hue) % 6], 1)
     rgb = value[:, None] * (1 - saturation[:, None] * torch.minimum(k, 4 - k).clamp(0, 1))
 
-    def tone(x):
-        (i, a), (j, b) = _nodes(_encode(x) * (CURVE_STEPS - 1), CURVE_STEPS)
-        return _decode(curve[i] * a + curve[j] * b)[:, None]
-
-    high, low = rgb.max(1)[0], rgb.min(1)[0]
-    position = (rgb - low[:, None]) / (high - low).clamp_min(1e-9)[:, None]
-    toned = tone(low) + position * (tone(high) - tone(low))
-    return (toned @ _TO_SRGB.T).clamp(0, 1)
+    return apply_tone(rgb, curve)
 
 
 # --- The model -----------------------------------------------------------------------------------
@@ -171,7 +197,7 @@ def _tie(a, b):
 
 
 class _Batch:
-    """All scenes of one body. Every group counts equally, however many raws or spots it has."""
+    """All scenes of one look. Every group counts equally, however many raws or spots it has."""
 
     def __init__(self, scenes):
         groups = [scene.group for scene in scenes]
@@ -180,44 +206,50 @@ class _Batch:
         self.weight = weight / weight.sum()
         self.source = torch.cat([scene.source for scene in scenes])
         self.target = lab(torch.cat([scene.target for scene in scenes]))
+        self.edge = torch.cat([scene.edge for scene in scenes])
         self.scene = torch.repeat_interleave(torch.arange(len(scenes)),
                                              torch.tensor([len(scene.source) for scene in scenes]))
-        self.ev = torch.zeros(len(scenes), requires_grad=True)  # one free exposure per scene
+        self.conditions = torch.zeros(len(scenes), CONDITIONS, requires_grad=True)
 
     def loss(self, model):
-        rendered = render(model.table(), model.curve(), self.source, self.ev[self.scene])
-        return ((self.weight * _delta_e_94(lab(rendered), self.target)).sum()
-                + SMALL_EXPOSURE * (self.ev ** 2).mean())
+        source = apply_conditions(self.source, self.edge, self.conditions[self.scene])
+        rendered = render(model.table(), model.curve(), source)
+        return ((self.weight * delta_e_94(lab(rendered), self.target)).sum()
+                + SMALL_CONDITIONS * (self.conditions ** 2).mean())
 
 
 def fit(scenes, steps=160):
-    """Return {body: (table, curve)}."""
-    models = {body: LookModel() for body in BODIES}
-    batches = {body: _Batch([scene for scene in scenes if scene.body == body]) for body in BODIES}
+    """Return {look: (table, curve)}."""
+    scenes = [scene for scene in scenes if not scene.adaptive]
+    missing = [look for look in LOOKS if look not in {scene.look for scene in scenes}]
+    if missing:
+        raise SystemExit(f"No raw files for {', '.join(missing)}. See docs/accuracy.md for where to get them.")
+    models = {look: LookModel() for look in LOOKS}
+    batches = {look: _Batch([scene for scene in scenes if scene.look == look]) for look in LOOKS}
     optimizer = torch.optim.Adam([
         {"params": [p for model in models.values() for p in model.parameters], "lr": 0.03},
-        {"params": [batch.ev for batch in batches.values()], "lr": 0.05},
+        {"params": [batch.conditions for batch in batches.values()], "lr": 0.05},
     ])
     schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, [0.06, 0.08], total_steps=steps)
     for _ in range(steps):
         optimizer.zero_grad()
         loss = PENALTY_SCALE * _tie(*models.values())
-        for body, model in models.items():
-            loss = loss + batches[body].loss(model) + PENALTY_SCALE * model.penalty()
+        for look, model in models.items():
+            loss = loss + batches[look].loss(model) + PENALTY_SCALE * model.penalty()
         loss.backward()
         optimizer.step()
         schedule.step()
-    return {body: (model.table().detach().numpy(), model.curve().detach().numpy())
-            for body, model in models.items()}
+    return {look: (model.table().detach().numpy(), model.curve().detach().numpy())
+            for look, model in models.items()}
 
 
 def main():
-    scenes = load_scenes(samples=2500)
+    scenes = [scene for scene in load_scenes(samples=2500) if not scene.adaptive]
     looks = fit(scenes, steps=350)
     path = os.path.join(os.path.dirname(hncs.__file__), "looks.npz")
-    np.savez_compressed(path, **{f"{body}_{part}": value for body, look in looks.items()
-                                 for part, value in zip(("table", "curve"), look)})
-    print(f"Fitted on {len(scenes)} raws of {len({scene.group for scene in scenes})} scenes: {path}")
+    np.savez_compressed(path, **{f"{look}_{part}": value for look, parts in looks.items()
+                                 for part, value in zip(("table", "curve"), parts)})
+    print(f"Fitted on {len(scenes)} raws from {len({scene.group for scene in scenes})} shoots: {path}")
 
 
 if __name__ == "__main__":

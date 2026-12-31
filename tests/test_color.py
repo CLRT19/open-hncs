@@ -19,6 +19,13 @@ class ColorTest(unittest.TestCase):
         table = np.tile([120.0, 1.0, 1.0], (6, 2, 2, 1))
         np.testing.assert_allclose(color.apply_hsv_table(np.array([[1.0, 0, 0]]), table), [[0, 1.0, 0]], atol=1e-9)
 
+    def test_value_scale_follows_the_dng_standard(self):
+        """With several value steps the encoded value is scaled, with a single step the linear one."""
+        grey = np.full((1, 3), 0.5)
+        for steps, expected in ((2, color.srgb_decode(color.srgb_encode(0.5) * 0.8)), (1, 0.5 * 0.8)):
+            table = np.tile([0.0, 1.0, 0.8], (6, 2, steps, 1))
+            np.testing.assert_allclose(color.apply_hsv_table(grey, table), np.full((1, 3), expected), atol=1e-9)
+
     def test_brightening_a_highlight_keeps_its_hue(self):
         table = np.tile([0.0, 1.0, 1.5], (6, 2, 2, 1))
         before = np.array([[0.9, 0.6, 0.3]])

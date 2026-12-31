@@ -26,7 +26,8 @@ over many photos, reveals the look. It is stored in two parts:
   to shift the hue, and how much to change saturation and brightness.
 - **A tone curve.** It sets contrast. It is applied in a way that never shifts the hue.
 
-Lightroom's profile format holds exactly these two parts, so the look works there without any loss.
+Lightroom's profile format holds exactly these two parts, so nothing has to be left out. HNCS applies them the way
+Adobe's published standard describes.
 
 ## Three rules that keep it natural
 
@@ -35,7 +36,8 @@ Lightroom's profile format holds exactly these two parts, so the look works ther
 - **One treatment for the whole photo.** Nothing is boosted locally, so there are no halos.
 
 The command line version also removes colour noise from high ISO photos. It measures the noise in
-each photo first, and leaves clean photos alone. Lightroom does this by itself.
+each photo first, and barely touches clean ones. Lightroom does this by itself. The command line version does not
+correct lens distortion or sharpen.
 
 ## In the code
 
