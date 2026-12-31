@@ -1,3 +1,4 @@
+import glob
 import os
 import unittest
 
@@ -23,8 +24,8 @@ class PhotosTest(unittest.TestCase):
                 self.assertIn(f"(images/{name})", read("docs", "photos.md"))
 
     def test_no_photo_reveals_where_it_was_taken(self):
-        for name in self.photos:
-            with self.subTest(name), Image.open(os.path.join(IMAGES, name)) as photo:
+        for path in glob.glob(os.path.join(IMAGES, "*.jpg")) + glob.glob(os.path.join(IMAGES, "large", "*")):
+            with self.subTest(path), Image.open(path) as photo:
                 self.assertFalse(photo.getexif())
                 self.assertNotIn("xmp", photo.info)
 

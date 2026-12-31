@@ -2,9 +2,9 @@
 
 **The question:** if you give HNCS a Hasselblad raw file, how close does it get to the picture Hasselblad makes from it?
 
-**The test:** 142 photos from 25 shoots, by 8 photographers. HNCS learned from other photos, by six other people. Nobody whose photos
-taught the look is in the test, and the look you download is exactly the one that was tested. A shoot counts
-once, however many photos it has, because ten portraits of one person in one light are not ten independent tests.
+**The test:** 142 photos from 25 shoots, by 8 photographers. HNCS learned from other photos: by four other photographers, from Hasselblad's
+own samples, and from the RawDB archive. As far as we know, nobody whose photos taught the look is in the test. The look you download
+is exactly the one that was tested. A shoot counts once, however many photos it has, because ten portraits of one person in one light are not ten independent tests.
 
 **The score:** CIEDE2000, the standard measure of how different two colours look. 0 is identical, and
 a difference of about 1 is just visible when two plain colours sit side by side. We compare flat areas, away from edges,
@@ -12,7 +12,7 @@ the corners, and pure white.
 
 ## The result
 
-These are all 18 test shoots with today's 100-megapixel Hasselblads, by 6 photographers. It is what the chart in the README shows, for **HNCS X2D II**:
+These are all 18 test shoots with today's 100-megapixel Hasselblads, by 6 photographers, for **HNCS X2D II**:
 
 | | Average difference | Exposure matched only | HNCS is closer by (95% interval) | Shoots won |
 |---|---|---|---|---|
@@ -32,8 +32,13 @@ projects learned from. **There, HNCS is the closest on every single shoot:**
 | Lightroom profile by ThomasHMD | 1.46 | 2.05 | 0.21 (0.10 to 0.31) | 7 of 7 |
 | Sony A7C II profile by baoraven | 1.69 | 2.24 | 0.44 (0.16 to 0.71) | 7 of 7 |
 
-The other 11 shoots are by Thomas Hammoudi, taken with an X2D II. ThomasHMD's profile was made from this person's photos, many of these
-among them, so it has a head start here. baoraven's was not, and it is as close as HNCS, or closer if only exposure is matched:
+With only exposure matched, HNCS is the closest on six of the seven, and both intervals reach zero, so there the three are level. Four of these
+shoots are from the X2D 100C. HNCS learned from that camera, and ThomasHMD's profile was never measured on it. The other three are from an
+X2D II that seems to have picked [its own tone curves](#when-the-x2d-ii-adapts).
+
+The other 11 shoots are by Thomas Hammoudi, who is ThomasHMD, taken with an X2D II. Their profile was made from their own photos, many of
+these among them, so it has a head start here. It is closer than HNCS on all 11. baoraven's had no such start, and it is as close as HNCS,
+or closer if only exposure is matched:
 
 | | Average difference | Exposure matched only |
 |---|---|---|
@@ -55,7 +60,7 @@ Photographer by photographer:
 **HNCS X1D,** the look of the older cameras, averages 1.42 over 7 shoots by three photographers. baoraven's profile averages 1.66 there, which is
 too close to call. ThomasHMD's profile does not support these cameras.
 
-**The original repo** needs raw files, so we could only score it on 12 of the shoots. On the six with today's cameras it averages 3.92, and HNCS 1.36.
+**The original repo** needs raw files. We have complete scores for 12 of the 14 shoots that have them. On the six with today's cameras it averages 3.92, and HNCS 1.36.
 On the six with the X1D it averages 5.40, and HNCS 1.45. HNCS is closer on all 12.
 
 ### Where the others come from
@@ -89,7 +94,8 @@ The second column matches exposure only, so it is the stricter number.
 
 ## Does a lower number still matter?
 
-Hardly. Where we could check, two official Hasselblad versions of the same photo did not agree more closely than this.
+Not much. Where we could check, two official Hasselblad versions of the same photo were 1.4 apart themselves. HNCS is a little farther
+from each of them.
 
 [Thomas Hammoudi](https://github.com/ThomasHMD/hncs-lightroom-profile/tree/main/data) measured 170 of their own X2D II photos and published the
 numbers under CC BY 4.0. For 33 of them, nearly all from one series, there are two official versions: the JPEG from the camera, and the one from
@@ -105,8 +111,8 @@ Phocus, Hasselblad's own software.
 If only exposure is matched, the camera's JPEG is 1.56 from Phocus and HNCS 3.58. The rest is the tint, and the darker corners
 that Hasselblad corrects for each lens.
 
-We also measured how much room is left. A look that is fitted on the very photos it is scored on gets only about 0.1 closer.
-That is the limit for any single look, and nobody would see it.
+We also checked how much room is left, on the training and validation photos. A look that is fitted on the very photos it is scored on
+gets only about 0.1 closer. So a single look cannot do much better on average.
 
 ## How the photos were divided
 
@@ -124,7 +130,7 @@ top of [`benchmark.py`](../calibration/benchmark.py). The program refuses to run
 - **We had seen these photos before.** Every one of these shoots had been scored with an earlier version of HNCS before we made this split,
   and earlier versions had learned from many of them. The look you download now was trained without them, and no setting was changed after the test.
 - **There are few photographers.** Shoots by one person are alike, so the intervals count people and not shoots. With six people, they are wide.
-- **11 of the 18 shoots are by one person,** and compared with Phocus. All others are compared with the picture that the camera or Phocus stored
+- **11 of the 18 shoots are by one person,** Thomas Hammoudi, and compared with Phocus. The validation photos are by the same person. All others are compared with the picture that the camera or Phocus stored
   in the raw file, which is also what HNCS learned from. We do not know the dates of those 11 shoots, so we split them by gaps in the file numbers.
 - **Three shoots have a tone curve of their own** ([below](#when-the-x2d-ii-adapts)), and one, of the Milky Way, is nearly black, which is easy for everybody.
 - **No CFV 100C is in the test.** All our photos from that camera are by one person, and they were needed for training.

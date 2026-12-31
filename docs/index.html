@@ -1,0 +1,245 @@
+---
+layout: site
+title: Hasselblad colour for Sony raw photos
+description: Free and open source. Brings Hasselblad’s colour to your Sony raw photos, in Lightroom, Photoshop, Pixelmator Pro and other apps. Independent, not made by Hasselblad.
+---
+<section class="hero">
+  <picture class="photo">
+    <source srcset="images/large/holly.avif" type="image/avif">
+    <img src="images/holly.jpg" width="2000" height="1000" fetchpriority="high" alt="Red holly berries and dark green leaves under fresh snow">
+  </picture>
+  <div class="headline">
+    <h1><span>Hasselblad colour.</span> <span>From your Sony.</span></h1>
+    <p>Taken with a Sony A7R&nbsp;III. No editing.</p>
+    <p class="buttons">
+      <a class="button" href="#start">Get started</a>
+      <a class="button" href="#compare">See the difference</a>
+    </p>
+    <p>Free and open source. An independent project, not made by Hasselblad.</p>
+  </div>
+</section>
+
+<section class="text">
+  <h2>Raw photo in. <br>Hasselblad colour out.</h2>
+  <p>People love Hasselblad cameras for their colour: it looks right the moment you open the photo. Hasselblad calls this the Hasselblad Natural Colour Solution, or HNCS.</p>
+  <p>This independent project recreates it for Sony cameras, measured from real Hasselblad raw files.</p>
+</section>
+
+<section class="text" id="compare">
+  <h2>See the difference</h2>
+  <p>On the left, the JPEG the camera made. On the right, the raw photo from the same moment, with HNCS.</p>
+</section>
+
+<!-- Without JavaScript the two photos stand side by side. With it, the camera's photo lies on top and is cut at the line. -->
+<figure class="compare flower">
+  <div class="frames">
+    <picture class="photo hncs">
+      <source srcset="images/large/chrysanthemum-hncs.avif" type="image/avif">
+      <img src="images/chrysanthemum-hncs.jpg" width="1200" height="800" loading="lazy" alt="Yellow chrysanthemum from HNCS, clean yellow to the centre">
+    </picture>
+    <picture class="photo camera">
+      <source srcset="images/large/chrysanthemum-sony.avif" type="image/avif">
+      <img src="images/chrysanthemum-sony.jpg" width="1200" height="800" loading="lazy" alt="The same chrysanthemum from the camera, its inner petals turning orange">
+    </picture>
+    <input class="needs-js" type="range" step="5" value="50" aria-label="Chrysanthemum: how much of the camera’s photo to show">
+    <p class="divider"><span>Camera</span><span>HNCS</span></p>
+  </div>
+  <figcaption>
+    <h3>Clean yellow</h3>
+    <p>The camera turns the inner petals orange. HNCS keeps them yellow.</p>
+    <p class="needs-js small">Drag across the photo to compare.</p>
+  </figcaption>
+</figure>
+
+<figure class="compare tall">
+  <div class="frames">
+    <picture class="photo hncs">
+      <source srcset="images/large/sunrise-hncs.avif" type="image/avif">
+      <img src="images/sunrise-hncs.jpg" width="1000" height="1250" loading="lazy" alt="Crescent moon over bare trees at sunrise from HNCS, a soft orange that fades gently into blue">
+    </picture>
+    <picture class="photo camera">
+      <source srcset="images/large/sunrise-sony.avif" type="image/avif">
+      <img src="images/sunrise-sony.jpg" width="1000" height="1250" loading="lazy" alt="The same sunrise from the camera, the horizon a heavy red-orange">
+    </picture>
+    <input class="needs-js" type="range" step="5" value="50" aria-label="Sunrise: how much of the camera’s photo to show">
+    <p class="divider"><span>Camera</span><span>HNCS</span></p>
+  </div>
+  <figcaption>
+    <h3>A gentler sunrise</h3>
+    <p>The camera makes the horizon a heavy red-orange. HNCS gives a softer orange that fades gently into the sky.</p>
+  </figcaption>
+</figure>
+
+<figure class="compare">
+  <div class="frames">
+    <picture class="photo hncs">
+      <source srcset="images/large/holly-hncs.avif" type="image/avif">
+      <img src="images/holly-hncs.jpg" width="1200" height="800" loading="lazy" alt="Holly in snow from HNCS, with calm green leaves and deep red berries">
+    </picture>
+    <picture class="photo camera">
+      <source srcset="images/large/holly-sony.avif" type="image/avif">
+      <img src="images/holly-sony.jpg" width="1200" height="800" loading="lazy" alt="The same holly from the camera, its leaves yellow-green">
+    </picture>
+    <input class="needs-js" type="range" step="5" value="35" aria-label="Holly: how much of the camera’s photo to show">
+    <p class="divider"><span>Camera</span><span>HNCS</span></p>
+  </div>
+  <figcaption>
+    <h3>Calmer green, deeper red</h3>
+    <p>The camera makes the leaves yellow-green. HNCS gives them a calmer green, and the berries a deeper red.</p>
+  </figcaption>
+</figure>
+
+<section class="text">
+  <h2>How close it is</h2>
+  <p class="figure">1<span>.</span>1</p>
+  <p>The average colour difference from Hasselblad’s own version, measured on Hasselblad raw photos. They come from 18 shoots by six photographers, and today’s look was made without them. A difference of 1 is just visible when two plain colours sit side by side.</p>
+  <div class="columns figures">
+    <div>
+      <h3>2.1</h3>
+      <p>Exposure, white balance and lens shading were matched first. With only exposure matched, the difference is 2.1.</p>
+    </div>
+    <div>
+      <h3>2.3</h3>
+      <p>The X2D&nbsp;II often seems to pick a separate tone curve for one photo. No fixed look can follow that. In those photos the difference is 2.3.</p>
+    </div>
+    <div>
+      <h3>Not yet</h3>
+      <p>Nobody has photographed the same scene with a Sony and a Hasselblad for us, so the last step relies on Adobe’s measurements of each camera.</p>
+    </div>
+  </div>
+  <p class="buttons"><a class="button" href="accuracy.html">How it was measured</a></p>
+</section>
+
+<section class="text" id="gallery">
+  <h2>Gallery</h2>
+  <p>Straight from HNCS. Developed and cropped, never edited. <a href="photos.html">Photos and credits</a></p>
+</section>
+
+<div class="tiles">
+  <figure class="panel wide lake">
+    <picture class="photo">
+      <source srcset="images/large/mountain-lake.avif" type="image/avif">
+      <img src="images/mountain-lake-hncs.jpg" width="1200" height="800" loading="lazy" alt="Low sun on snow-dusted mountains above a still grey lake">
+    </picture>
+    <figcaption>
+      <h3>Mountain lake</h3>
+      <p class="small">Photo by <a href="https://discuss.pixls.us/t/had-to-share-this-because/46888">AdamFromCanada</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    </figcaption>
+  </figure>
+  <figure class="panel">
+    <picture class="photo">
+      <source srcset="images/large/holly-snowfall-hncs.avif" type="image/avif">
+      <img src="images/holly-snowfall-hncs.jpg" width="1200" height="800" loading="lazy" alt="Holly branches with red berries in falling snow">
+    </picture>
+    <figcaption>
+      <h3>Holly in falling snow</h3>
+      <p class="small">Our own photo</p>
+    </figcaption>
+  </figure>
+  <figure class="panel barn">
+    <picture class="photo">
+      <source srcset="images/large/lake-district-hncs.avif" type="image/avif">
+      <img src="images/lake-district-hncs.jpg" width="1200" height="800" loading="lazy" alt="Stone barn with a mossy roof beside a large tree, lake and hills behind">
+    </picture>
+    <figcaption>
+      <h3>Lake District</h3>
+      <p class="small">Photo by <a href="https://discuss.pixls.us/t/lakeland-landscape-in-dry-summer/60058">Pberg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    </figcaption>
+  </figure>
+  <figure class="panel wide mist">
+    <picture class="photo">
+      <source srcset="images/large/misty-mountains.avif" type="image/avif">
+      <img src="images/misty-mountains-hncs.jpg" width="1200" height="800" loading="lazy" alt="Mist between dark forested mountains under a yellow evening cloud">
+    </picture>
+    <figcaption>
+      <h3>Misty mountains</h3>
+      <p class="small">Photo by <a href="https://discuss.pixls.us/t/good-damn-morning/63477">AdamFromCanada</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    </figcaption>
+  </figure>
+  <figure class="panel">
+    <picture class="photo">
+      <source srcset="images/large/irish-waterfall-hncs.avif" type="image/avif">
+      <img src="images/irish-waterfall-hncs.jpg" width="1200" height="800" loading="lazy" alt="White water running over rocks below a waterfall in a dark wood">
+    </picture>
+    <figcaption>
+      <h3>Waterfall in Ireland</h3>
+      <p class="small">Photo by <a href="https://discuss.pixls.us/t/waterfall-edit-on-a-cloudy-day/55822">FinDale</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    </figcaption>
+  </figure>
+  <figure class="panel fern">
+    <picture class="photo">
+      <source srcset="images/large/fern-hncs.avif" type="image/avif">
+      <img src="images/fern-hncs.jpg" width="1200" height="800" loading="lazy" alt="One bright green fern leaf growing from dark bark">
+    </picture>
+    <figcaption>
+      <h3>Fern</h3>
+      <p class="small">Photo by <a href="https://discuss.pixls.us/t/fern-focus-bracketed/57350">bestman8</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+    </figcaption>
+  </figure>
+  <figure class="panel wide falls">
+    <picture class="photo">
+      <source srcset="images/large/iguazu-falls.avif" type="image/avif">
+      <img src="images/iguazu-falls-hncs.jpg" width="1200" height="800" loading="lazy" alt="A long row of waterfalls dropping through green forest into a river">
+    </picture>
+    <figcaption>
+      <h3>Iguazú Falls</h3>
+      <p class="small">Photo by <a href="https://discuss.pixls.us/t/playraw-cataratas-de-iguazu/39527">micharambou</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    </figcaption>
+  </figure>
+</div>
+
+<section class="text" id="start">
+  <h2>Get started</h2>
+  <p>You need a raw photo from your camera, a file ending in <b>.ARW</b>, and two free tools: uv, which runs this project, and the Adobe DNG Converter. If you already have Lightroom or Photoshop, you can skip the converter.</p>
+  <p class="buttons">
+    <a class="button" href="https://docs.astral.sh/uv/getting-started/installation/">Get uv</a>
+    <a class="button" href="https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html">Get DNG Converter</a>
+  </p>
+  <p>Then choose one of three ways. Each is one command to paste into the Terminal app. New to this? <a href="guide.html">The guide</a> explains every click.</p>
+
+  <div class="way">
+    <h3>Lightroom and Photoshop</h3>
+    <div class="command">
+      <pre><code>uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install <b>photo.ARW</b></code></pre>
+      <button class="button copy needs-js" aria-label="Copy the command for Lightroom and Photoshop">Copy</button>
+    </div>
+    <p>Replace <b>photo.ARW</b> by dragging in any raw photo from your camera. You do this once. Restart the app, then choose <b>HNCS X2D&nbsp;II</b> from the profiles.</p>
+  </div>
+
+  <div class="way">
+    <h3>Pixelmator Pro, Apple Photos and other apps</h3>
+    <div class="command">
+      <pre><code>uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render --tiff <b>photo.ARW</b></code></pre>
+      <button class="button copy needs-js" aria-label="Copy the command for Pixelmator Pro, Apple Photos and other apps">Copy</button>
+    </div>
+    <p>This gives you a 16-bit TIFF. Leave out <b>--tiff</b> for a JPEG that is ready to share.</p>
+  </div>
+
+  <div class="way">
+    <h3>Let your AI agent do it</h3>
+    <p>For Claude Code, Codex and Antigravity. It needs <a href="https://nodejs.org">Node.js</a>.</p>
+    <div class="command">
+      <pre><code>npx skills add CLRT19/HNCS --global</code></pre>
+      <button class="button copy needs-js" aria-label="Copy the command for your AI agent">Copy</button>
+    </div>
+    <p>Then ask: “Give the raw photos in my Iceland folder Hasselblad colours.”</p>
+  </div>
+</section>
+
+<section class="text">
+  <h2>Good to know</h2>
+  <div class="columns">
+    <div>
+      <h3>Not identical</h3>
+      <p>HNCS comes very close to Hasselblad’s colour. It is not an exact copy.</p>
+    </div>
+    <div>
+      <h3>Most Sony models</h3>
+      <p>HNCS works with them. Only the A7R&nbsp;III has been tested closely, on a Mac.</p>
+    </div>
+    <div>
+      <h3>Colour and contrast</h3>
+      <p>This is what HNCS changes. Your lens and sensor stay what they are.</p>
+    </div>
+  </div>
+</section>

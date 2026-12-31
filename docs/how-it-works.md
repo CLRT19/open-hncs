@@ -4,7 +4,7 @@ Two cameras photograph the same flower and produce two different colours. There 
 and HNCS handles them one at a time.
 
 ```
-Sony raw  ──▶  1. remove the camera  ──▶  2. add the look  ──▶  Hasselblad colour
+Sony raw ──▶ 1. remove the camera ──▶ 2. add the look ──▶ Hasselblad colour
 ```
 
 ## 1. Remove the camera
@@ -49,7 +49,7 @@ It does not sharpen, and does not correct lens distortion or dark corners.
 
 ## In the code
 
-| | |
+| File | What it does |
 |---|---|
 | [`hncs/color.py`](../hncs/color.py) | the colour maths, steps 1 and 2 |
 | [`hncs/look.py`](../hncs/look.py) | the two looks, and how they become a Lightroom profile |

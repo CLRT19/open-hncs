@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · HNCS</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HNCS">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ '/images/large/social.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="wordmark" href="./">HNCS</a>
+  <nav aria-label="Main">
+    <a href="./#compare">Compare</a>
+    <a href="./#gallery">Gallery</a>
+    <a href="./#start">Get started</a>
+    <a href="guide.html">Guide</a>
+  </nav>
+  <a class="button" href="https://github.com/CLRT19/HNCS">GitHub</a>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="guide.html">Guide</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="accuracy.html">Accuracy</a>
+    <a href="photos.html">Photos and credits</a>
+    <a href="https://github.com/CLRT19/HNCS">GitHub</a>
+  </nav>
+  <p>An independent project, not made by Hasselblad. Not affiliated with Hasselblad, Sony or Adobe. Their names belong to them.</p>
+  <p>MIT licence for the code and the looks. The photos belong to <a href="photos.html">their photographers</a>.</p>
+</footer>
+</body>
+</html>

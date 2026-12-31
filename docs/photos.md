@@ -20,7 +20,8 @@ where the photographers offer the raw files.
 moment, in the picture style the photographer had chosen. *Landscape* and *Vivid* are stronger than Sony's standard colour, and
 *Neutral* is weaker, so part of the difference in those photos comes from the style.
 
-**What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else.
+**What we changed.** We cropped and resized the photos, and lined up each pair. Nothing else. [The website](https://clrt19.com/HNCS/)
+shows larger versions of the same photos.
 
 **Using them.** The MIT licence covers the code and the looks, not the photos. Our versions of the CC BY-SA photos are shared under that same
 licence: you may use them if you credit the photographer and keep the licence.

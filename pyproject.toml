@@ -25,7 +25,8 @@ calibration = ["colour-science>=0.4.6", "opencv-python-headless>=4.10.0.84", "to
 hncs = "hncs.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/CLRT19/HNCS"
+Homepage = "https://clrt19.com/HNCS/"
+Source = "https://github.com/CLRT19/HNCS"
 
 [tool.setuptools]
 packages = ["hncs"]

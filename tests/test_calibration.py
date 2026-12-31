@@ -223,6 +223,7 @@ class ResultsTest(unittest.TestCase):
                 gap = f"{result['difference']:.2f} ({result['low']:.2f} to {result['high']:.2f})".replace("-", "\N{MINUS SIGN}")
                 self.assert_quoted(self.accuracy, f"| {theirs:.2f} | {mean(shoots, name, 'exposure'):.2f} | {gap} "
                                                   f"| {result['wins']} of {len(shoots)} |")
+        self.assert_quoted(self.accuracy, f"| **{mean(self.hammoudi):.2f}** | {mean(self.hammoudi, kind='exposure'):.2f} |")
         self.assert_quoted(self.accuracy, *(f"| {mean(self.hammoudi, name):.2f} | {mean(self.hammoudi, name, 'exposure'):.2f} |"
                                             for name in others.PROFILES))
         for person in {row["photographer"] for row in self.newer.values()}:
@@ -238,6 +239,13 @@ class ResultsTest(unittest.TestCase):
             *_, apart = benchmark.comparison(self.others, name, "matched")
             self.assertGreater(apart["low"], 0)
             self.assertEqual(apart["wins"], len(self.others))
+            *_, stricter = benchmark.comparison(self.others, name, "exposure")
+            self.assertLess(stricter["low"], 0)
+        closest = [min(("HNCS", *others.PROFILES), key=lambda name: row[name]["exposure"]) for row in self.others.values()]
+        self.assertEqual(closest.count("HNCS"), 6)
+        self.assert_quoted(self.accuracy, "With only exposure matched, HNCS is the closest on six of the seven")
+        *_, own = benchmark.comparison(self.hammoudi, "ThomasHMD", "matched")
+        self.assertEqual((own["wins"], len(self.hammoudi)), (0, 11))
 
     def test_accuracy_page_quotes_the_rest(self):
         original = self.where(lambda row: "Original repo" in row)
@@ -291,6 +299,16 @@ class ResultsTest(unittest.TestCase):
             f"HNCS is at {mean(self.newer, kind='exposure'):.1f} and both others at {mean(self.newer, thomas, 'exposure'):.1f}.",
             "; ".join(f"{name}, {maker}, {value:.1f}" if i == 0 else f"{name} by {maker}, {value:.1f}"
                       for i, (name, maker, value) in enumerate(chart.rows())))
+
+    def test_website_quotes_the_result(self):
+        page = " ".join(re.sub(r"<[^>]+>", "", read("docs", "index.html")).split())
+        adaptive = self.where(lambda row: row["adaptive"])
+        self.assertEqual((len(self.newer), len({row["photographer"] for row in self.newer.values()})), (18, 6))
+        self.assert_quoted(page, f"How close it is {mean(self.newer):.1f} The average colour difference",
+                           "18 shoots by six photographers, and today’s look was made without them",
+                           f"{mean(self.newer, kind='exposure'):.1f} Exposure, white balance", f"{mean(adaptive):.1f} The X2D",
+                           f"With only exposure matched, the difference is {mean(self.newer, kind='exposure'):.1f}.",
+                           f"In those photos the difference is {mean(adaptive):.1f}.")
 
     def test_chart_shows_the_recorded_scores(self):
         for theme in chart.THEMES:

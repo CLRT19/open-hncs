@@ -5,7 +5,8 @@
 <p align="center">
   <a href="#get-started">Get started</a> &nbsp;·&nbsp;
   <a href="#gallery">Gallery</a> &nbsp;·&nbsp;
-  <a href="docs/guide.md">Guide</a>
+  <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp;
+  <a href="https://clrt19.com/HNCS/">Website</a>
 </p>
 
 <br>
@@ -152,17 +153,17 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 </picture>
 
 We developed 142 Hasselblad photos with HNCS and compared each one with Hasselblad's own version of it. They are by eight photographers,
-and HNCS has never learned from any of them. A difference of 1 is just visible when two plain colours sit side by side.
+and today's look was made without any of their photos. Earlier versions had learned from some of them. A difference of 1 is just visible when two plain colours sit side by side.
 These are averages, so some colours differ more.
 
 The chart shows **HNCS X2D II** on all 18 test shoots with today's 100-megapixel Hasselblads. On average, the three are level. A closer look:
 
-- **On the seven shoots that none of the three projects learned from, HNCS is the closest every time:** 1.3 on average, against 1.5 for ThomasHMD
-  and 1.7 for baoraven.
-- **On the eleven others, ThomasHMD is the closest:** 0.8, against 1.0 for both HNCS and baoraven. These are ThomasHMD's own photos,
+- **On the seven shoots that, as far as we know, none of the three projects learned from, HNCS is the closest every time:** 1.3 on average,
+  against 1.5 for ThomasHMD and 1.7 for baoraven. Four of these are from the X2D 100C, a camera that HNCS learned from and ThomasHMD never measured.
+- **On the eleven others, ThomasHMD is closer than HNCS every time:** 0.8, against 1.0 for both HNCS and baoraven. These are ThomasHMD's own photos,
   and their profile was made from many of them.
 
-**HNCS X1D** is at 1.4, on 7 shoots with the older X1D. The X2D II often picks a separate tone curve for a single photo. No fixed look can
+**HNCS X1D** is at 1.4, on 7 shoots with the older X1D. The X2D II often seems to pick a separate tone curve for a single photo. No fixed look can
 follow that, and there the difference is 2.3.
 
 This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
@@ -173,7 +174,8 @@ software, Phocus, are 1.4 apart. On the same photos, HNCS is 1.8 from Phocus.
 
 **Where the others come from.** [ThomasHMD](https://github.com/ThomasHMD/hncs-lightroom-profile) makes a Lightroom profile for
 raw files from the Hasselblad X2D II. If you own that camera, try theirs first. [baoraven](https://github.com/baoraven/LUT_EXPLORE_A7C2) makes one for the
-Sony A7C II, with colours read from the software of a phone with Hasselblad colour. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs)
+Sony A7C II, with colours read from the software of a phone with Hasselblad colour. We could only test those colours on Hasselblad photos,
+which it was not made for. [songjiun10-collab](https://github.com/songjiun10-collab/Hncs)
 started the project this one grew from.
 
 [See how it was measured](docs/accuracy.md)

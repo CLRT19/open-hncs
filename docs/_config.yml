@@ -1,0 +1,23 @@
+# The website, https://clrt19.com/HNCS/. GitHub Pages builds it from this folder.
+title: HNCS
+url: https://clrt19.com
+baseurl: /HNCS
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+  - jekyll-sitemap
+optional_front_matter: { remove_originals: true }
+
+# The guides are plain Markdown, so that they also read well on GitHub.
+defaults:
+  - scope: { path: "" }
+    values: { layout: guide }
+  - scope: { path: guide.md }
+    values: { description: "Step by step: Hasselblad colour for your Sony raw photos in Lightroom, Photoshop, Pixelmator Pro and other apps." }
+  - scope: { path: how-it-works.md }
+    values: { description: "How HNCS brings Hasselblad's colour to a Sony raw photo." }
+  - scope: { path: accuracy.md }
+    values: { description: "How close HNCS gets to Hasselblad's own rendering, how that was measured, and what is still unknown." }
+  - scope: { path: photos.md }
+    values: { description: "Every photo on this website, with its photographer and licence." }
