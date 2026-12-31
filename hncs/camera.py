@@ -4,10 +4,12 @@ Adobe measured how each camera sees colour and installs the result with Lightroo
 and the free DNG Converter. We read it from there; none of it is part of this project.
 """
 
+import glob
 import os
 import re
 import struct
 import sys
+from statistics import mode
 
 from hncs.dcp import read_dcp, read_tags
 
@@ -17,6 +19,7 @@ PROFILE_FOLDERS = [
     "/Applications/Adobe Lightroom Classic/Adobe Lightroom Classic.app/Contents/Resources/CameraProfiles",
     "/Library/Application Support/Adobe/CameraRaw/CameraProfiles",
     os.path.join(os.environ.get("PROGRAMDATA", r"C:\ProgramData"), "Adobe", "CameraRaw", "CameraProfiles"),
+    *glob.glob(os.path.join(os.environ.get("PROGRAMFILES", r"C:\Program Files"), "Adobe", "*", "Resources", "CameraProfiles")),
 ]
 # Where Lightroom Classic and Photoshop look for profiles that you add yourself.
 YOUR_PROFILES = {
@@ -81,3 +84,15 @@ def load_calibration(camera, folders=None):
         raise HNCSError(f'Adobe has no calibration for "{camera}". Check the name, or update Lightroom.')
     raise HNCSError("Adobe's camera calibration is not installed. "
                       "Install Lightroom, Photoshop, or the free Adobe DNG Converter.")
+
+
+def hidden_exposure(camera, folders=None):
+    """The stops of exposure Lightroom adds to every raw photo from this camera, without showing it.
+
+    Adobe's profiles that imitate the camera's own colour take this exposure back, and so reveal it."""
+    for folder in folders or PROFILE_FOLDERS:
+        profiles = glob.glob(os.path.join(glob.escape(os.path.join(folder, "Camera", camera)), "*.dcp"))
+        offsets = [float(read_dcp(path).get("BaselineExposureOffset", [0.0])[0]) for path in sorted(profiles)]
+        if offsets:
+            return round(-mode(offsets), 2)
+    return 0.0

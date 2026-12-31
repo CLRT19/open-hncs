@@ -96,7 +96,7 @@ HNCS works with most models, but only the A7R III has been tested closely. [Came
 
 ## Get started
 
-You need a raw photo from your camera, a file ending in `.ARW`. Install these two free tools first:
+You need a Mac or a Windows PC, and a raw photo from your camera, a file ending in `.ARW`. Install these two free tools first:
 [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs this project, and the
 [Adobe DNG Converter](https://helpx.adobe.com/camera-raw/using/adobe-dng-converter.html), unless you already have Lightroom or Photoshop.
 

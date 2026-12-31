@@ -9,7 +9,7 @@ import rawpy
 import tifffile
 from PIL import Image, ImageCms
 
-from hncs.camera import HNCSError, camera_name, load_calibration, sensor_tags
+from hncs.camera import HNCSError, camera_name, hidden_exposure, load_calibration, sensor_tags
 from hncs.color import apply_look, calibrate, srgb_encode
 from hncs.dcp import read_tags
 from hncs.lens import FRINGE_TABLE, remove_fringes
@@ -28,10 +28,16 @@ def decode(path, half_size=False, upright=True):
     """Demosaic only. Returns linear camera RGB, where 1.0 is sensor clipping, and the white balance."""
     try:
         with rawpy.imread(path) as raw:
-            rgb = raw.postprocess(output_color=rawpy.ColorSpace.raw, user_wb=[1, 1, 1, 1], gamma=(1, 1),
+            white_balance = np.array(raw.camera_whitebalance[:3])
+            if not white_balance.min() > 0:
+                raise HNCSError("This raw photo does not say which white balance was used.")
+            # Demosaicing compares the three colours with each other, so it needs them balanced.
+            # Otherwise every fine edge gets a coloured outline. The balance is taken out again below.
+            gain = (white_balance / white_balance.min()).astype(np.float32)
+            rgb = raw.postprocess(output_color=rawpy.ColorSpace.raw, user_wb=[*gain, gain[1]], gamma=(1, 1),
                                   no_auto_bright=True, adjust_maximum_thr=0, output_bps=16,
                                   half_size=half_size, user_flip=None if upright else 0)
-            return rgb.astype(np.float32) / 65535, np.array(raw.camera_whitebalance[:3])
+            return rgb / (65535 * gain), white_balance
     except rawpy.LibRawFileUnsupportedError:
         raise HNCSError("This is not a raw photo, or a kind that HNCS cannot read yet.") from None
     except rawpy.LibRawError:
@@ -70,7 +76,7 @@ def render(raw_path, look="x2d", ev=0.0, camera=None, half_size=False):
     native, white_balance = decode(raw_path, half_size)
     native = remove_fringes(native, sensor.get(FRINGE_TABLE))
     native = reduce_color_noise(native, white_balance)
-    exposure = look.exposure_for(calibration["UniqueCameraModel"]) + ev
+    exposure = look.exposure + hidden_exposure(calibration["UniqueCameraModel"]) + ev
     return develop(native, white_balance, calibration, look, exposure)
 
 
@@ -86,7 +92,7 @@ def shot_details(raw_path):
         return exif  # not based on TIFF: the photo is fine, it only lacks these details
     for source, tags, target in ((main, _MAIN_DETAILS, exif), (details, _SHOT_DETAILS, exif.get_ifd(_EXIF))):
         for tag in tags:
-            if tag in source:
+            if len(source.get(tag, ())):
                 value = source[tag]
                 target[tag] = value if isinstance(value, str) else value[0].item()
     return exif

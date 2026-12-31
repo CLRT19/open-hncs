@@ -112,7 +112,7 @@ def _report(problem):
 
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="backslashreplace")  # older Windows consoles cannot print every file name
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows would otherwise stop at a file name it cannot print
     args = _parser().parse_args(argv)
     if args.output:
         args.output = os.path.expanduser(args.output)

@@ -89,6 +89,14 @@ class CameraTest(FolderTest):
         with self.assertRaisesRegex(camera.HNCSError, "--camera"):
             camera.camera_name(unknown)
 
+    def test_adobes_own_profiles_reveal_the_hidden_exposure(self):
+        folder = os.path.join(self.folder, "Camera", fakes.CAMERA)
+        os.makedirs(folder)
+        for name, offset in (("Neutral", -0.35), ("Standard", -0.35), ("Vivid HDR", -2.0)):
+            write_dcp(os.path.join(folder, f"{name}.dcp"), {**fakes.calibration(), "BaselineExposureOffset": offset})
+        self.assertEqual(camera.hidden_exposure(fakes.CAMERA, [self.folder]), 0.35)
+        self.assertEqual(camera.hidden_exposure("Another Camera", [self.folder]), 0)
+
     def test_a_plus_in_a_name_counts(self):
         fakes.install(self.folder, "Phase One P45")
         with self.assertRaises(camera.HNCSError):

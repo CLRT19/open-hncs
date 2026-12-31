@@ -25,6 +25,11 @@ class NoiseTest(unittest.TestCase):
         np.testing.assert_allclose(clean.mean((0, 1)), self.noisy.mean((0, 1)), rtol=0.01)
         self.assertEqual(clean.dtype, np.float32)
 
+    def test_still_works_when_much_of_the_photo_is_blown_out(self):
+        self.noisy[:64] = 1 / WHITE_BALANCE
+        clean = reduce_color_noise(self.noisy, WHITE_BALANCE)[80:]
+        self.assertLess(color_speckle(clean), 0.5 * color_speckle(self.noisy[80:]))
+
     def test_leaves_a_clean_photo_alone(self):
         photo = self.flat.copy()
         photo[:, 64:] = np.array([0.30, 0.06, 0.04]) / WHITE_BALANCE  # a hard edge between two colours

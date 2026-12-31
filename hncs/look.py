@@ -9,16 +9,12 @@ from hncs.color import srgb_decode
 
 _DATA = os.path.join(os.path.dirname(__file__), "looks.npz")
 
-# Lightroom gives each camera a hidden exposure lift. It is not stored in any profile, so it was
-# measured, by matching Adobe's "Camera Standard" to the camera's own JPEGs (calibration/exposure.py).
-ADOBE_BASELINE_EV = {"Sony ILCE-7RM3": 0.15, "Sony ILCE-7RM3A": 0.15}
-
 
 @dataclass(frozen=True)
 class Look:
     key: str
     name: str
-    exposure: float  # stops on top of Adobe's baseline, so mid-tones are as bright as the camera's JPEG
+    exposure: float  # stops on top of Lightroom's hidden exposure, so mid-tones are as bright as the camera's JPEG
 
     def _load(self, part):
         with np.load(_DATA) as data:
@@ -33,10 +29,6 @@ class Look:
     def curve(self):
         """Tone curve: sRGB-encoded output at 28 even steps of sRGB-encoded input."""
         return self._load("curve")
-
-    def exposure_for(self, camera):
-        """Stops to apply to raw data, where Adobe's hidden baseline has not been added yet."""
-        return self.exposure + ADOBE_BASELINE_EV.get(camera, 0.0)
 
     def profile(self, calibration):
         """Combine a camera's calibration with this look, ready for write_dcp()."""

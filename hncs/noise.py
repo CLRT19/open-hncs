@@ -10,7 +10,7 @@ import numpy as np
 from scipy.ndimage import uniform_filter
 
 WINDOW = 17  # pixels; wide enough to average out blotches, narrow enough to follow edges
-_ROWS = 512  # work through the photo in strips, to save memory
+_ROWS = 128  # work through the photo in strips, to save memory
 _THREADS = 4
 
 
@@ -53,8 +53,9 @@ def reduce_color_noise(native, white_balance):
     tops = range(0, len(native), _ROWS)
 
     def variances(top):
-        channels = _color(native[top:top + _ROWS], gain)[1:]
-        return np.stack([_statistics(channel)[1][::8, ::8].ravel() for channel in channels])
+        strip = native[top:top + _ROWS]
+        usable = strip[::8, ::8, 1] < 0.99  # blown out areas have no noise left to measure
+        return np.stack([_statistics(channel)[1][::8, ::8][usable] for channel in _color(strip, gain)[1:]])
 
     def strip(top):
         start = max(top - 2 * WINDOW, 0)  # look beyond the strip, so that no seams appear
@@ -62,6 +63,7 @@ def reduce_color_noise(native, white_balance):
         return cleaned[top - start:top - start + _ROWS]
 
     with ThreadPoolExecutor(_THREADS) as pool:
-        # The flattest quarter of the photo shows only noise.
-        noise = np.percentile(np.concatenate(list(pool.map(variances, tops)), 1), 25, axis=1)
+        # The flattest parts of the photo show only noise.
+        found = np.concatenate(list(pool.map(variances, tops)), 1)
+        noise = np.percentile(found, 15, axis=1) if found.size else (0, 0)
         return np.concatenate(list(pool.map(strip, tops)))

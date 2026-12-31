@@ -37,7 +37,7 @@ Adobe's published standard describes.
 
 The command line version also does two things that Lightroom does by itself:
 
-- **It removes colour noise from high ISO photos.** It measures the noise in each photo first, and barely touches clean ones.
+- **It removes colour noise from high ISO photos.** It measures the noise in each photo first, and does less to clean ones.
 - **It removes the thin red and blue fringes that a lens can leave along edges.** Sony cameras note the right correction for
   the lens in every raw file.
 

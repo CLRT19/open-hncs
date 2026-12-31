@@ -7,6 +7,7 @@ One goal: given a raw photo from a Sony A7R III, produce the image a Hasselblad 
 - `docs/` and `README.md` are for photographers, not programmers. Short sentences, no jargon.
 
 ```bash
+pip install -e ".[calibration]"
 python -m unittest discover -s tests -t .
 python -m calibration.evaluate
 ```

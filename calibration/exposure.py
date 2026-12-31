@@ -2,9 +2,10 @@
 
     python -m calibration.exposure "photos/*.ARW"
 
-Compares each raw with the JPEG the camera stored inside it, and reports the constants used in
-hncs/look.py. It also runs Adobe's "Camera Standard" profile through hncs.color: the closer
-that gets to the camera's JPEG, the more our maths behaves like Lightroom's.
+Compares each raw with the JPEG the camera stored inside it. Reports the exposure of each look, used
+in hncs/look.py, and checks the hidden exposure that hncs/camera.py reads from Adobe's profiles.
+It also runs Adobe's "Camera Standard" profile through hncs.color: the closer that gets to the
+camera's JPEG, the more our maths behaves like Lightroom's.
 Your photos are only read. Nothing about them is saved.
 """
 
@@ -100,7 +101,7 @@ def main():
     middle = np.median(rows, 0)
     baseline = middle[0] - offset
     print(f"{len(rows)} photos. Camera Standard matches the camera's JPEG to {middle[1]:.2f} CIEDE2000.")
-    print(f"ADOBE_BASELINE_EV {baseline:+.2f}")
+    print(f"Hidden exposure: {baseline:+.2f} measured, {-offset:+.2f} according to Adobe's profiles")
     for look, ev in zip(LOOKS.values(), middle[2:]):
         print(f"{look.name}: exposure {ev - baseline:+.2f}")
 

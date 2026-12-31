@@ -8,11 +8,18 @@ description = "Hasselblad Natural Colour Solution, recreated for Sony raw files.
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = ["numpy>=2.0", "pillow>=10.3", "rawpy>=0.24", "scipy>=1.13", "tifffile>=2024.1"]
+dependencies = [
+    "numpy>=2.0",
+    "pillow>=10.3",
+    "rawpy>=0.24",
+    "rawpy<0.26; sys_platform == 'darwin' and platform_machine == 'x86_64'",  # the last one for Intel Macs
+    "scipy>=1.13",
+    "tifffile>=2024.1",
+]
 dynamic = ["version"]
 
 [project.optional-dependencies]
-calibration = ["colour-science>=0.4.6", "opencv-python-headless>=4.10", "torch>=2.4"]
+calibration = ["colour-science>=0.4.6", "opencv-python-headless>=4.10.0.84", "torch>=2.4"]
 
 [project.scripts]
 hncs = "hncs.cli:main"

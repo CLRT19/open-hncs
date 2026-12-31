@@ -143,7 +143,9 @@ first, or allow Lightroom under **System Settings > Privacy & Security > Files a
 
 **"Part of this raw photo is missing"** The file was not copied completely. Copy it from the memory card again.
 
+**The installation fails on an older Mac with an Intel processor.** Add `--python 3.13` right after `uvx`.
+
 **I have a different camera.** HNCS works out which camera took your photo, and most cameras that Adobe supports will
-run. Only the Sony A7R III has been tested, so brightness may be a little off on others.
+run. Only the Sony A7R III has been tested closely.
 
 Still stuck? [Open an issue](https://github.com/CLRT19/HNCS/issues) and paste what Terminal said.
