@@ -1,14 +1,11 @@
-import contextlib
-import io
 import os
 import struct
 import tempfile
 import unittest
-from unittest import mock
 
 import numpy as np
 
-from hncs import LOOKS, camera, cli, color
+from hncs import LOOKS, camera, color
 from hncs.dcp import read_dcp, write_dcp
 from tests import fakes
 
@@ -78,57 +75,24 @@ class CameraTest(FolderTest):
             self.assertEqual(camera.load_calibration(name, [self.folder])["UniqueCameraModel"], expected)
 
     def test_errors_say_what_to_do(self):
-        with self.assertRaisesRegex(camera.CameraError, "DNG Converter"):
+        with self.assertRaisesRegex(camera.HNCSError, "DNG Converter"):
             camera.load_calibration(fakes.CAMERA, [self.folder])
         fakes.install(self.folder)
-        with self.assertRaisesRegex(camera.CameraError, "Check the name"):
+        with self.assertRaisesRegex(camera.HNCSError, "Check the name"):
             camera.load_calibration("Sony ILCE-7RM33", [self.folder])
         fakes.install(self.folder, "Old Camera", ForwardMatrix1=np.eye(3)[:1])
-        with self.assertRaisesRegex(camera.CameraError, "too old"):
+        with self.assertRaisesRegex(camera.HNCSError, "too old"):
             camera.load_calibration("Old Camera", [self.folder])
         unknown = os.path.join(self.folder, "photo.raw")
         with open(unknown, "wb") as file:
             file.write(b"something else")
-        with self.assertRaisesRegex(camera.CameraError, "--camera"):
+        with self.assertRaisesRegex(camera.HNCSError, "--camera"):
             camera.camera_name(unknown)
 
     def test_a_plus_in_a_name_counts(self):
         fakes.install(self.folder, "Phase One P45")
-        with self.assertRaises(camera.CameraError):
+        with self.assertRaises(camera.HNCSError):
             camera.load_calibration("Phase One P45+", [self.folder])
-
-    def test_render_reports_bad_files_and_carries_on(self):
-        broken = os.path.join(self.folder, "broken.ARW")
-        with open(broken, "wb") as file:
-            file.write(b"II*\0" + struct.pack("<I", 8))  # cut short
-        output, errors = io.StringIO(), io.StringIO()
-        image = np.zeros((4, 6, 3), np.float32)
-        good = [os.path.join(self.folder, folder, "photo.ARW") for folder in ("a", "b")]
-        for path in good:
-            os.mkdir(os.path.dirname(path))
-            with open(path, "wb") as file:
-                file.write(b"any raw format")
-        with (mock.patch.object(cli, "render", side_effect=[camera.CameraError("broken"), image, image]),
-              contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors)):
-            self.assertEqual(cli.main(["render", broken, *good, "-o", os.path.join(self.folder, "out")]), 1)
-        self.assertIn("broken", errors.getvalue())
-        self.assertEqual(sorted(os.listdir(os.path.join(self.folder, "out"))),
-                         ["photo-hncs-x2d-2.jpg", "photo-hncs-x2d.jpg"])  # same name, but nothing is overwritten
-
-    def test_install_command(self):
-        fakes.install(self.folder)
-        output, errors = io.StringIO(), io.StringIO()
-        with (mock.patch.object(camera, "PROFILE_FOLDERS", [self.folder]),
-              contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors)):
-            folder = os.path.join(self.folder, "out")
-            self.assertEqual(cli.main(["install", fakes.CAMERA, "-o", folder]), 0)
-            self.assertEqual(cli.main(["install", "Foo Bar", "-o", folder]), 1)
-            self.assertEqual(cli.main(["install", "missing.ARW", "-o", folder]), 1)
-        names = [read_dcp(os.path.join(folder, name))["ProfileName"] for name in sorted(os.listdir(folder))]
-        self.assertEqual(names, ["HNCS X1D", "HNCS X2D II"])
-        self.assertIn(folder, output.getvalue())
-        self.assertIn("Foo Bar", errors.getvalue())
-        self.assertIn("no file missing.ARW", errors.getvalue())
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Step 1: pair every Hasselblad raw with Hasselblad's own rendering of it.
 
-    python -m calibration.prepare --fetch    # download the official samples first, about 1.5 GB
+    python -m calibration.prepare --fetch    # first download the samples that are free to fetch
     python -m calibration.prepare
 
 Put raws in data/x1d/, data/x2d/ (X2D II), data/x2d100c/ or data/cfv100c/. The target is the preview
@@ -51,7 +51,7 @@ def samples():
 
 
 def fetch():
-    """Download the samples that Hasselblad publishes. Links in samples.csv marked manual need a browser."""
+    """Download the samples marked direct. The others need a browser, as Hasselblad's terms ask for its own."""
     def download(row):
         path = os.path.join(DATA, row["body"], row["file"])
         if not os.path.exists(path):
@@ -122,8 +122,11 @@ def find_raws():
         for path in sorted(glob.glob(os.path.join(DATA, body, "*"))):
             if not path.lower().endswith((".3fr", ".fff")) or phocus_edited(path):
                 continue
-            name = f"{body}-{os.path.basename(path).split('.')[0]}"
-            raws.append((path, body, name, groups.get((body, os.path.basename(path))) or name))
+            file = os.path.basename(path)
+            if (body, file) not in groups:
+                print(f"{path} is not in samples.csv, so it counts as a shoot of its own")
+            name = f"{body}-{file.split('.')[0]}"
+            raws.append((path, body, name, groups.get((body, file)) or name))
     return raws
 
 
@@ -180,7 +183,7 @@ def register(job):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--fetch", action="store_true", help="download the official samples first")
+    parser.add_argument("--fetch", action="store_true", help="first download the samples marked direct")
     if parser.parse_args().fetch:
         fetch()
     os.makedirs(PAIRS, exist_ok=True)

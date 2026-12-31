@@ -18,10 +18,11 @@ Develops raw photos with Hasselblad's colour and contrast. The raw files are onl
 ## Develop photos
 
 ```bash
-uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render -o OUTPUT_FOLDER PHOTO.ARW [MORE.ARW ...]
+uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render -o OUTPUT_FOLDER PHOTO_OR_FOLDER [MORE ...]
 ```
 
-It prints the path of every finished photo, named `PHOTO-hncs-x2d.jpg`. A full-size photo takes about 5 seconds.
+It prints the path of each finished photo, `PHOTO-hncs-x2d.jpg`, as soon as it is done. A full-size photo takes about 5 seconds and 4 GB of memory,
+so run one command at a time. A folder means the raw photos directly inside it. Nothing is ever replaced: a second version gets `-2` at the end.
 
 | Option | Use it when |
 |---|---|
@@ -33,10 +34,11 @@ It prints the path of every finished photo, named `PHOTO-hncs-x2d.jpg`. A full-s
 For a whole folder:
 
 1. Count the raw files and tell the user how many there are, and where the results will go. Use a new folder unless they chose one.
-2. Develop one photo first and look at it. Then do the rest.
-3. Look at the results. Develop photos that came out too dark or too bright again with `--ev`. Change nothing else:
-   the point of this look is that it needs no editing.
-4. Report how many worked, and name every file that failed and why.
+2. Develop one photo first and look at it. Then do the rest. For a long run, use the background or a generous time limit. If it stops,
+   continue with the photos that have no result yet.
+3. Look at the results. Develop photos that came out too dark or too bright again with `--ev`, and tell the user which ones. Change
+   nothing else: the point of this look is that it needs no editing.
+4. Report how many worked. The exit code is 1 if any failed, and a line that starts with `hncs:` names each one and says why.
 
 ## Add the look to Lightroom or Photoshop
 

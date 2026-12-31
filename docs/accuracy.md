@@ -8,7 +8,8 @@ measured again *without* it, and then used to render it. So every score is for p
 once, however many files it has, because ten portraits of one person in one light are not ten independent tests.
 
 **The score:** CIEDE2000, the standard measure of how different two colours look. 0 is identical, and
-about 1 is the smallest difference an eye can notice.
+a difference of about 1 is just visible when two plain colours sit side by side. We compare flat areas, away from edges,
+the corners, and pure white.
 
 | Method | Average difference | Exposure matched only | HNCS is closer by (95% interval) | Shoots won |
 |---|---|---|---|---|
@@ -33,8 +34,8 @@ A LUT expects a finished photo, not a raw file. So each LUT got two starting poi
 counted the better score.
 
 **What "average difference" leaves out.** Before scoring, every method may match exposure, white balance and lens
-shading to the photo. These belong to the camera, the lens and the moment, not to the look. For example, the CFV 100C and
-X2D 100C add the same slight blue to almost every photo, while the X2D II adds a little yellow. HNCS keeps greys grey instead.
+shading to the photo. Mostly, these belong to the camera, the lens and the moment. But one part is a choice of ours: the CFV 100C and
+X2D 100C add the same slight blue to almost every photo, and the X2D II a little yellow. HNCS leaves that tint out and keeps greys grey.
 The second column matches exposure only, so it is the stricter number.
 
 ## By look and by camera
@@ -63,17 +64,18 @@ so it depends on how many shoots of each we happened to find.
 
 ## When the X2D II adapts
 
-In eight of our 14 X2D II shoots, the camera seems to have picked a separate tone curve for each photo. Those files carry extra values
+In eight of our 13 X2D II shoots, the camera seems to have picked a separate tone curve for some or all photos. Those files carry extra values
 in the camera's private notes, and their pictures only match if each one gets its own curve. Hasselblad does not document this, so it is our
 reading of the files. A fixed look cannot follow it, in Lightroom or anywhere else. HNCS reproduces the fixed rendering found
-in the other shoots, and is not trained on these photos.
+in the other files, and is not trained on these photos.
 
 On ten such files, from those eight shoots, the average difference is 2.47. The LUTs reach 2.80 and 3.20.
 
 ## On the Sony side
 
 Adobe's "Camera Standard" profile imitates Sony's own colour. Run through our code, it matched the JPEGs
-inside 26 A7R III raw files to 2.3. So our colour maths does what Adobe's does on this camera.
+inside 26 A7R III raw files to 2.3. That is only a rough check, because Adobe's imitation is not exact either. The
+[comparison with Lightroom itself](#does-lightroom-show-the-same-colours) says more.
 
 ## What we don't know yet
 
@@ -99,20 +101,20 @@ These traps would have spoiled the look without anyone noticing:
 
 ## Measure it yourself
 
-You need Lightroom or the Adobe DNG Converter, and about 20 GB of disk space.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), Lightroom or the Adobe DNG Converter, and about 20 GB of disk space.
+
+First, download the files marked `manual` in [`samples.csv`](../calibration/samples.csv) with a browser. The `body` column says which
+folder they belong in: `data/x1d/`, `data/x2d/`, `data/x2d100c/` or `data/cfv100c/`. Save each one under the name in the `file` column,
+because that is how files from the same shoot are kept together. Your own Hasselblad raw files can go there too. Then:
 
 ```bash
 git clone https://github.com/CLRT19/HNCS && cd HNCS
-pip install -e ".[calibration]"
 
-python -m calibration.prepare --fetch      # download the samples and pair them up
-python -m calibration.evaluate             # the scores above
-python -m calibration.fit                  # measure the looks again
-python -m calibration.exposure "*.ARW"     # match brightness to your own photos
+uv run --extra calibration python -m calibration.prepare --fetch    # download the rest, and pair raws with renderings
+uv run --extra calibration python -m calibration.evaluate           # the scores above
+uv run --extra calibration python -m calibration.fit                # measure the looks again
+uv run --extra calibration python -m calibration.exposure "*.ARW"   # match brightness to your own photos
 ```
-
-First, download the files marked `manual` in [`samples.csv`](../calibration/samples.csv) with a browser. The `body` column
-says which folder they belong in: `data/x1d/`, `data/x2d/`, `data/x2d100c/` or `data/cfv100c/`. Your own Hasselblad raw files can go there too.
 
 ## Does Lightroom show the same colours?
 

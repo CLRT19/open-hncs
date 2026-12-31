@@ -107,6 +107,16 @@ class ScoresTest(unittest.TestCase):
             with open(os.path.join(chart.IMAGES, f"accuracy-{theme}.svg"), encoding="utf-8") as file:
                 self.assertEqual(file.read(), chart.draw(theme), "run python -m calibration.chart")
 
+    def test_readme_quotes_the_stricter_numbers(self):
+        def mean(scores, kind):
+            return np.mean([row[kind] for row in scores.values()])
+
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as file:
+            text = " ".join(file.read().split())
+        best = min(mean(scores, "exposure") for scores in self.baselines["fixed tone"].values())
+        self.assertIn(f"HNCS is at {mean(self.scores['fixed tone'], 'exposure'):.1f} and the best LUT at {best:.1f}.", text)
+        self.assertIn(f"there the difference is {mean(self.scores['adaptive tone'], 'matched'):.1f}.", text)
+
     def test_documentation_quotes_each_look(self):
         with open(evaluate.SCORES, encoding="utf-8") as file:
             shoots = json.load(file)["fixed tone"].values()

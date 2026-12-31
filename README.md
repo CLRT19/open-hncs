@@ -19,7 +19,8 @@
 People love Hasselblad cameras for their colour: it looks right the moment you open the photo.
 Hasselblad calls this the *Hasselblad Natural Colour Solution*, or HNCS.
 
-This project recreates it for the Sony A7R III. You give it a raw photo. You get Hasselblad colour.
+This independent project, not made by Hasselblad, recreates it for the Sony A7R III.
+You give it a raw photo. You get Hasselblad colour.
 
 <br>
 
@@ -101,25 +102,25 @@ You need a raw photo from your camera, a file ending in `.ARW`. Install these tw
 
 ### Lightroom and Photoshop
 
-Run this once, with any raw photo from your camera:
+Open the Terminal app and paste this line. Replace `photo.ARW` by dragging in any raw photo from your camera. You do this once.
 
 ```bash
 uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs install photo.ARW
 ```
 
-Restart the app and open a raw photo. Choose **HNCS X2D II** from the profiles. That's it, for every photo from now on.
-
-In the cloud version of Lightroom, also choose **File > Import Profiles & Presets** once. The [guide](docs/guide.md#lightroom-and-photoshop) shows how.
+Restart the app. In the cloud version of Lightroom, also choose **File > Import Profiles & Presets** once; the
+[guide](docs/guide.md#lightroom-and-photoshop) shows how. Then open a raw photo and choose **HNCS X2D II** from the profiles.
+It is now one click away on every raw photo.
 
 ### Pixelmator Pro, Apple Photos, and other apps
 
-Let HNCS develop the photo, then open the result in your app:
+Let HNCS develop the photo, then open the result in your app. Drag in one photo, several, or a whole folder:
 
 ```bash
 uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render --tiff photo.ARW
 ```
 
-You get a 16-bit TIFF, with plenty of room for more editing. Leave out `--tiff` for a JPEG that is ready to share.
+You get a 16-bit TIFF, ready for more editing. Leave out `--tiff` for a JPEG that is ready to share.
 
 ### Or let your AI agent do it
 
@@ -143,11 +144,14 @@ New to this? The [step-by-step guide](docs/guide.md) explains every click.
 </picture>
 
 We rendered Hasselblad raw photos from 48 different shoots, and compared each one with Hasselblad's own version of it.
-Every shoot was one the look had never seen. A difference of 1 is about the smallest an eye can notice.
+Every shoot was one the look had never seen. A difference of 1 is just visible when two plain colours sit side by side.
+These are averages, so some colours differ more.
 
 It is closest to the X2D 100C and CFV 100C, at 0.5 to 0.6. The X1D cameras are at 1.2. The X2D II is at 1.4, from only six shoots so far.
+That camera often picks a separate tone curve for a single photo. No fixed look can follow that, and there the difference is 2.5.
 
 This compares colour and contrast. Exposure, white balance and lens shading were matched first, for every method alike.
+With only exposure matched, HNCS is at 2.1 and the best LUT at 2.4.
 
 **Where the others come from.** Both LUTs are by Roger Wang. The original HNCS repo is
 [songjiun10-collab/Hncs](https://github.com/songjiun10-collab/Hncs), the project this one grew from.

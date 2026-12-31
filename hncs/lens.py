@@ -4,29 +4,16 @@ A lens draws red and blue at slightly different sizes than green. Sony cameras k
 for the lens in use, and note it in every raw file. This resizes red and blue to match green.
 """
 
-import struct
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from scipy.ndimage import map_coordinates
 
-from hncs.dcp import read_tags
-
-_SUB_DIRECTORY, _FRINGES = 0x14A, 0x7035
+FRINGE_TABLE = 0x7035  # the tag in Sony's raw files
 _UNIT = 2.0 ** -21  # Sony stores the difference in size in these steps
 _ROWS = 256  # work through the photo in strips, to save memory
 _MARGIN = 32  # rows to read beyond each strip; red and blue move by up to about 10
 _THREADS = 4
-
-
-def fringe_table(raw_path):
-    """Sony's note about the lens, or None if the file has none."""
-    try:
-        with open(raw_path, "rb") as file:
-            data = file.read(1 << 20)
-        return read_tags(data, int(read_tags(data)[1][_SUB_DIRECTORY][0]))[1].get(_FRINGES)
-    except (ValueError, KeyError, IndexError, struct.error):
-        return None  # another make of camera
 
 
 def remove_fringes(native, table):

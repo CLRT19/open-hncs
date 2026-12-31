@@ -4,15 +4,13 @@ import argparse
 import os
 import sys
 
-import rawpy
-
-from hncs.camera import YOUR_PROFILES, CameraError, camera_name, load_calibration
+from hncs.camera import YOUR_PROFILES, HNCSError, camera_name, load_calibration
 from hncs.dcp import write_dcp
 from hncs.look import LOOKS
 from hncs.raw import render, save, shot_details
 
-
-RAW_EXTENSIONS = (".arw", ".cr2", ".cr3", ".nef", ".raf", ".rw2", ".orf", ".dng", ".3fr", ".fff", ".jpg", ".jpeg")
+RAW_EXTENSIONS = (".arw", ".sr2", ".cr2", ".cr3", ".nef", ".raf", ".rw2", ".orf", ".pef", ".dng", ".3fr", ".fff")
+FINISHED_EXTENSIONS = (".jpg", ".jpeg", ".tif", ".tiff")
 
 
 def _parser():
@@ -20,30 +18,35 @@ def _parser():
     commands = parser.add_subparsers(dest="command", required=True)
 
     command = commands.add_parser("install", help="add the looks to Lightroom and Photoshop")
-    command.add_argument("camera", help='a raw file from your camera, or its name: "Sony ILCE-7RM3"')
-    command.add_argument("-o", "--output", default=YOUR_PROFILES, help="folder to write to (default: Adobe's)")
+    command.add_argument("camera", help='a raw photo from your camera, or its name: "Sony ILCE-7RM3"')
+    command.add_argument("-o", "--output", metavar="FOLDER", default=YOUR_PROFILES,
+                         help="where to put the profiles (default: Adobe's folder)")
     command.set_defaults(run=_install)
 
-    command = commands.add_parser("render", help="develop raw files to JPEG or TIFF")
-    command.add_argument("raws", nargs="+", metavar="raw")
-    command.add_argument("-o", "--output", help="folder to write to (default: next to each raw)")
+    command = commands.add_parser("render", help="develop raw photos to JPEG or TIFF",
+                                  description="Develop raw photos. DSC1.ARW becomes DSC1-hncs-x2d.jpg. "
+                                              "No file is ever replaced: a second version gets -2 at the end.")
+    command.add_argument("photos", nargs="+", metavar="photo", help="raw photos, or folders of them")
+    command.add_argument("-o", "--output", metavar="FOLDER", help="where to put the results (default: next to each photo)")
     command.add_argument("--look", choices=LOOKS, default="x2d", help="x2d (default) or x1d")
     command.add_argument("--ev", type=float, default=0.0, help="extra exposure in stops")
     command.add_argument("--tiff", action="store_true", help="write 16-bit TIFF instead of JPEG")
     command.add_argument("--half", action="store_true", help="half resolution, much faster")
-    command.add_argument("--camera", help="camera name, if the file does not say")
+    command.add_argument("--camera", help='camera name, if the file does not say: "Sony ILCE-7RM3"')
     command.set_defaults(run=_render)
     return parser
 
 
 def _install(args):
     if not args.output:
-        raise CameraError("Adobe has no apps for this system. Choose a folder with -o.")
+        raise HNCSError("Adobe has no apps for this system. Choose a folder with -o.")
     camera = os.path.expanduser(args.camera)
+    if os.path.isdir(camera):
+        raise HNCSError(f"{camera} is a folder. Choose one raw photo in it.")
     if os.path.isfile(camera):
         camera = camera_name(camera)
-    elif os.path.dirname(camera) or os.path.splitext(camera)[1].lower() in RAW_EXTENSIONS:
-        raise CameraError(f"There is no file {camera}")
+    elif os.path.dirname(camera) or camera.lower().endswith(RAW_EXTENSIONS + FINISHED_EXTENSIONS):
+        raise HNCSError(f"There is no file {camera}")
     calibration = load_calibration(camera)
     os.makedirs(args.output, exist_ok=True)
     for look in LOOKS.values():
@@ -56,41 +59,68 @@ def _install(args):
     print(f"Lightroom: choose File > Import Profiles & Presets, and select the new files in\n{args.output}")
 
 
+def _find_photos(paths):
+    """Replace every folder by the raw photos in it."""
+    for path in map(os.path.expanduser, paths):
+        if not os.path.isdir(path):
+            yield path
+            continue
+        # Names that start with a dot are leftovers of macOS, not photos.
+        names = [name for name in sorted(os.listdir(path))
+                 if name.lower().endswith(RAW_EXTENSIONS) and not name.startswith(".")]
+        if not names:
+            raise HNCSError(f"There are no raw photos in {path}")
+        yield from (os.path.join(path, name) for name in names)
+
+
+def _free_path(stem, extension):
+    """The first name that is not taken, because the user may have edited the earlier file."""
+    path, copy = f"{stem}.{extension}", 1
+    while os.path.exists(path):
+        copy += 1
+        path = f"{stem}-{copy}.{extension}"
+    return path
+
+
 def _render(args):
     if args.output:
+        if args.output.lower().endswith(FINISHED_EXTENSIONS):
+            raise HNCSError("-o takes a folder, not the name of a photo.")
         os.makedirs(args.output, exist_ok=True)
-    extension = "tif" if args.tiff else "jpg"
-    written, failed = set(), 0
-    for raw in args.raws:
-        raw = os.path.expanduser(raw)
-        folder, name = os.path.split(raw)
-        stem = path = os.path.join(args.output or folder, f"{os.path.splitext(name)[0]}-hncs-{args.look}")
-        copy = 1
-        while path in written:  # two folders can hold photos with the same name
-            copy += 1
-            path = f"{stem}-{copy}"
+    failed = 0
+    for photo in list(_find_photos(args.photos)):
         try:
-            save(render(raw, args.look, args.ev, args.camera, args.half), f"{path}.{extension}", shot_details(raw))
-        except rawpy.LibRawError:
-            failed += _report(f"{raw} is damaged, or not a raw file")
-        except (CameraError, OSError) as error:
-            failed += _report(error)
-        else:
-            written.add(path)
-            print(f"{path}.{extension}")
+            image = render(photo, args.look, args.ev, args.camera, args.half)
+        except (HNCSError, OSError) as error:
+            failed += 1
+            _report(f"{photo}: {getattr(error, 'strerror', None) or error}")
+            continue
+        folder, name = os.path.split(photo)
+        stem = os.path.join(args.output or folder, f"{os.path.splitext(name)[0]}-hncs-{args.look}")
+        path = _free_path(stem, "tif" if args.tiff else "jpg")
+        try:
+            save(image, path, shot_details(photo))
+        except OSError:
+            raise HNCSError(f"Could not write {path}. Is the drive full, or the folder locked?") from None
+        print(path, flush=True)  # at once, so that a stopped run still shows what is done
     return 1 if failed else 0
 
 
 def _report(problem):
     print(f"hncs: {problem}", file=sys.stderr)
-    return 1
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")  # older Windows consoles cannot print every file name
     args = _parser().parse_args(argv)
     if args.output:
         args.output = os.path.expanduser(args.output)
     try:
         return args.run(args) or 0
-    except (CameraError, OSError) as error:
-        return _report(error)
+    except (HNCSError, OSError) as error:
+        _report(error)
+        return 1
+    except KeyboardInterrupt:
+        _report("stopped")
+        return 130

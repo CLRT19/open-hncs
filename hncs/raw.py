@@ -9,27 +9,40 @@ import rawpy
 import tifffile
 from PIL import Image, ImageCms
 
-from hncs.camera import camera_name, load_calibration
+from hncs.camera import HNCSError, camera_name, load_calibration, sensor_tags
 from hncs.color import apply_look, calibrate, srgb_encode
 from hncs.dcp import read_tags
-from hncs.lens import fringe_table, remove_fringes
+from hncs.lens import FRINGE_TABLE, remove_fringes
 from hncs.look import LOOKS
 from hncs.noise import reduce_color_noise
 
 _SRGB_ICC = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 _ROWS = 128  # pixel rows per work item, to save memory
 _EXIF = 0x8769
+_DATA_BLOCKS = ((273, 279), (324, 325))  # where the sensor data is: positions and sizes, of strips or tiles
 _MAIN_DETAILS = (271, 272, 306)  # make, model, date
 _SHOT_DETAILS = (33434, 33437, 34855, 36867, 36868, 36881, 37386, 41989, 42036)  # exposure, aperture, ISO, dates, lens
 
 
 def decode(path, half_size=False, upright=True):
     """Demosaic only. Returns linear camera RGB, where 1.0 is sensor clipping, and the white balance."""
-    with rawpy.imread(path) as raw:
-        rgb = raw.postprocess(output_color=rawpy.ColorSpace.raw, user_wb=[1, 1, 1, 1], gamma=(1, 1),
-                              no_auto_bright=True, adjust_maximum_thr=0, output_bps=16,
-                              half_size=half_size, user_flip=None if upright else 0)
-        return rgb.astype(np.float32) / 65535, np.array(raw.camera_whitebalance[:3])
+    try:
+        with rawpy.imread(path) as raw:
+            rgb = raw.postprocess(output_color=rawpy.ColorSpace.raw, user_wb=[1, 1, 1, 1], gamma=(1, 1),
+                                  no_auto_bright=True, adjust_maximum_thr=0, output_bps=16,
+                                  half_size=half_size, user_flip=None if upright else 0)
+            return rgb.astype(np.float32) / 65535, np.array(raw.camera_whitebalance[:3])
+    except rawpy.LibRawFileUnsupportedError:
+        raise HNCSError("This is not a raw photo, or a kind that HNCS cannot read yet.") from None
+    except rawpy.LibRawError:
+        raise HNCSError("This raw photo is damaged.") from None
+
+
+def _is_complete(path, sensor):
+    """False if the file ends before its photo does, as after an interrupted copy."""
+    size = os.path.getsize(path)
+    return all((sensor[start].astype(np.int64) + sensor[length]).max() <= size
+               for start, length in _DATA_BLOCKS if start in sensor and length in sensor)
 
 
 def develop(native, white_balance, calibration, look, ev):
@@ -51,8 +64,11 @@ def render(raw_path, look="x2d", ev=0.0, camera=None, half_size=False):
     """
     look = LOOKS[look]
     calibration = load_calibration(camera or camera_name(raw_path))
+    sensor = sensor_tags(raw_path)
+    if not _is_complete(raw_path, sensor):
+        raise HNCSError("Part of this raw photo is missing. Copy it from the memory card again.")
     native, white_balance = decode(raw_path, half_size)
-    native = remove_fringes(native, fringe_table(raw_path))
+    native = remove_fringes(native, sensor.get(FRINGE_TABLE))
     native = reduce_color_noise(native, white_balance)
     exposure = look.exposure_for(calibration["UniqueCameraModel"]) + ev
     return develop(native, white_balance, calibration, look, exposure)
@@ -79,10 +95,16 @@ def shot_details(raw_path):
 def save(image, path, exif=None):
     """Write a 16-bit TIFF, or a JPEG for any other extension. Both carry an sRGB profile."""
     exif = exif or Image.Exif()
-    if path.lower().endswith((".tif", ".tiff")):
-        details = [(tag, "s", 0, exif[tag], True) for tag in _MAIN_DETAILS if tag in exif]
-        tifffile.imwrite(path, (image * 65535 + 0.5).astype(np.uint16), photometric="rgb",
-                         iccprofile=_SRGB_ICC, extratags=details, metadata=None)
-    else:
-        Image.fromarray((image * 255 + 0.5).astype(np.uint8)).save(
-            path, "JPEG", quality=95, subsampling=0, icc_profile=_SRGB_ICC, exif=exif)
+    unfinished = path + ".unfinished"  # a stopped run must not leave half a photo under its real name
+    try:
+        if path.lower().endswith((".tif", ".tiff")):
+            details = [(tag, "s", 0, exif[tag], True) for tag in _MAIN_DETAILS if tag in exif]
+            tifffile.imwrite(unfinished, (image * 65535 + 0.5).astype(np.uint16), photometric="rgb",
+                             iccprofile=_SRGB_ICC, extratags=details, metadata=None)
+        else:
+            Image.fromarray((image * 255 + 0.5).astype(np.uint8)).save(
+                unfinished, "JPEG", quality=95, subsampling=0, icc_profile=_SRGB_ICC, exif=exif)
+        os.replace(unfinished, path)
+    finally:
+        if os.path.exists(unfinished):
+            os.remove(unfinished)

@@ -61,6 +61,11 @@ camera's name. Sony calls the A7R III `ILCE-7RM3`.
 ~/Library/Application Support/Adobe/CameraRaw/CameraProfiles
 ```
 
+Then open a raw photo, open the profile list at the top of the **Edit** panel, and pick **HNCS X2D II**.
+
+*So far we have only tried the cloud version ourselves. If a step looks different in Lightroom Classic or Photoshop, please
+[tell us](https://github.com/CLRT19/HNCS/issues).*
+
 ## Pixelmator Pro, Apple Photos, and other apps
 
 These apps develop raw photos in their own way, with their own colour. So HNCS develops the photo first,
@@ -72,12 +77,14 @@ and you open the finished picture in your app.
    uvx --from https://github.com/CLRT19/HNCS/archive/refs/heads/main.zip hncs render --tiff 
    ```
 
-2. Drag one or more `.ARW` photos into the Terminal window and press <kbd>Return</kbd>.
+2. Drag one or more `.ARW` photos, or a whole folder, into the Terminal window and press <kbd>Return</kbd>.
 3. Each finished photo appears next to the original, with `-hncs-x2d.tif` at the end of its name.
-   Your raw files are never changed.
-4. Open the TIFF in Pixelmator Pro, or drag it into Photos. It holds 16 bits per colour, so you can keep editing without losing quality.
+   Your raw files are never changed, and no finished photo is ever replaced: a second version gets `-2` at the end.
+4. Open the TIFF in Pixelmator Pro, or drag it into Photos. It holds 16 bits per colour, so you can keep editing.
+   Only areas that are already pure white stay white. For a very bright sky, add `--ev -0.7` and brighten the photo in your app.
 
-If you only want to share the photo, leave out `--tiff` and you get a JPEG.
+If you only want to share the photo, leave out `--tiff` and you get a JPEG. For a whole trip that is also kinder to your disk:
+each TIFF takes about 250 MB.
 
 Add any of these to the end of the line:
 
@@ -133,6 +140,8 @@ not for JPEGs. In Lightroom Classic, right-click a group in the Profile Browser,
 
 **Lightroom has no permission to open your photo.** This can happen with photos on an external drive. Copy the photo to your Mac
 first, or allow Lightroom under **System Settings > Privacy & Security > Files and Folders**.
+
+**"Part of this raw photo is missing"** The file was not copied completely. Copy it from the memory card again.
 
 **I have a different camera.** HNCS works out which camera took your photo, and most cameras that Adobe supports will
 run. Only the Sony A7R III has been tested, so brightness may be a little off on others.

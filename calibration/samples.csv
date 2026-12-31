@@ -1,21 +1,21 @@
 body,file,group,download,url,source
-x1d,x1d-II-sample-02.fff,,direct,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-02.fff,Hasselblad
-x1d,x1d-II-sample-09.3FR,,direct,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-09.3FR,Hasselblad
-x1d,B0000994.3FR,,direct,https://cdn.hasselblad.com/samples/B0000994.3FR,Hasselblad
-x1d,B0001395.3FR,,direct,https://cdn.hasselblad.com/samples/B0001395.3FR,Hasselblad
-x1d,x1d-xcd45-01.3FR,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-01.3FR,Hasselblad
-x1d,x1d-xcd45-03.3FR,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-03.3FR,Hasselblad
-x1d,x1d-xcd45-04.3FR,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-04.3FR,Hasselblad
-x1d,x1d-ii-xcd45p-01.fff,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-01.fff,Hasselblad
-x1d,x1d-ii-xcd45p-02.fff,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-02.fff,Hasselblad
-x1d,x1d-II-sample-01.fff,,direct,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-01.fff,Hasselblad
-x1d,x1d-II-sample-06.3FR,,direct,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-06.3FR,Hasselblad
-x1d,02709.fff,,direct,https://cdn.hasselblad.com/f/77891/x/f3c22318d0/02709.fff,Hasselblad
-x1d,00378.3FR,,direct,https://cdn.hasselblad.com/f/77891/x/d1ce5d1695/00378.3FR,Hasselblad
-x1d,XCD-120-01.fff,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-01.fff,Hasselblad
-x1d,XCD-120-02.fff,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-02.fff,Hasselblad
-x1d,XCD-120-03.fff,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-03.fff,Hasselblad
-x1d,XCD-120-04.fff,,direct,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-04.fff,Hasselblad
+x1d,x1d-II-sample-02.fff,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-02.fff,Hasselblad
+x1d,x1d-II-sample-09.3FR,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-09.3FR,Hasselblad
+x1d,B0000994.3FR,,manual,https://cdn.hasselblad.com/samples/B0000994.3FR,Hasselblad
+x1d,B0001395.3FR,,manual,https://cdn.hasselblad.com/samples/B0001395.3FR,Hasselblad
+x1d,x1d-xcd45-01.3FR,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-01.3FR,Hasselblad
+x1d,x1d-xcd45-03.3FR,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-03.3FR,Hasselblad
+x1d,x1d-xcd45-04.3FR,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-xcd45-04.3FR,Hasselblad
+x1d,x1d-ii-xcd45p-01.fff,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-01.fff,Hasselblad
+x1d,x1d-ii-xcd45p-02.fff,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/x1d-ii-xcd45p-02.fff,Hasselblad
+x1d,x1d-II-sample-01.fff,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-01.fff,Hasselblad
+x1d,x1d-II-sample-06.3FR,,manual,https://cdn.hasselblad.com/samples/x1d-II-50c/x1d-II-sample-06.3FR,Hasselblad
+x1d,02709.fff,,manual,https://cdn.hasselblad.com/f/77891/x/f3c22318d0/02709.fff,Hasselblad
+x1d,00378.3FR,,manual,https://cdn.hasselblad.com/f/77891/x/d1ce5d1695/00378.3FR,Hasselblad
+x1d,XCD-120-01.fff,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-01.fff,Hasselblad
+x1d,XCD-120-02.fff,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-02.fff,Hasselblad
+x1d,XCD-120-03.fff,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-03.fff,Hasselblad
+x1d,XCD-120-04.fff,,manual,https://cdn.hasselblad.com/samples/xcd-lenses/XCD-120-04.fff,Hasselblad
 x1d,RawDB_X1DII_ISO100.3FR,,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X1D%20II%2050C/raw_modes/X1D%20II%2050C_ISO_100_Uncompressed.3FR,"RawDB, CC0"
 x1d,RawDB_X1D_ISO1600.3FR,,direct,https://rawdb.dnglab.org/api/download/Hasselblad/X1D/raw_modes/Hasselblad%20X1D_ISO_1600_Uncompressed.3FR,"RawDB, CC0"
 x1d,Artist_X1D2.3FR,x1d-artist-2022-07-21,manual,https://drive.google.com/file/d/1NezMgJ3rIuO0TM6MWdGx6Mw3xo-qseos/view,Artist with Cameras (YouTube)

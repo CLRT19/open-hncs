@@ -1,11 +1,8 @@
-import os
-import struct
-import tempfile
 import unittest
 
 import numpy as np
 
-from hncs.lens import fringe_table, remove_fringes
+from hncs.lens import remove_fringes
 
 STEPS = 16
 # Red 0.2% smaller than green and blue 0.15% larger, in Sony's units.
@@ -33,19 +30,6 @@ class LensTest(unittest.TestCase):
         photo = np.random.default_rng(0).random((40, 60, 3), dtype=np.float32)
         for table in (None, np.zeros(33, np.int16), TABLE[:20], np.array([1, 5], np.int16)):
             self.assertIs(remove_fringes(photo, table), photo)
-
-    def test_reads_the_table_of_a_sony_raw(self):
-        # A tiny TIFF: one directory that points to a second one, which holds the table.
-        first = struct.pack("<HHHII", 1, 0x14A, 4, 1, 26) + bytes(4)
-        second = struct.pack("<HHHII", 1, 0x7035, 8, len(TABLE), 44) + bytes(4)
-        with tempfile.TemporaryDirectory() as folder:
-            path = os.path.join(folder, "photo.arw")
-            with open(path, "wb") as file:
-                file.write(struct.pack("<2sHI", b"II", 42, 8) + first + second + TABLE.tobytes())
-            np.testing.assert_array_equal(fringe_table(path), TABLE)
-            with open(path, "wb") as file:
-                file.write(b"FUJIFILM, which is not a TIFF")
-            self.assertIsNone(fringe_table(path))
 
 
 if __name__ == "__main__":
