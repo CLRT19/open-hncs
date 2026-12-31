@@ -15,7 +15,7 @@ If you own both, or have a friend with the other one, ten minutes would help mor
 ## How to take them
 
 1. **Choose a flat, colourful scene in daylight.** A poster, a painted wall, books on a shelf, fruit on a table. Two lenses never see depth in quite the same way.
-   If you have a ColorChecker, or any other colour chart, put it in.
+   **If you have a ColorChecker, or any other colour chart, put it in the middle, large and evenly lit.** A chart in daylight is worth the most, because we can check every patch.
 2. **Pick steady light.** Open shade or an overcast sky is best. Avoid lamps, mixed light, and clouds passing the sun.
 3. **Use a tripod if you can.** Put the second camera where the first one was, and frame the scene alike. It doesn't have to be exact.
 4. **Set both cameras the same way:** lowest ISO, daylight white balance, an aperture around f/8, and nothing pure white in the picture.
@@ -42,7 +42,11 @@ One pair from one person counts as one test. The first tells us if something is 
 
 ## Only have a Hasselblad?
 
-That helps too. For the X2D II and the CFV 100C we have photos from very few people. Three to ten different scenes are ideal, as `.3FR` files straight from the card.
+That helps too, and more than you might think. HNCS is tested on photos by only eight people, and today's X2D II by just two of them. Every new photographer makes the test fairer for all the projects in it.
+
+- **Three to ten different scenes are ideal,** as `.3FR` files straight from the card. People, plants, skies, evening light, high ISO: the more they differ, the better.
+- **They would only be used for testing.** Neither HNCS nor, as far as we can help it, any other project learns from them.
+- [Send them the same way](https://github.com/CLRT19/HNCS/issues/new?template=camera-pair.yml), and write that they are from a Hasselblad only.
 
 ## Only have a Sony?
 
