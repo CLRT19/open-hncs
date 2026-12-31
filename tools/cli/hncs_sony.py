@@ -26,7 +26,7 @@ from hybrid_engine.dng_look import dng
 LOOKS_PATH = os.path.join(os.path.dirname(dng.__file__), "looks.npz")
 CAMERA = "Sony ILCE-7RM3"
 # Exposure that puts mid-tones where the A7R III's own JPEG puts them (median of 26 photos).
-EV = {"x2d": 0.30, "x1d": 0.50}
+EV = {"x2d": 0.30, "x1d": 0.60}
 # Lightroom adds its own hidden baseline for this body: rendering Adobe's "Camera Standard"
 # (offset -0.15) matched the camera JPEG at -0.05, so the baseline is about +0.10.
 ADOBE_BASELINE_EV = 0.10

@@ -51,8 +51,15 @@ def fetch():
         list(pool.map(get, sorted(urls)))
 
 
+# Phocus sliders that change colour or tone, with their neutral values. Exposure is left out on
+# purpose: the fit gives every scene its own exposure.
+PHOCUS_NEUTRAL = {"Contrast": 0, "Saturation": 0, "Vibrancy": 0, "Brightness": 0, "Clarity": 0,
+                  "HighlightRecovery": 0, "ShadowFill": 0, "AutoHighlight": 0, "AutoShadow": 0,
+                  "RemoveCastHighlight": 0, "RemoveCastShadow": 0}
+
+
 def phocus_edited(path):
-    """True if a .fff stores a hand-drawn Phocus gradation curve (more than its two end points)."""
+    """True if the settings a .fff was last saved with include a creative Phocus adjustment."""
     with open(path, "rb") as f:
         data = f.read()
     for match in re.finditer(rb"<\?xml.{0,300}?<plist", data, re.S):
@@ -61,10 +68,15 @@ def phocus_edited(path):
             plist = plistlib.loads(data[match.start():end])
         except Exception:  # truncated or unrelated XML
             continue
-        for setting in plist.get("ImageSettings", []):
-            for curve in setting.get("ImageCorrection", {}).get("Gradations", []):
-                if len(curve.get("Points", [])) > 2:
-                    return True
+        history = plist.get("ImageSettings", [])
+        if not history:
+            continue
+        current = plist.get("CurrentIx", len(history) - 1)
+        settings = history[min(current, len(history) - 1)].get("ImageCorrection", {})
+        if any(float(settings.get(key, neutral)) != neutral for key, neutral in PHOCUS_NEUTRAL.items()):
+            return True
+        # A gradation with more than its two end points is a hand-drawn curve.
+        return any(len(curve.get("Points", [])) > 2 for curve in settings.get("Gradations", []))
     return False
 
 
@@ -141,6 +153,8 @@ def main():
     if parser.parse_args().fetch:
         fetch()
     os.makedirs(PAIR_DIR, exist_ok=True)
+    for stale in glob.glob(os.path.join(PAIR_DIR, "*.npz")):
+        os.remove(stale)
     with ProcessPoolExecutor(6) as pool:
         for line in pool.map(register, find_raws()):
             print(line, flush=True)

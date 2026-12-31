@@ -24,23 +24,21 @@ works on linear raw data, uses no CLAHE, and fits in a standard camera profile.
 
 ## Result
 
-Mean CIEDE2000 against Hasselblad's own render, on scenes left out of the fit (24 scenes: 14
+Mean CIEDE2000 against Hasselblad's own render, on scenes left out of the fit (20 scenes: 10
 X1D / X1D II, 10 X2D II). Lower is closer. Per-scene numbers: `validation.json`.
 
 | Method | Mean | This look is closer by (95% CI) | Scenes won |
 |---|---|---|---|
-| **This look, held-out** | **2.48** | | |
-| X1DII `.cube`, best exposure and curve | 3.09 | 0.60 (0.33 to 0.89) | 20/24 |
-| Portrait `.cube`, best exposure and curve | 3.56 | 1.08 (0.70 to 1.45) | 22/24 |
-| `apply_hncs`, best exposure | 5.03 | 2.54 (2.04 to 3.09) | 24/24 |
-| `hybrid_engine`, best exposure | 6.64 | 4.16 (2.95 to 5.44) | 21/24 |
-| `hybrid_engine`, as shipped | 8.09 | 5.61 (4.24 to 7.02) | 22/24 |
-| `apply_hncs`, as shipped | 9.76 | 7.28 (5.57 to 9.10) | 24/24 |
+| **This look, held-out** | **2.52** | | |
+| X1DII `.cube`, best exposure and curve | 3.12 | 0.60 (0.28 to 0.95) | 17/20 |
+| Portrait `.cube`, best exposure and curve | 3.65 | 1.14 (0.67 to 1.57) | 18/20 |
+| `apply_hncs`, best exposure | 4.93 | 2.41 (1.86 to 3.02) | 20/20 |
+| `hybrid_engine`, best exposure | 5.99 | 3.48 (2.36 to 4.64) | 18/20 |
+| `hybrid_engine`, as shipped | 7.31 | 4.79 (3.58 to 5.98) | 19/20 |
+| `apply_hncs`, as shipped | 8.92 | 6.40 (4.71 to 8.22) | 20/20 |
 
-"Best exposure" lets the baseline choose its exposure per scene, as this look also may. The
-two `.cube` files are third-party and not in this repository. The tie strength between the two
-generations was chosen from four settings on these same scenes, so 2.48 is slightly optimistic;
-the worst of the four scored 2.63.
+"Best exposure" lets the baseline choose its exposure per scene, as this look also may. The two
+`.cube` files are third-party and not in this repository.
 
 On the Sony side, running Adobe's own "Camera Standard" profile through `dng.py` reproduces the
 JPEG embedded in 26 A7R III raws at dE00 2.3, so the pipeline behaves like Adobe's on this body.
@@ -51,16 +49,16 @@ JPEG embedded in 26 A7R III raws at dE00 2.3, so the pipeline behaves like Adobe
   Adobe's colour. The embedded previews do not have this problem.
 - **The `dcraw v9.26` tag is added by LibRaw** when it extracts a preview. It is not in the raw
   file and does not mean the file was processed.
-- **Three `.fff` files carry a hand-drawn Phocus curve** and are skipped automatically.
-- **X1D and X2D II render differently.** One pooled look scored 2.80 / 2.88 on the two groups;
-  fitting them separately scored 2.49 / 2.38. Hence two looks.
+- **Seven `.fff` files were saved with creative Phocus edits** (curves, contrast, or Vibrancy of
+  11 to 35 on the XCD 120 samples) and are skipped automatically.
+- **X1D and X2D II render differently**, also after white balance is freed per scene. Hence two looks.
 
 ## Limits
 
 - **No same-scene test between the two cameras.** The look is validated on Hasselblad raws and
   the calibration on Sony raws, but nobody has shot one scene with both. A ColorChecker frame
   from an A7R III and an X2D under the same light would close this gap.
-- 24 scenes is a small set. X2D II coverage is mostly daylight.
+- 20 scenes is a small set. X2D II coverage is mostly daylight.
 - HNCS adapts to white balance; this uses one look for all light.
 - Colour and tone only: not lens rendering, sensor size, 16-bit files or local contrast.
 

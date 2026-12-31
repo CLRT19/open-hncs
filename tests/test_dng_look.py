@@ -92,8 +92,9 @@ class TestDcpFile(unittest.TestCase):
 
 
 class TestPrepare(unittest.TestCase):
-    def _fff(self, points):
-        plist = plistlib.dumps({"ImageSettings": [{"ImageCorrection": {"Gradations": [{"Points": points}]}}]})
+    def _fff(self, points, **sliders):
+        edited = {"ImageCorrection": {"Gradations": [{"Points": points}], **sliders}}
+        plist = plistlib.dumps({"CurrentIx": 1, "ImageSettings": [{"ImageCorrection": {"Vibrancy": 50}}, edited]})
         f = tempfile.NamedTemporaryFile(suffix=".fff")
         f.write(b"raw bytes" + plist + b"more raw bytes")
         f.flush()
@@ -106,6 +107,12 @@ class TestPrepare(unittest.TestCase):
         with self._fff([ends[0], {"X": 71, "Y": 31}, {"X": 184, "Y": 223}, ends[1]]) as f:
             self.assertTrue(prepare.phocus_edited(f.name))
 
+    def test_creative_sliders_count_as_edits_but_exposure_does_not(self):
+        with self._fff([], Vibrancy=27) as f:
+            self.assertTrue(prepare.phocus_edited(f.name))
+        with self._fff([], EV=1.7, Vibrancy=0) as f:
+            self.assertFalse(prepare.phocus_edited(f.name))
+
 
 class TestRecordedValidation(unittest.TestCase):
     """validation.json is the real run; the README's numbers must follow from it."""
@@ -113,9 +120,9 @@ class TestRecordedValidation(unittest.TestCase):
     def test_beats_every_baseline(self):
         with open(evaluate.REPORT, encoding="utf-8") as f:
             scores = list(json.load(f).values())
-        self.assertEqual(len(scores), 24)
+        self.assertEqual(len(scores), 20)
         ours = [s[evaluate.OURS] for s in scores]
-        self.assertAlmostEqual(np.mean(ours), 2.48, delta=0.005)
+        self.assertAlmostEqual(np.mean(ours), 2.52, delta=0.005)
         for name in scores[0]:
             if name != evaluate.OURS:
                 self.assertGreater(evaluate.summarize(ours, [s[name] for s in scores])["ci"][0], 0, name)
