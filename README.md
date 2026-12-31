@@ -160,6 +160,7 @@ They come from 20 shoots. Photos of one shoot are much alike, so each shoot coun
   It led for all five photographers, but five people are too few to be sure.
 - **On photos that ThomasHMD kept aside, their profile is closer:** 1.0 against 1.1. Other photos from the same shoots taught both, so we show them apart.
 - **It is far closer than the project it grew from:** 1.4 against 4.7, on the 12 shoots where both could be tested.
+- **It is much cleaner than before.** With the noise of ISO 6400, the command line version is now off by 2.3 instead of 4.2. [How we got there](docs/how-we-made-it.md#why-is-it-adding-noise)
 - **These numbers are kind.** Exposure, white balance and lens shading were matched first, for every method alike. With only exposure matched, HNCS is at 2.1.
 - **Hasselblad doesn't quite agree with itself.** On 8 of the photos, the JPEG from the camera and the one from Hasselblad's own software are 1.5 apart.
   On the same photos, HNCS is 2.1 from that software.

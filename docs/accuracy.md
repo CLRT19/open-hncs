@@ -130,6 +130,34 @@ The same 20 shoots with today's cameras, sorted by the colour that Hasselblad ga
 **Blue skies, greens and very saturated colours are where HNCS has the most to learn.** ThomasHMD's profile is closer in greens and saturated colours. The rows with three or four photographers
 are leads, not conclusions.
 
+## Noise
+
+A photo taken in little light is full of noise, and a good developer takes it out without taking the details too. The command line version of HNCS does this itself.
+In Lightroom, Lightroom does it.
+
+**With noise that we added.** We took 13 clean test photos, one per shoot, added the noise of a higher ISO, and measured how far the result is from the clean original.
+Lost details count as well, so blurring doesn't help:
+
+| At full size | ISO 1600 | ISO 6400 | ISO 12800 | ISO 6400, small, as on a website |
+|---|---|---|---|---|
+| Noise left in | 4.65 | 8.99 | 12.16 | 4.62 |
+| HNCS 1.5.0 | 2.41 | 4.17 | 6.10 | 2.65 |
+| **HNCS now** | **1.80** | **2.33** | **3.24** | **1.51** |
+| A plain blur, as strong as HNCS in smooth areas | 3.07 | 3.46 | 4.31 | 2.68 |
+
+A photo without noise comes out unchanged: 0.00. Version 1.5.0 changed it by 1.01.
+
+**With real noise.** Only three of our test photos have a high ISO and a large enough picture by Hasselblad. We compared how much noise is left:
+
+| | Grain: Hasselblad | HNCS now | HNCS 1.5.0 | Colour noise: Hasselblad | HNCS now | HNCS 1.5.0 |
+|---|---|---|---|---|---|---|
+| X2D II, ISO 3200 | 0.17 | 0.23 | 0.64 | 0.08 | 0.37 | 1.46 |
+| Milky Way, ISO 800 | 0.23 | 0.17 | 0.31 | 0.57 | 0.22 | 0.49 |
+| Milky Way, ISO 1600 | 0.35 | 0.21 | 0.50 | 0.83 | 0.20 | 0.76 |
+
+So HNCS is about as clean as Hasselblad now, sometimes a little less and sometimes more. Edges keep at least 95% of Hasselblad's contrast.
+Three photos from two shoots are few, and we assumed the same added noise for every camera. An earlier version of this measurement, with an earlier filter, had been run on these photos once before.
+
 ## From Hasselblad to Sony
 
 Everything above starts from a Hasselblad raw file. You will start from a Sony one. HNCS first removes the differences between

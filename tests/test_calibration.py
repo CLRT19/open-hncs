@@ -391,6 +391,23 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(len({row["source"] for row in new}), 7)
         self.assertFalse({row["source"] for row in new} & {row["source"] for row in teachers})
 
+    def test_accuracy_page_quotes_the_noise(self):
+        recorded = json.loads(read("calibration", "noise.json"))
+        added, real = recorded["added noise"], recorded["against Hasselblad"]
+        full, web = 2, 5  # the average over the whole picture, at both sizes
+        for method, words in (("off", "Noise left in"), ("1.5.0", "HNCS 1.5.0"), ("HNCS", "**HNCS now**"),
+                              ("blur", "A plain blur, as strong as HNCS in smooth areas")):
+            scores = [added[iso][method][full] for iso in ("1600", "6400", "12800")] + [added["6400"][method][web]]
+            cells = [f"**{score:.2f}**" if method == "HNCS" else f"{score:.2f}" for score in scores]
+            self.assert_quoted(self.accuracy, f"| {words} | {' | '.join(cells)} |")
+        self.assert_quoted(self.accuracy, f"{len(recorded['shoots'])} clean test photos", f"unchanged: {added['100']['HNCS'][full]:.2f}. "
+                           f"Version 1.5.0 changed it by {added['100']['1.5.0'][full]:.2f}.")
+        for row in real.values():
+            cells = [f"{row[method][kind]:.2f}" for kind in (0, 1) for method in ("Hasselblad", "HNCS", "1.5.0")]
+            self.assert_quoted(self.accuracy, f"| {' | '.join(cells)} |")
+            self.assertGreaterEqual(row["HNCS"][2], 0.95)
+        self.assert_quoted(self.readme, f"is now off by {added['6400']['HNCS'][full]:.1f} instead of {added['6400']['1.5.0'][full]:.1f}.")
+
     def test_pages_quote_hasselblad_against_itself(self):
         both = self.recorded["two Hasselblad renderings"]
         phocus, camera = both["compared with Phocus"], both["compared with the camera's JPEG"]

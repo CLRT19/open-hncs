@@ -43,8 +43,6 @@ This question came from looking at our own sunrise at full size. The camera's ow
 HNCS did not add the noise. It is in every raw file, and more so when there is little light. A camera removes most of it before it shows you a picture.
 Our filter only took out the finest colour noise, and left the larger blotches and all of the grain.
 
-<!-- noise pictures -->
-
 So we built two new filters, and let them compete.
 
 - **A classic one.** It looks at the photo at five sizes, from single pixels to large blotches. The brightness of the photo, which is cleaner than its colour, shows it where the real edges are.

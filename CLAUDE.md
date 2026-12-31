@@ -14,6 +14,7 @@ python -m calibration.evaluate     # try an idea: scores on photographers the lo
 python -m calibration.benchmark    # publish a new look: scores on the test photos, once
 python -m calibration.details      # then the worst spots, the colours and the yardsticks
 python -m calibration.sony         # then the calculated step from Hasselblad to Sony
+python -m calibration.noise        # then the noise. With --train it tries an idea on training photos
 python -m calibration.chart && python -m calibration.figures    # then draw the pictures again
 ```
 

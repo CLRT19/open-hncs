@@ -102,6 +102,20 @@ This keeps the hue exactly, in the sense of the DNG standard. To the eye it stil
 
 The table makes the leaf a little calmer and less yellow. That is the whole trick: many small moves like this one, for all colours at once.
 
+## Noise
+
+Light arrives as single photons, a little irregularly, like raindrops on a roof. The fewer there are, the more uneven the picture. That is why photos taken in little light are grainy.
+Adding the look makes it worse: contrast makes grain stronger, and removing the camera's own colour means subtracting one noisy channel from another.
+
+So the command line version cleans the raw photo first. In Lightroom, Lightroom does this.
+
+1. **Measure.** The quietest small squares of the photo show how strong its noise is. If there is next to none, the photo is not touched.
+2. **Split the photo into five sizes,** from single pixels to patches 16 pixels wide. Grain lives in the smallest, colour blotches in the larger ones.
+3. **Keep what stands out.** At every size, a difference that is clearly larger than the noise is a detail and stays. The rest is made smaller. A quarter of the finest grain always stays, because skin and sky look like plastic without it.
+4. **Let brightness guide colour.** The brightness of a photo is much cleaner than its colour. Where the two change together, the colour follows the edge in the brightness, so it doesn't run over it.
+
+[The results](accuracy.md#noise) are on the accuracy page, and [the story behind it](how-we-made-it.md#why-is-it-adding-noise), with a neural network that lost, is in How we made it.
+
 ## How the look was measured
 
 **1. Pair.** We shrink each raw and Hasselblad's picture of it to 1,080 pixels, align them, and average blocks of 6 × 6 pixels. We keep only flat blocks, because at an edge a tiny misalignment
@@ -151,7 +165,7 @@ and count how often the lead is at least as large as the real one. With five pho
 | Test | 73 | 27 | 8 | the published scores, and nothing else |
 
 A test that helps you choose [is no longer a test](https://arxiv.org/abs/1506.02629). So the test photos are never used to try an idea, and the program refuses to run if the look has learned from one of them.
-The list is in [`samples.csv`](../calibration/samples.csv), and the rules stand at the top of [`benchmark.py`](../calibration/benchmark.py).
+The list is in [`samples.csv`](../calibration/samples.csv), and the rules stand at the top of [`benchmark.py`](../calibration/benchmark.py). For version 1.6.0, we published the look, the photos and the rules [before the test ran](https://github.com/CLRT19/HNCS/tree/benchmark-1.6-frozen).
 
 **A photo that taught any project in the comparison is a training photo, for us too.** Thomas Hammoudi shared measurements of 170 photos. 128 of them taught Hammoudi's own profile, ThomasHMD, which we compare with.
 So the same 128 now teach HNCS, and the 42 that were kept aside are in the test. That is fair between the two projects, but it is an easy test for both, because 39 of the 42 come from
@@ -201,6 +215,8 @@ uv run --extra calibration python -m calibration.benchmark --again
 uv run --extra calibration python -m calibration.details
 # The calculation for the Sony
 uv run --extra calibration python -m calibration.sony
+# The noise
+uv run --extra calibration python -m calibration.noise --again
 ```
 
 **Make a look of your own.** This replaces the look in your copy:
