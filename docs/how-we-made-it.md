@@ -57,7 +57,7 @@ It leaves clean photos exactly as they are.
 A blue lamp should look brighter when you turn it up. In version 1.5.0, very strong blues could do the opposite: with more light, they got a little darker.
 
 The reason was the edge of the screen. Such a blue is stronger than any screen can show, so part of it was cut off, and the look tried to make up for that in the wrong place.
-Our first repair made the colours paler, and suddenly yellows jumped. The second one makes a colour paler only as far as its brightness allows. Both problems were gone.
+Our first repair made the colours paler, and suddenly yellows jumped. The second one makes a colour paler only as far as its brightness allows. A strong colour can still lose up to 3 of the 255 steps a screen has, half as much as before.
 
 ## What did not work
 
