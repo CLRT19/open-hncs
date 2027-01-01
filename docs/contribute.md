@@ -9,7 +9,8 @@ If you own both, or have a friend with the other one, you could help us a lot. I
 ## What we need
 
 - One raw file from a Sony (`.ARW`). An A7R III is best, because that's the camera we test with, but any other Sony helps too.
-- One raw file from a Hasselblad (`.3FR`), copied straight from the memory card. It can be an X2D II 100C, X2D 100C, CFV 100C or X1D. Please don't open and save it in Phocus first.
+- One raw file from a Hasselblad (`.3FR`), copied straight from the memory card. It can be an X2D II 100C, X2D 100C, CFV 100C or X1D. Please don't open and save it in Phocus first. Besides the raw data, this file also holds a finished picture that the camera made in Hasselblad's colours, so it's all we need.
+- If you also have a JPEG of the same photo from Phocus, exported with the default settings, please send it along. It looks slightly different from the camera's own picture, and with both we can compare against each of them. It's fine if you don't have one.
 
 ## How to take them
 
@@ -38,7 +39,7 @@ We count one pair from one person as one test. The first pair will tell us if so
 
 That helps too, and more than you might think. We test OpenHNCS on photos by only eight people, and only two of them used an X2D II. Every new photographer makes the test fairer for all the projects in it.
 
-Three to ten different scenes would be ideal, as `.3FR` files straight from the card. The more they differ, the better: people, plants, skies, evening light, high ISO. We would only use them for testing. OpenHNCS won't learn from them,
+Three to ten different scenes would be ideal, as `.3FR` files straight from the card. The more they differ, the better: people, plants, skies, evening light, high ISO. If you have JPEGs of them from Phocus, exported with the default settings, please send those too. We would only use them for testing. OpenHNCS won't learn from them,
 and we'll do what we can to keep other projects from learning from them too.
 
 You can [send them the same way](https://github.com/CLRT19/open-hncs/issues/new?template=camera-pair.yml). Just write that they are from a Hasselblad only.
