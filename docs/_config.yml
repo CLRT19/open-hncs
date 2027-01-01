@@ -23,6 +23,8 @@ defaults:
     values: { description: "The science behind OpenHNCS: sensors, colour tables, tone curves and statistics, and how to repeat every measurement." }
   - scope: { path: how-we-made-it.md }
     values: { description: "How OpenHNCS was made with a Sony A7R III and two AI agents, including the things that went wrong." }
+  - scope: { path: film.md }
+    values: { description: "What you see and read in the 80-second film about OpenHNCS." }
   - scope: { path: contribute.md }
     values: { description: "If you own a Sony and a Hasselblad, you can help this project with one scene photographed with both." }
   - scope: { path: contribute-zh.md }

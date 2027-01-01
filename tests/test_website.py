@@ -8,7 +8,7 @@ from openhncs.cli import _parser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-GUIDES = ("guide", "how-it-works", "accuracy", "science", "how-we-made-it", "contribute", "contribute-zh", "photos")
+GUIDES = ("guide", "how-it-works", "accuracy", "science", "how-we-made-it", "film", "contribute", "contribute-zh", "photos")
 
 
 def read(*path):
@@ -31,7 +31,7 @@ class WebsiteTest(unittest.TestCase):
                     _parser().parse_args(shlex.split(command.split(" openhncs ", 1)[1]))
 
     def test_every_link_leads_somewhere(self):
-        links = set(re.findall(r'(?:href|src|srcset)="([^"{]+)"', self.home + self.frame))
+        links = set(re.findall(r'(?:href|src|srcset|poster)="([^"{]+)"', self.home + self.frame))
         for link in sorted(links):
             page, _, section = link.partition("#")
             with self.subTest(link):

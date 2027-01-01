@@ -196,6 +196,9 @@ html:not(.js) .needs-js { display: none; }
 
 /* Words on black */
 
+.film { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--bar)); aspect-ratio: 16 / 9; background: #000; }
+.film + .text { padding-top: var(--space); }
+
 .text { display: grid; gap: 1.5rem; justify-items: center; padding: var(--space) 1.5rem; }
 .text + .text { padding-top: 0; }
 .text p { max-width: 38rem; color: var(--text); text-wrap: balance; }

@@ -1,3 +1,4 @@
 # Only the website needs these. Leaving them out keeps the download for `uvx` small.
 docs/fonts export-ignore
+docs/film export-ignore
 docs/images/large export-ignore

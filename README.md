@@ -6,6 +6,7 @@
   <a href="#get-started">Get started</a> &nbsp;·&nbsp;
   <a href="#gallery">Gallery</a> &nbsp;·&nbsp;
   <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp;
+  <a href="https://clrt19.com/open-hncs/#film">Film</a> &nbsp;·&nbsp;
   <a href="https://clrt19.com/open-hncs/">Website</a>
 </p>
 
