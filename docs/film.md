@@ -2,19 +2,19 @@
 
 [The film on the home page](https://clrt19.com/open-hncs/#film) is 80 seconds long. Nobody speaks in it, so you can watch it without sound. This page describes what you see and what is written on the screen, for anyone who would rather read it.
 
-## 0:00 Half a flower
+## 0:00 Half in black and white
 
-Black. On the right half, a yellow chrysanthemum with blurred roses and blue hydrangeas behind it, cut through its heart by a straight black edge. The words stand on the black half.
+A yellow chrysanthemum, cut through its heart by a thin white line. Left of the line it is black and white, as the blue pixels of the sensor recorded it, and fades into black. Right of it are the finished colours, with blurred roses and blue hydrangeas behind the flower. The words stand on the dark side. This first frame is also the cover.
 
 **On screen:**
 
 - OpenHNCS
-- Hasselblad colour. From your Sony.
+- Recreating Hasselblad’s natural colours
 - An independent project, not made by Hasselblad.
 
-## 0:07 The edge opens
+## 0:05 The colour arrives
 
-The black edge slides away to the left, slowly, until the whole flower fills the frame. No words.
+The white line glides to the left, and behind it the whole flower turns yellow. No words.
 
 ## 0:10 What the sensor saw
 
@@ -94,7 +94,7 @@ The yellow flower, full frame. Left of a thin white line is the camera's picture
 
 ## 1:06 The edge closes
 
-The black edge comes back from the left and stops at the heart of the flower. It is the opening picture again.
+A black edge comes in from the left and stops at the heart of the flower.
 
 **On screen:**
 
